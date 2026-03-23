@@ -49,8 +49,8 @@
                          </base-DElement>
                          <object>{6721a316-b6d9-4a61-8611-c564df1ca2bf}</object>
                          <name>Frame</name>
-                         <pos>x:875;y:370</pos>
-                         <rect>x:-100;y:-55;w:200;h:110</rect>
+                         <pos>x:895;y:295</pos>
+                         <rect>x:-115;y:-65;w:230;h:130</rect>
                          <auto-sized>false</auto-sized>
                          <visual-role>0</visual-role>
                          <visual-role2>5</visual-role2>
@@ -74,8 +74,8 @@
                          </base-DElement>
                          <object>{d2eaa1c0-d1fb-48a1-8bbd-13937dc6c566}</object>
                          <name>Model</name>
-                         <pos>x:570;y:370</pos>
-                         <rect>x:-140;y:-205;w:280;h:410</rect>
+                         <pos>x:570;y:315</pos>
+                         <rect>x:-140;y:-130;w:280;h:260</rect>
                          <auto-sized>false</auto-sized>
                          <visual-role>5</visual-role>
                          <visual-role2>5</visual-role2>
@@ -126,7 +126,7 @@
                          <object>{709c06ab-8eb4-48e9-b987-04158884a595}</object>
                          <name>MainWindow</name>
                          <pos>x:175;y:550</pos>
-                         <rect>x:-125;y:-335;w:250;h:670</rect>
+                         <rect>x:-125;y:-365;w:250;h:730</rect>
                          <auto-sized>false</auto-sized>
                          <visual-role>8</visual-role>
                          <visual-role2>5</visual-role2>
@@ -173,8 +173,8 @@
                          </base-DElement>
                          <object>{94710532-1b1c-4aff-b56a-fdf2aa0a7fe2}</object>
                          <name>DrawingCanvas</name>
-                         <pos>x:615;y:790</pos>
-                         <rect>x:-180;y:-175;w:360;h:350</rect>
+                         <pos>x:610;y:715</pos>
+                         <rect>x:-180;y:-190;w:360;h:380</rect>
                          <auto-sized>false</auto-sized>
                          <visual-role>0</visual-role>
                          <visual-role2>5</visual-role2>
@@ -211,7 +211,7 @@
                     </item>
                    </qlist>
                   </elements>
-                  <last-modified>1774223339302</last-modified>
+                  <last-modified>1774227557805</last-modified>
                   <toolbarid>General</toolbarid>
                  </MDiagram>
                 </base-MDiagram>
@@ -240,9 +240,30 @@
                  <qlist>
                   <item>
                    <MClassMember>
-                    <uid>{26306838-1e15-4185-a018-35156d11210a}</uid>
+                    <uid>{dff6e2dd-1a43-4c56-9477-2361c4b34e76}</uid>
                     <type>1</type>
                     <declaration>-canvas: hashmap&lt;QPoint, QColor&gt;</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{4eadb385-7d17-4ef1-8964-f631241bc356}</uid>
+                    <type>2</type>
+                    <declaration>+QColor getPixel(QPoint)</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{dac73803-f49f-4c5f-a013-7de46dd550c1}</uid>
+                    <type>2</type>
+                    <declaration>+void setPixel(QColor color, QPoint point)</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{24210450-7248-4069-be47-8f52f61514a5}</uid>
+                    <type>2</type>
+                    <declaration>+void removePixel(QPoint point)</declaration>
                    </MClassMember>
                   </item>
                  </qlist>
@@ -309,51 +330,93 @@
                  <qlist>
                   <item>
                    <MClassMember>
-                    <uid>{ebb1d180-08d0-4f0b-8c0a-bea1f7820683}</uid>
+                    <uid>{18ef0124-a655-4d26-a1e1-1057a1fcacdc}</uid>
                     <type>1</type>
                     <declaration>-frames: vector&lt;Frame&gt;</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{240bf701-c6c9-443c-ac4c-4d12723b26f3}</uid>
+                    <uid>{d5c21b38-5163-4d80-87fb-ae9137548285}</uid>
                     <type>1</type>
                     <declaration>-currFrameIndex: int</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{cf891a65-91f6-4139-a05e-40c6f23d73ea}</uid>
+                    <uid>{169a7920-1ed2-4e8b-860e-d6bf6c3ebddd}</uid>
                     <type>1</type>
                     <declaration>-maxFrames: const int</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{4c51496d-59fb-4af6-ba5e-80332a6b1827}</uid>
+                    <uid>{0f2bb0a0-3f48-4abb-8a65-0fa821212bf4}</uid>
                     <type>1</type>
                     <declaration>-isMirroredHorizontal: bool</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{ad416c2c-28bd-4371-8f18-ac7cab4f33ea}</uid>
+                    <uid>{d554d4ec-093b-4c6d-a5b6-8ed99d9ff0ec}</uid>
                     <type>1</type>
                     <declaration>-isMirroredVertical: bool</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{7b65953f-6b17-48d5-91d2-d83e65d58a11}</uid>
+                    <uid>{d20935cb-7233-4d70-8daf-5a9cd82596ef}</uid>
                     <type>1</type>
                     <declaration>-canvasSize: const int</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{62f23d15-77db-4d05-8a05-8ec70dbd0328}</uid>
+                    <uid>{24dc8ce3-7c46-4fae-99a0-aba3390f1bef}</uid>
                     <type>1</type>
                     <declaration>-imageSize: int</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{71be4af2-8121-4043-851f-054c9a3400be}</uid>
+                    <type>2</type>
+                    <declaration>+void addPixel(QColor color, QPoint point)</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{e3d9188f-57f7-438b-9405-4521cba9eb77}</uid>
+                    <type>2</type>
+                    <declaration>+void deletePixel(QPoint point)</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{5070d05b-1d29-4acd-adc7-b9528c30687d}</uid>
+                    <type>2</type>
+                    <declaration>+void addFrame()</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{d1281198-8b63-4c38-a238-5d196362c485}</uid>
+                    <type>2</type>
+                    <declaration>+void deleteFrame()</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{0e929e74-124d-4f5b-b34a-5135f02e01e3}</uid>
+                    <type>2</type>
+                    <declaration>+void save()</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{4c2be4ea-1228-4b6b-9b22-2948a055db8e}</uid>
+                    <type>2</type>
+                    <declaration>+void load()</declaration>
                    </MClassMember>
                   </item>
                  </qlist>
@@ -449,275 +512,303 @@
                  <qlist>
                   <item>
                    <MClassMember>
-                    <uid>{90b12b25-438d-4711-8cd1-390d4c9edef6}</uid>
+                    <uid>{9254ddf1-28b2-4c9e-a912-e6632807012d}</uid>
                     <type>1</type>
                     <declaration>-model: Model</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{43d3bd41-b4c3-4938-93d4-861323cbe2f2}</uid>
+                    <uid>{110f3556-b673-4111-af8c-6d225852c203}</uid>
                     <type>1</type>
                     <declaration>-penButton: QPushButton</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{001c9de6-3a4e-4c85-b9fb-ac8177efd24b}</uid>
+                    <uid>{6a30baf5-c7ef-4ff3-bb42-c5357f844b74}</uid>
                     <type>1</type>
                     <declaration>-eraserButton: QPushButton</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{e83fb2c0-ff4b-40ac-82b5-663873642597}</uid>
+                    <uid>{86aec205-832e-4fc4-850c-4748a1647ff6}</uid>
                     <type>1</type>
                     <declaration>-horizontalMirrorButton: QPushButton</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{7670ea97-cab3-4866-86a6-764778936403}</uid>
+                    <uid>{efc2adad-b4ce-4c5e-9ce2-05a39a8e1f46}</uid>
                     <type>1</type>
                     <declaration>-verticalMirrorButton: QPushButton</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{45f40246-d594-4f17-baec-85cfb1aec367}</uid>
+                    <uid>{b186a3dc-c9c8-4502-9f5c-c4932eee05e4}</uid>
                     <type>1</type>
                     <declaration>-selectColor: QPushButton</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{6280335c-0249-47d9-8c0d-0f260114a81e}</uid>
+                    <uid>{cc5a9cef-c36b-482e-8287-d76a6a4aa03e}</uid>
                     <type>1</type>
                     <declaration>-colorDialog: QColorDialog</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{58150c17-5702-41ce-b5d8-beffdf158076}</uid>
+                    <uid>{e2f5bf51-65ae-4886-92d8-a1ef67b5d0b6}</uid>
                     <type>1</type>
                     <declaration>-colorPreview: QLabel</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{2c1af01d-7572-448b-8228-7c378a90032e}</uid>
+                    <uid>{a24275db-5828-4ba8-93cb-9b0b35027490}</uid>
                     <type>1</type>
                     <declaration>-tools: QFormLayout</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{a497978d-cc8a-429a-9151-e3fcfcf2f6fb}</uid>
+                    <uid>{26f55446-0a3c-4dff-bf1a-dbcdb835d567}</uid>
                     <type>1</type>
                     <declaration>-penCursor: QCursor</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{b641d95c-dd8a-4424-931f-53adb6e28e19}</uid>
+                    <uid>{6c2b0c39-7cad-4680-9d5b-459ee670176c}</uid>
                     <type>1</type>
                     <declaration>-eraserCursor: QCursor</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{759731e6-0fb8-47d7-8f1b-992b79f9b5f6}</uid>
+                    <uid>{eebe618e-5e50-4e81-9d0b-42e68363f0a8}</uid>
                     <type>1</type>
                     <declaration>-fpsSlider: QSlider</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{bd3be3d2-2abf-4d3b-a4c4-7e7ca70f57b4}</uid>
+                    <uid>{210f43f9-f740-41b7-a844-1ec883a009b4}</uid>
                     <type>1</type>
                     <declaration>-previewFullSizeButton: QCheckBox</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{76fd244c-ac0f-4512-85aa-452f3dd6b85f}</uid>
+                    <uid>{258ed90c-b345-469f-8160-dcf5822274d9}</uid>
                     <type>1</type>
                     <declaration>-onionSkinToggleButton: QCheckBox</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{f56e32fd-b0f4-409a-9257-638654838e47}</uid>
+                    <uid>{b58ae2f9-72fe-46b9-9feb-62addd8e45f8}</uid>
                     <type>1</type>
                     <declaration>-onionOpacitySlider: QSlider</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{0c168d43-7ce1-425f-8342-4f8ed4c7a5f4}</uid>
+                    <uid>{068decc4-65ba-4dd0-86e3-2d68bc4b02ad}</uid>
                     <type>1</type>
                     <declaration>-menu: QMenuBar</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{08b6f981-1aae-4a7b-a28e-b97cf2f48b01}</uid>
+                    <uid>{9723fa3d-b9e8-4400-be55-b3eeb43c93b2}</uid>
                     <type>1</type>
                     <declaration>-fileOptions: QMenu</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{6d051bbf-f9ec-44dc-8d35-a955c138329e}</uid>
+                    <uid>{191eedc0-71eb-4d37-82d1-efe8c6d679dd}</uid>
                     <type>1</type>
                     <declaration>-saveButton: QAction</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{a62b661d-fc47-4100-9e28-54585a94cecc}</uid>
+                    <uid>{e4c10682-b7b3-4a51-86e0-8131e4c5357e}</uid>
                     <type>1</type>
                     <declaration>-loadButton: QAction</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{e138f734-48aa-4a1d-9bb7-651615d8536a}</uid>
+                    <uid>{4c98a5e4-78ad-4a99-bac0-fc13dc53ea5c}</uid>
                     <type>1</type>
                     <declaration>-newButton: QAction</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{26653679-cc86-4702-8612-87c06d2a14ae}</uid>
+                    <uid>{e0e929f8-ed0c-4421-88b2-ffaaaa8d6eb6}</uid>
                     <type>1</type>
                     <declaration>-newFrameButton: QButton</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{0ab0aff0-bcba-470f-b1b5-9d378eb3ecd3}</uid>
+                    <uid>{41ddd1e4-03b3-44cb-a09c-4c39950294ad}</uid>
                     <type>1</type>
                     <declaration>-canvas: DrawingCanvas</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{d00d9fb8-5965-412e-afb4-e01f4b87841a}</uid>
+                    <uid>{35f75ccb-aa96-4cd9-844c-7c02f3c04e2c}</uid>
                     <type>1</type>
                     <declaration>-frames: vector&lt;QImages&gt;</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{79c9c852-a2b8-4613-ad45-7c6301f5d10b}</uid>
+                    <uid>{eca5de7f-7a2a-4eb2-920a-2f6391cfc2ee}</uid>
                     <type>1</type>
                     <declaration>-frameButtons: vector&lt;QButtons&gt;</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{e147982b-e0f5-4473-8d2b-ccda0dc0ccba}</uid>
+                    <uid>{19d6afef-0f94-48f6-a859-7876d76f7c90}</uid>
                     <type>1</type>
                     <declaration>-currFrameIndex: int</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{498d6361-b6ba-4420-a9a4-cd83f36903f3}</uid>
+                    <uid>{8247339a-2f37-4583-86a5-46d38ad2040b}</uid>
                     <type>1</type>
                     <declaration>-preview: QImage</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{0ae41e82-c799-4647-96e7-df972a02dc89}</uid>
+                    <uid>{0b278258-e952-45ae-b1d7-5117fd410581}</uid>
                     <type>2</type>
                     <declaration>-void penButtonClicked()</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{22614edb-3192-4093-a00f-030ace56bbea}</uid>
+                    <uid>{06ea4da0-bf99-4591-821f-d5820693887c}</uid>
                     <type>2</type>
                     <declaration>-void eraserButtonClicked()</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{6c130b32-5625-4bce-9207-c294cf649cfe}</uid>
+                    <uid>{869748e6-2e2a-4d82-be54-0c58ba3bf609}</uid>
                     <type>2</type>
                     <declaration>-void horizontalMirrorButtonClicked()</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{8b68d691-eddc-445b-a1ce-d7f4cb01a03d}</uid>
+                    <uid>{960c68ab-3c03-4152-b1d7-ae694c059aa5}</uid>
                     <type>2</type>
                     <declaration>-void verticalMirrorButtonClicked()</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{d96bfb60-5e50-49b6-ac42-b0130f502402}</uid>
+                    <uid>{399c3d56-8e4a-40d2-af22-b366927675a5}</uid>
                     <type>2</type>
                     <declaration>-void selectColorButtonClicked()</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{f0f64b77-b0f3-48e6-9125-b7752de47e7a}</uid>
+                    <uid>{6d5c76c2-a807-434c-b5af-e0f22febdd7d}</uid>
                     <type>2</type>
                     <declaration>-void onionSkinClicked(bool selected)</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{b79fffc5-b0dd-40c3-88de-61f49c174c99}</uid>
+                    <uid>{79bf7b4e-dd66-4b65-b973-27e51ad267bd}</uid>
                     <type>2</type>
                     <declaration>-void onionSkinValueChanged(int value)</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{e8d8b405-5b68-45b0-9667-38b03948164e}</uid>
+                    <uid>{9ce6de8e-e6ce-40f9-8016-c9ce2941bfb2}</uid>
                     <type>2</type>
                     <declaration>-void previewFullSizeClicked(int scale)</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{9f60519b-d028-465b-a24b-ad9a0364f2cf}</uid>
+                    <uid>{311285b7-d8a4-43a7-8cd8-e18ffb04bcad}</uid>
                     <type>2</type>
                     <declaration>-void saveButtonClicked()</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{141c8d92-fe25-4444-aea4-c0e3f9494a69}</uid>
+                    <uid>{8b4b7873-c729-4ea9-b472-d06e62da000a}</uid>
                     <type>2</type>
                     <declaration>-void loadButtonClicked()</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{3192fa64-96ce-431f-a8f4-917b66436396}</uid>
+                    <uid>{4ebaade2-ef6b-4f2b-a966-80a88d3aae00}</uid>
                     <type>2</type>
                     <declaration>-void newButtonClicked()</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{c58c2e88-6f10-45f7-afd3-dd839be1451e}</uid>
+                    <uid>{70e3a696-5638-45a9-acec-360551b3ed4b}</uid>
                     <type>2</type>
                     <declaration>-void newFrameButtonClicked()</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{c238ef6e-b4b4-4861-870d-56a72036fc5a}</uid>
+                    <uid>{26ac6b22-34a8-4a38-8137-ca465994429c}</uid>
                     <type>2</type>
                     <declaration>-void deleteFrame()</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{053f7988-2243-4887-a9c5-95f882b6c157}</uid>
+                    <type>2</type>
+                    <declaration>-void saveButtonClickedSignal()</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{12d197e2-df10-42e6-a24c-b7ea7f831e6b}</uid>
+                    <type>2</type>
+                    <declaration>-void loadButtonClickedSignal()</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{2a22b5ee-463f-4e8d-a397-eb7cb1ef9e2a}</uid>
+                    <type>2</type>
+                    <declaration>-void newFrameButtonClickedSignal()</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{691f4dea-b573-41ef-bfbd-89f41d6f714a}</uid>
+                    <type>2</type>
+                    <declaration>-void deleteFrameSignal()</declaration>
                    </MClassMember>
                   </item>
                  </qlist>
@@ -816,56 +907,56 @@
                  <qlist>
                   <item>
                    <MClassMember>
-                    <uid>{d7a5b40a-945d-4d9f-b6cb-8f6cc951e005}</uid>
+                    <uid>{1ee97d29-bdff-4e81-aa4b-2e2445e04ed7}</uid>
                     <type>1</type>
                     <declaration>-isDrawing: bool</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{ed5b23fe-48a7-4091-9df3-bfb094918b20}</uid>
+                    <uid>{e364114d-0dc6-4e6a-b025-6238353e6116}</uid>
                     <type>1</type>
                     <declaration>- modified: bool</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{3d0ecceb-b8cc-476d-a818-9668060d6099}</uid>
+                    <uid>{13ccb887-43eb-43d5-8c95-8e73d13fd826}</uid>
                     <type>1</type>
                     <declaration>-scribbling: bool</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{baddbcdf-834b-430c-9681-d32ec72604cd}</uid>
+                    <uid>{dd18bdc0-9a96-4ef9-a272-eb5905b85ede}</uid>
                     <type>1</type>
                     <declaration>-penColor: QColor</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{55fbf7e5-c2bd-405f-8cda-64314522a4ae}</uid>
+                    <uid>{21e574a9-627d-4ff9-a043-3726e4b64f3c}</uid>
                     <type>1</type>
                     <declaration>-image: QImage</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{011f98d6-8451-4b6f-9807-d6ccd570222f}</uid>
+                    <uid>{201fb2b6-0fe2-42dd-9182-06d9f12f61a9}</uid>
                     <type>1</type>
                     <declaration>-lastPoint: QPoint</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{43842382-69bf-46ea-80d4-ba5dae9f8f56}</uid>
+                    <uid>{3d912576-94c2-4c58-a943-8c37b6676cd2}</uid>
                     <type>2</type>
                     <declaration>-drawLineTo(const QPoint &amp;endPoint)</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{37062632-4a8f-45c6-b7a8-49433ea1b514}</uid>
+                    <uid>{3499dd44-6acb-4350-a8ff-8bd047b74c95}</uid>
                     <type>2</type>
                     <properties>8</properties>
                     <declaration>#void mousePressEvent(QMouseEvent *event)</declaration>
@@ -873,7 +964,7 @@
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{7d8ed770-9ebe-49f2-8aa7-fcfc03e33761}</uid>
+                    <uid>{d687b317-8cfe-4c60-908d-c20bb0a3046e}</uid>
                     <type>2</type>
                     <properties>8</properties>
                     <declaration>#void mouseMoveEvent(QMouseEvent *event)</declaration>
@@ -881,7 +972,7 @@
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{0547c657-bb5f-41d7-9cd6-b840108c50a0}</uid>
+                    <uid>{8e47b85e-8dbd-43d0-90d8-f9eb190a34d7}</uid>
                     <type>2</type>
                     <properties>8</properties>
                     <declaration>#void mouseReleaseEvent(QMouseEvent *event)</declaration>
@@ -889,7 +980,7 @@
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{fbcbf688-baf1-491e-a039-111926b3dc19}</uid>
+                    <uid>{1338d54a-d317-4a25-9d24-818fcbdedd06}</uid>
                     <type>2</type>
                     <properties>8</properties>
                     <declaration>#void paintEvent(QPaintEvent *event)</declaration>
@@ -897,28 +988,28 @@
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{ba439a5b-04a1-46a5-b636-cccd92772f86}</uid>
+                    <uid>{d1218aee-9da1-4ab1-abb8-a770c76d4bd8}</uid>
                     <type>2</type>
                     <declaration>+DrawingCanvas(QWidget *parent = nullptr)</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{3141944b-da9f-4eda-83cf-1b850dc3e4bb}</uid>
+                    <uid>{659237d0-05e7-483f-a765-52cd61cefc54}</uid>
                     <type>2</type>
                     <declaration>+bool saveImage(const QString &amp;fileName, const char *fileFormat)</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{482bf36d-2cc4-4818-92d2-3574bae309d1}</uid>
+                    <uid>{a1bc21fb-5ab5-499e-974c-4f554e00a00b}</uid>
                     <type>2</type>
                     <declaration>+void setPenColor(const QColor &amp;newColor)</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{d29761cb-35b7-4e1a-b957-00797b961f22}</uid>
+                    <uid>{6b4a5611-52da-48db-a65c-a072ebc951c0}</uid>
                     <type>2</type>
                     <properties>4</properties>
                     <declaration>+bool isModified()</declaration>
@@ -926,7 +1017,7 @@
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{5e9b6a20-8186-483c-b42e-133b24ed38fa}</uid>
+                    <uid>{2aa89d98-61c6-47cb-b63e-5486a665b0fc}</uid>
                     <type>2</type>
                     <properties>4</properties>
                     <declaration>+QColor penColor()</declaration>
@@ -934,16 +1025,30 @@
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{cc4eefbf-8682-4e08-adce-2e31747815ac}</uid>
+                    <uid>{be9ec511-4063-4d93-aabc-aa0eaad6ea88}</uid>
                     <type>2</type>
                     <declaration>+void clearImage()</declaration>
                    </MClassMember>
                   </item>
                   <item>
                    <MClassMember>
-                    <uid>{e5e5fb50-d1e1-41b8-a902-aced1be57e94}</uid>
+                    <uid>{27a8ba87-be69-4f2e-a408-e3a62cf8da0c}</uid>
                     <type>2</type>
                     <declaration>+void print()</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{9688c79b-936c-4a8c-bc9c-5db9d9bf2f28}</uid>
+                    <type>2</type>
+                    <declaration>-void addPixel(Qcolor color, QPoint, point)</declaration>
+                   </MClassMember>
+                  </item>
+                  <item>
+                   <MClassMember>
+                    <uid>{4433c01c-5df6-421c-b441-f9fbaf1b340e}</uid>
+                    <type>2</type>
+                    <declaration>-void deletePixel(QPoint point)</declaration>
                    </MClassMember>
                   </item>
                  </qlist>
