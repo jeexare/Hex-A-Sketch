@@ -22,7 +22,7 @@
      <rect>
       <x>700</x>
       <y>320</y>
-      <width>251</width>
+      <width>395</width>
       <height>131</height>
      </rect>
     </property>
@@ -110,7 +110,7 @@
       <x>700</x>
       <y>460</y>
       <width>251</width>
-      <height>62</height>
+      <height>65</height>
      </rect>
     </property>
     <layout class="QGridLayout" name="gridLayout_2">
@@ -203,32 +203,6 @@
        <height>142</height>
       </rect>
      </property>
-     <widget class="QWidget" name="horizontalLayoutWidget">
-      <property name="geometry">
-       <rect>
-        <x>140</x>
-        <y>0</y>
-        <width>531</width>
-        <height>131</height>
-       </rect>
-      </property>
-      <layout class="QHBoxLayout" name="horizontalLayout">
-       <item>
-        <widget class="QPushButton" name="pushButton">
-         <property name="text">
-          <string>PushButton</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="pushButton_2">
-         <property name="text">
-          <string>PushButton</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
     </widget>
    </widget>
    <widget class="QLabel" name="drawingCanvas">
@@ -312,7 +286,7 @@
      <x>0</x>
      <y>0</y>
      <width>981</width>
-     <height>25</height>
+     <height>26</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
