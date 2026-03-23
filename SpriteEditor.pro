@@ -25,3 +25,6 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 DISTFILES += \
     uml_spriteeditor_brainstorm.qmodel
+
+RESOURCES += \
+    Icons.qrc
