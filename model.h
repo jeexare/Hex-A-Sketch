@@ -1,0 +1,106 @@
+#ifndef MODEL_H
+#define MODEL_H
+
+#include "frame.h"
+#include <QObject>
+#include <vector>
+
+
+using std::vector;
+
+/**
+ * @brief The Model class - Contains the logic for the Model. The Model handles the logic for
+ * file management and the modification of images, as well as controlling the state of images
+ * and frames within a sprite editor project.
+ *
+ * @authors Akshat Dhiman and Matthew Bigelow
+ * @version 03/24/2026
+ */
+class Model : public QObject
+{
+    Q_OBJECT
+public:
+    /**
+     * @brief Model - Constructor for the Model.
+     *
+     * @param parent - Pointer provided by Qt.
+     */
+    explicit Model(QObject *parent = nullptr);
+
+    /**
+     * @brief updatePixel - Updates the pixel at the given coordinates with the given color.
+     *
+     * @param color - The given color.
+     * @param point - The given coordinates.
+     */
+    void updatePixel(QColor color, QPoint point);
+
+    /**
+     * @brief addFrame - Adds a Frame to the current collection of Frames.
+     */
+    void addFrame();
+
+    /**
+     * @brief deleteFrame - Deletes the currently selected Frame from the collection of Frames.
+     */
+    void deleteFrame();
+
+    /**
+     * @brief save - Saves the current project to an .ssp file.
+     */
+    void save();
+
+    /**
+     * @brief load - Loads a project from the selected .ssp file.
+     */
+    void load();
+
+signals:
+    /**
+     * @brief pixelUpdatedSignal - Sends a signal to notify the View that a pixel has been updated.
+     *
+     * @param color - The color of the updated pixel.
+     * @param point - The coordinates of the updated pixel.
+     */
+    void pixelUpdatedSignal(QColor color, QPoint point);
+
+    /**
+     * @brief changeFrame - Sends a signal to notify the View that a Frame has been selected.
+     *
+     * @param currentFrameIndex - The index of the selected Frame.
+     */
+    void changeFrame(int currentFrameIndex);
+
+private:
+    /**
+     * @brief frames - The collection of Frames in this project.
+     */
+    vector<Frame> frames;
+
+    /**
+     * @brief currFrameIndex - The index of the currently selected Frame (Between 1-64, inclusive.).
+     */
+    int currFrameIndex;
+
+    /**
+     * @brief maxFrames - The maximum number of Frames allowed in a project (64).
+     */
+    const int maxFrames = 64;
+
+    /**
+     * @brief isMirrorHorizontal - The boolean flag representing if the horizontal mirror tool is currently selected.
+     */
+    bool isMirrorHorizontal;
+
+    /**
+     * @brief isMirrorVertical - The boolean flag representing if the vertical mirror tool is currently selected.
+     */
+    bool isMirrorVertical;
+
+    /**
+     * @brief imageSize - The size of the sprite image (e.g., 8x8, 128x128).
+     */
+    int imageSize;
+};
+
+#endif // MODEL_H
