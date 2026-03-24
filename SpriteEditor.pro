@@ -17,9 +17,8 @@ SOURCES += \
 
 HEADERS += \
     canvas.h \
-    mainwindow.h
-    frame.h \
     mainwindow.h \
+    frame.h \
     model.h
 
 FORMS += \
