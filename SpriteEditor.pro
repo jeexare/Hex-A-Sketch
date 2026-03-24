@@ -10,12 +10,17 @@ CONFIG += c++17
 
 SOURCES += \
     canvas.cpp \
+    frame.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    model.cpp
 
 HEADERS += \
     canvas.h \
     mainwindow.h
+    frame.h \
+    mainwindow.h \
+    model.h
 
 FORMS += \
     mainwindow.ui
