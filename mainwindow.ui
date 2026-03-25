@@ -22,7 +22,7 @@
      <rect>
       <x>700</x>
       <y>320</y>
-      <width>395</width>
+      <width>251</width>
       <height>131</height>
      </rect>
     </property>
@@ -38,8 +38,15 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#eraserButton { background-color: rgb(70, 70, 70) }</string>
+       </property>
        <property name="text">
-        <string>Eraser</string>
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="resources.qrc">
+         <normaloff>:/icons/eraser.svg</normaloff>:/icons/eraser.svg</iconset>
        </property>
       </widget>
      </item>
@@ -51,8 +58,15 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#horizontalMirrorButton { background-color: rgb(70, 70, 70) }</string>
+       </property>
        <property name="text">
-        <string>HMirror</string>
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="resources.qrc">
+         <normaloff>:/icons/flipHorizontal.svg</normaloff>:/icons/flipHorizontal.svg</iconset>
        </property>
       </widget>
      </item>
@@ -64,8 +78,15 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#verticalMirrorButton { background-color: rgb(70, 70, 70) }</string>
+       </property>
        <property name="text">
-        <string>VMirror</string>
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="resources.qrc">
+         <normaloff>:/icons/flipVertical.svg</normaloff>:/icons/flipVertical.svg</iconset>
        </property>
       </widget>
      </item>
@@ -77,8 +98,18 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#penButton { background-color: rgb(70, 70, 70) }</string>
+       </property>
        <property name="text">
-        <string>Pen</string>
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="resources.qrc">
+         <normaloff>:/icons/pen.svg</normaloff>:/icons/pen.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>false</bool>
        </property>
       </widget>
      </item>
@@ -89,6 +120,9 @@
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#selectColor { background-color: rgb(70, 70, 70) }</string>
        </property>
        <property name="text">
         <string>Select Color</string>
@@ -321,7 +355,9 @@
    <container>1</container>
   </customwidget>
  </customwidgets>
- <resources/>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
  <connections>
   <connection>
    <sender>fpsSlider</sender>

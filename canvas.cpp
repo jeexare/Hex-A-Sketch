@@ -41,7 +41,6 @@ void Canvas::mouseMoveEvent(QMouseEvent *event)
 
         if (currentPixel != lastPixel && currentPixel.x() >= 0 && currentPixel.x() < imageSize
             && currentPixel.y() >= 0 && currentPixel.y() < imageSize) {
-            std::cout << "Drawing at (" << currentPixel.x() << ", " << currentPixel.y() << ") ";
             drawPixel(currentPixel);
         }
     }

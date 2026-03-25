@@ -3,25 +3,21 @@
 #include "canvas.h"
 #include "ui_mainwindow.h"
 
-MainWindow::MainWindow(QWidget *parent)
+MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
 
-    imageSize = model->getImageSize();
+    imageSize = 32; // model->getImageSize()
+    scaleFactor = (double) canvasSize / (double) imageSize;
 
-    scaleFactor = (canvasSize / imageSize);
-
-    colorDialog = new QColorDialog(parent);
     penCursor = new QCursor();
     eraserCursor = new QCursor();
-
-    connect(ui->selectColor, &QPushButton::clicked,
-            colorDialog, [this](){ colorDialog->open(); });
             
     ui->canvas->showFullScreen();
     color = Qt::white;
+
 }
 
 MainWindow::~MainWindow()

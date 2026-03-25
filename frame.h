@@ -20,7 +20,7 @@ public:
      *
      * @param size - The given size.
      */
-    Frame(int size);
+    Frame();
 
     /**
      * @brief getPixel - Returns the color value of the given point in this Frame.

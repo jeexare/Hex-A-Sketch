@@ -4,7 +4,6 @@
 
 #include "qpushbutton.h"
 #include "model.h"
-#include "canvas.h"
 #include <QColorDialog>
 #include <QMainWindow>
 
@@ -34,7 +33,7 @@ public:
      *
      * @param parent - Pointer provided by Qt.
      */
-    MainWindow(QWidget *parent = nullptr);
+    MainWindow(Model *model, QWidget *parent = nullptr);
 
     /**
      * @brief ~MainWindow - Destructor for the MainWindow View.
@@ -45,14 +44,14 @@ public:
 private slots:
     void on_selectColor_clicked();
 
-    /**
-     * @brief updatePixel - Slot to receive a signal from
-     * the Canvas to update the corresponding pixel in the Model's frames.
-     *
-     * @param color - The color of the pixel changed.
-     * @param point - The coordinate of the pixel changed.
-     */
-    void updatePixel(QColor color, QPoint point);
+    // /**
+    //  * @brief updatePixel - Slot to receive a signal from
+    //  * the Canvas to update the corresponding pixel in the Model's frames.
+    //  *
+    //  * @param color - The color of the pixel changed.
+    //  * @param point - The coordinate of the pixel changed.
+    //  */
+    // void updatePixel(QColor color, QPoint point);
 
 signals:
 
@@ -102,12 +101,6 @@ private:
     Ui::MainWindow *ui;
 
     /**
-     * @brief model - Instance of the Model class that holds the logic of the
-     * frames. Used to communicate between the view and the Canvas.
-     */
-    Model* model;
-
-    /**
      * @brief canvasSize - The size of the Canvas display size.
      */
     const int canvasSize = 500;
@@ -121,16 +114,15 @@ private:
      * @brief scaleFactor - The scaling factor from drawing onto the Canvas
      * and calculating the corresponding sprite pixel to draw.
      *
-     * This is the canvasSize / imageSize ??????????????????????????????? TODOOOOOOOOOOOOOO
+     * This is canvasSize / imageSize.
      */
-    int scaleFactor;
+    double scaleFactor;
 
     // QPushButton penButton;
     // QPushButton eraserButton;
     // QPushButton horizontalMirrorButton;
     // QPushButton verticalMirrorButton;
     // QPushButton selectColor;
-    QColorDialog* colorDialog;
     // QLabel colorPreview;
     // QFormLayout tools;
     QCursor* penCursor;
@@ -145,14 +137,6 @@ private:
     // QAction loadButton;
     // QAction newButton;
     // QButton newFrameButton;
-
-    /**
-     * @brief canvas - Canvas instance that holds the data related to
-     * drawing the sprite. This uses mouse events and a scaling
-     * factor of the canvas size in relation to the sprite's dimensions
-     * to draw.
-     */
-    Canvas* canvas;
 
     /**
      * @brief frames - Stores the frames to display in the ScrollArea, in combination
