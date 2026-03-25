@@ -55,6 +55,11 @@ public:
      */
     void load();
 
+    /**
+     * @brief getImageSize - Gets the image size of the sprite.
+     */
+    int getImageSize();
+
 signals:
     /**
      * @brief pixelUpdatedSignal - Sends a signal to notify the View that a pixel has been updated.

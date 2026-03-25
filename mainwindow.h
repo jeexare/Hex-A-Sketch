@@ -3,6 +3,8 @@
 #define MAINWINDOW_H
 
 #include "qpushbutton.h"
+#include "model.h"
+#include "canvas.h"
 #include <QColorDialog>
 #include <QMainWindow>
 
@@ -99,12 +101,12 @@ private:
      * @brief model - Instance of the Model class that holds the logic of the
      * frames. Used to communicate between the view and the Canvas.
      */
-    // Model model;
+    Model* model;
 
     /**
      * @brief canvasSize - The size of the Canvas display size.
      */
-    const int canvasSize;
+    int canvasSize;
 
     /**
      * @brief imageSize - The size of the sprite image (e.g., 16x16, 8x8 pixels).
@@ -124,11 +126,11 @@ private:
     // QPushButton horizontalMirrorButton;
     // QPushButton verticalMirrorButton;
     // QPushButton selectColor;
-    QColorDialog colorDialog;
+    QColorDialog* colorDialog;
     // QLabel colorPreview;
     // QFormLayout tools;
-    QCursor penCursor;
-    QCursor eraserCursor;
+    QCursor* penCursor;
+    QCursor* eraserCursor;
     // QSlider fpsSlider;
     // QCheckBox previewFullSizeButton;
     // QCheckBox onionSkinToggleButton;
@@ -146,7 +148,7 @@ private:
      * factor of the canvas size in relation to the sprite's dimensions
      * to draw.
      */
-    // Canvas canvas;
+    Canvas* canvas;
 
     /**
      * @brief frames - Stores the frames to display in the ScrollArea, in combination

@@ -26,7 +26,7 @@
       <height>131</height>
      </rect>
     </property>
-    <layout class="QGridLayout" name="gridLayout">
+    <layout class="QGridLayout" name="toolGridLayout">
      <property name="sizeConstraint">
       <enum>QLayout::SizeConstraint::SetDefaultConstraint</enum>
      </property>
@@ -113,9 +113,9 @@
       <height>65</height>
      </rect>
     </property>
-    <layout class="QGridLayout" name="gridLayout_2">
+    <layout class="QGridLayout" name="onionGridLayout">
      <item row="1" column="1">
-      <widget class="QSlider" name="horizontalSlider">
+      <widget class="QSlider" name="onionOpacitySlider">
        <property name="cursor">
         <cursorShape>ArrowCursor</cursorShape>
        </property>
@@ -146,21 +146,21 @@
       </widget>
      </item>
      <item row="1" column="0">
-      <widget class="QLabel" name="label">
+      <widget class="QLabel" name="opacityLabel">
        <property name="text">
         <string>Opacity</string>
        </property>
       </widget>
      </item>
      <item row="1" column="2">
-      <widget class="QLabel" name="label_2">
+      <widget class="QLabel" name="opacityValueLabel">
        <property name="text">
         <string>50%</string>
        </property>
       </widget>
      </item>
      <item row="0" column="0" colspan="3">
-      <widget class="QCheckBox" name="checkBox">
+      <widget class="QCheckBox" name="onionSkinToggleButton">
        <property name="text">
         <string>Enable Onion Skin</string>
        </property>
@@ -194,18 +194,18 @@
     <property name="widgetResizable">
      <bool>true</bool>
     </property>
-    <widget class="QWidget" name="scrollAreaWidgetContents">
+    <widget class="QWidget" name="scrollAreaFrameLayout">
      <property name="geometry">
       <rect>
        <x>0</x>
        <y>0</y>
        <width>869</width>
-       <height>142</height>
+       <height>149</height>
       </rect>
      </property>
     </widget>
    </widget>
-   <widget class="QLabel" name="drawingCanvas">
+   <widget class="QLabel" name="canvas">
     <property name="geometry">
      <rect>
       <x>110</x>
@@ -227,7 +227,7 @@
       <height>311</height>
      </rect>
     </property>
-    <layout class="QGridLayout" name="gridLayout_3">
+    <layout class="QGridLayout" name="previewGridLayout">
      <item row="1" column="0" colspan="2">
       <widget class="QLabel" name="previewCanvas">
        <property name="text">
@@ -236,7 +236,7 @@
       </widget>
      </item>
      <item row="2" column="1">
-      <widget class="QSlider" name="horizontalSlider_2">
+      <widget class="QSlider" name="fpsSlider">
        <property name="minimum">
         <number>1</number>
        </property>
@@ -258,7 +258,7 @@
       </widget>
      </item>
      <item row="2" column="0">
-      <widget class="QLabel" name="label_3">
+      <widget class="QLabel" name="fpsLabel">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
          <horstretch>0</horstretch>
@@ -271,7 +271,7 @@
       </widget>
      </item>
      <item row="0" column="0" colspan="2">
-      <widget class="QCheckBox" name="checkBox_2">
+      <widget class="QCheckBox" name="previewFullSizeButton">
        <property name="text">
         <string>CheckBox</string>
        </property>
@@ -286,7 +286,7 @@
      <x>0</x>
      <y>0</y>
      <width>981</width>
-     <height>25</height>
+     <height>17</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
@@ -317,5 +317,22 @@
   </action>
  </widget>
  <resources/>
- <connections/>
+ <connections>
+  <connection>
+   <sender>fpsSlider</sender>
+   <signal>valueChanged(int)</signal>
+   <receiver>fpsLabel</receiver>
+   <slot>setNum(int)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>771</x>
+     <y>311</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>706</x>
+     <y>316</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
 </ui>
