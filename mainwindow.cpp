@@ -14,6 +14,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     imageSize = 32; // model->getImageSize()
     scaleFactor = (double) canvasSize / (double) imageSize;
 
+    penColor = QColor(0,0,0);
     ui->colorPreview->setStyleSheet("QLabel#colorPreview { background-color: rgb(0, 0, 0); }");
 
     QPixmap penCursorPixmap(":/icons/penCursor.svg");
@@ -22,8 +23,10 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     penCursor = QCursor(penCursorPixmap, 0, 0);
     eraserCursor = QCursor(eraserCursorPixmap, 0, 0);
 
-    connect(ui->penButton, &QPushButton::clicked, this, [this]() { setCursor(penCursor); });
-    connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { setCursor(eraserCursor); });
+    setCursor(penCursor);
+
+    connect(ui->penButton, &QPushButton::clicked, this, [this]() { setCursor(penCursor); penButtonClicked(); });
+    connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { setCursor(eraserCursor); eraserButtonClicked(); });
             
     ui->canvas->showFullScreen();
 }
@@ -36,15 +39,25 @@ MainWindow::~MainWindow()
 void MainWindow::on_selectColor_clicked()
 {
     QColorDialog colorDialog;
-    color = colorDialog.getColor(color, this, tr("Select Color"), QColorDialog::ShowAlphaChannel);
-    ui->canvas->setPenColor(color);
+    penColor = colorDialog.getColor(color, this, tr("Select Color"), QColorDialog::ShowAlphaChannel);
+    ui->canvas->setPenColor(penColor);
 
     std::ostringstream rgbColorStream;
     rgbColorStream << "QLabel#colorPreview { background-color: rgba(" <<
-        color.red() << ", " << color.green() << ", " <<
-        color.blue() << ", " << color.alpha() << "); }";
+        penColor.red() << ", " << penColor.green() << ", " <<
+        penColor.blue() << ", " << penColor.alpha() << "); }";
 
     std::string rgbColorString = rgbColorStream.str();
 
     ui->colorPreview->setStyleSheet(QString::fromStdString(rgbColorString));
+}
+
+void MainWindow::eraserButtonClicked()
+{
+    ui->canvas->setPenColor(QColor(0, 0, 0, 0));
+}
+
+void MainWindow::penButtonClicked()
+{
+    ui->canvas->setPenColor(penColor);
 }

@@ -118,25 +118,10 @@ private:
      */
     double scaleFactor;
 
-    // QPushButton penButton;
-    // QPushButton eraserButton;
-    // QPushButton horizontalMirrorButton;
-    // QPushButton verticalMirrorButton;
-    // QPushButton selectColor;
-    // QLabel colorPreview;
-    // QFormLayout tools;
+    QColor penColor;
+
     QCursor penCursor;
     QCursor eraserCursor;
-    // QSlider fpsSlider;
-    // QCheckBox previewFullSizeButton;
-    // QCheckBox onionSkinToggleButton;
-    // QSlider onionOpacitySlider;
-    // QMenuBar menu;
-    // QMenu fileOptions;
-    // QAction saveButton;
-    // QAction loadButton;
-    // QAction newButton;
-    // QButton newFrameButton;
 
     /**
      * @brief frames - Stores the frames to display in the ScrollArea, in combination
