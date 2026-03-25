@@ -3,10 +3,10 @@
 
 #include "frame.h"
 #include <QObject>
-#include <vector>
+//#include <vector> //TODO: Changed from std::vector to QVector for frames to support serialization
 
 
-using std::vector;
+//using std::vector;
 
 /**
  * @brief The Model class - Contains the logic for the Model. The Model handles the logic for
@@ -75,7 +75,7 @@ private:
     /**
      * @brief frames - The collection of Frames in this project.
      */
-    vector<Frame> frames;
+    QVector<Frame> frames;
 
     /**
      * @brief currFrameIndex - The index of the currently selected Frame (Between 1-64, inclusive.).
@@ -101,6 +101,10 @@ private:
      * @brief imageSize - The size of the sprite image (e.g., 8x8, 128x128).
      */
     int imageSize;
+
+    //Operator overload for JSON serialization
+    friend QDataStream &operator<<(QDataStream &out, const Model &);
+    friend QDataStream &operator>>(QDataStream &in, Model &);
 };
 
 #endif // MODEL_H

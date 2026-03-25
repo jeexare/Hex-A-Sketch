@@ -1,11 +1,16 @@
 #include "model.h"
 #include "frame.h"
 
+#include<QJsonDocument>
+#include<QJsonObject>
+#include<QJsonArray>
+#include<QFile>
+
 Model::Model(QObject *parent)
     : QObject{parent}
 {
     Frame frame;
-    vector<Frame> frames = {frame};
+    QVector<Frame> frames = {frame};
 
     currFrameIndex = 0;
 
@@ -43,10 +48,44 @@ void Model::deleteFrame()
 
 void Model::save()
 {
+    //TODO: Replace with user chosen path from param
+    QFile saveFile("project.ssp");
 
+    if(!saveFile.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)){
+        //TODO: Determine how we want to handle errors, should live in style sheet for assignment 8 submission
+        return;
+    }
+
+    QJsonObject modelJsonObject;
+    modelJsonObject["imageSize"] = imageSize;
+    //Serialize frame data
+    QJsonArray framesJsonArray;
+    for(const Frame &frame : std::as_const(frames)){
+        QJsonObject frameJsonObject = frame.serialize();
+        framesJsonArray.append(frameJsonObject);
+    }
+    modelJsonObject["frames"] = framesJsonArray;
+
+    QJsonDocument jsonDoc(modelJsonObject);
+    saveFile.write(jsonDoc.toJson());
+    saveFile.close();
 }
 
 void Model::load()
 {
 
+}
+
+
+QDataStream &operator<<(QDataStream &out, const Model &item){
+    out << item.frames;
+    out << item.imageSize;
+    return out;
+}
+
+
+QDataStream &operator>>(QDataStream &in, Model &item){
+    in >> item.frames;
+    in >> item.imageSize;
+    return in;
 }
