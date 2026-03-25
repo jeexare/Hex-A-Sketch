@@ -21,7 +21,7 @@ public:
 private:
     int imageSize;
     const int canvasSize;
-    int scaleFactor;
+    double scaleFactor;
     bool isDrawing;
     bool modified;
     QColor penColor;
