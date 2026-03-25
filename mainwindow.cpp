@@ -2,6 +2,8 @@
 #include <QColorDialog>
 #include "canvas.h"
 #include "ui_mainwindow.h"
+#include <string>
+#include <sstream>
 
 MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent)
@@ -11,6 +13,8 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     imageSize = 32; // model->getImageSize()
     scaleFactor = (double) canvasSize / (double) imageSize;
+
+    ui->colorPreview->setStyleSheet("QLabel#colorPreview { background-color: rgb(0, 0, 0); }");
 
     QPixmap penCursorPixmap(":/icons/penCursor.svg");
     QPixmap eraserCursorPixmap(":/icons/eraserCursor.svg");
@@ -22,7 +26,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { setCursor(eraserCursor); });
             
     ui->canvas->showFullScreen();
-    color = Qt::white;
 }
 
 MainWindow::~MainWindow()
@@ -35,4 +38,13 @@ void MainWindow::on_selectColor_clicked()
     QColorDialog colorDialog;
     color = colorDialog.getColor(color, this, tr("Select Color"), QColorDialog::ShowAlphaChannel);
     ui->canvas->setPenColor(color);
+
+    std::ostringstream rgbColorStream;
+    rgbColorStream << "QLabel#colorPreview { background-color: rgba(" <<
+        color.red() << ", " << color.green() << ", " <<
+        color.blue() << ", " << color.alpha() << "); }";
+
+    std::string rgbColorString = rgbColorStream.str();
+
+    ui->colorPreview->setStyleSheet(QString::fromStdString(rgbColorString));
 }
