@@ -13,6 +13,7 @@ Canvas::Canvas(QWidget *parent)
     modified = false;
     penColor = Qt::black;
     image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
+    image.fill(Qt::white);
     lastPixel = QPoint(-1, -1);
 }
 
@@ -61,6 +62,10 @@ void Canvas::paintEvent(QPaintEvent *event)
 void Canvas::drawPixel(const QPoint &currentPixel)
 {
     QPainter painter(&image);
+    painter.eraseRect(currentPixel.x() * scaleFactor,
+                      currentPixel.y() * scaleFactor,
+                      scaleFactor,
+                      scaleFactor);
     painter.fillRect(currentPixel.x() * scaleFactor,
                      currentPixel.y() * scaleFactor,
                      scaleFactor,

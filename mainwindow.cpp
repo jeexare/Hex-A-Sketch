@@ -9,6 +9,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     ui->canvas->showFullScreen();
+    color = Qt::white;
 }
 
 MainWindow::~MainWindow()
@@ -19,9 +20,6 @@ MainWindow::~MainWindow()
 void MainWindow::on_selectColor_clicked()
 {
     QColorDialog colorDialog;
-    QColor color = colorDialog.getColor(Qt::white,
-                                        this,
-                                        tr("Select Color"),
-                                        QColorDialog::ShowAlphaChannel);
+    color = colorDialog.getColor(color, this, tr("Select Color"), QColorDialog::ShowAlphaChannel);
     ui->canvas->setPenColor(color);
 }
