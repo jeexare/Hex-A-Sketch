@@ -16,6 +16,10 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
+    QColor color;
+
+private slots:
+    void on_selectColor_clicked();
 
 private:
     Ui::MainWindow *ui;
