@@ -1,4 +1,6 @@
 #include "mainwindow.h"
+#include <QColorDialog>
+#include "canvas.h"
 #include "ui_mainwindow.h"
 
 MainWindow::MainWindow(QWidget *parent)
@@ -6,9 +8,6 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-
-    model = new Model(parent);
-    canvas = new Canvas(parent);
 
     canvasSize = canvas->getImage().width();
     imageSize = model->getImageSize();
@@ -21,9 +20,19 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(ui->selectColor, &QPushButton::clicked,
             colorDialog, [this](){ colorDialog->open(); });
+            
+    ui->canvas->showFullScreen();
+    color = Qt::white;
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::on_selectColor_clicked()
+{
+    QColorDialog colorDialog;
+    color = colorDialog.getColor(color, this, tr("Select Color"), QColorDialog::ShowAlphaChannel);
+    ui->canvas->setPenColor(color);
 }

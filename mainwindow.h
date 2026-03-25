@@ -40,6 +40,10 @@ public:
      * @brief ~MainWindow - Destructor for the MainWindow View.
      */
     ~MainWindow();
+    QColor color;
+
+private slots:
+    void on_selectColor_clicked();
 
     /**
      * @brief updatePixel - Slot to receive a signal from

@@ -16,10 +16,10 @@ SOURCES += \
     model.cpp
 
 HEADERS += \
-    canvas.h \
-    mainwindow.h \
     frame.h \
-    model.h
+    mainwindow.h \
+    model.h \
+    canvas.h
 
 FORMS += \
     mainwindow.ui
