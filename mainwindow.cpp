@@ -9,7 +9,6 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    canvasSize = canvas->getImage().width();
     imageSize = model->getImageSize();
 
     scaleFactor = (canvasSize / imageSize);

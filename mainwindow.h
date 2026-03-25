@@ -110,7 +110,7 @@ private:
     /**
      * @brief canvasSize - The size of the Canvas display size.
      */
-    int canvasSize;
+    const int canvasSize = 500;
 
     /**
      * @brief imageSize - The size of the sprite image (e.g., 16x16, 8x8 pixels).
