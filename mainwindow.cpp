@@ -12,12 +12,17 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     imageSize = 32; // model->getImageSize()
     scaleFactor = (double) canvasSize / (double) imageSize;
 
-    penCursor = new QCursor();
-    eraserCursor = new QCursor();
+    QPixmap penCursorPixmap(":/icons/penCursor.svg");
+    QPixmap eraserCursorPixmap(":/icons/eraserCursor.svg");
+
+    penCursor = QCursor(penCursorPixmap, 0, 0);
+    eraserCursor = QCursor(eraserCursorPixmap, 0, 0);
+
+    connect(ui->penButton, &QPushButton::clicked, this, [this]() { setCursor(penCursor); });
+    connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { setCursor(eraserCursor); });
             
     ui->canvas->showFullScreen();
     color = Qt::white;
-
 }
 
 MainWindow::~MainWindow()

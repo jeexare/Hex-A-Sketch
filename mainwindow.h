@@ -125,8 +125,8 @@ private:
     // QPushButton selectColor;
     // QLabel colorPreview;
     // QFormLayout tools;
-    QCursor* penCursor;
-    QCursor* eraserCursor;
+    QCursor penCursor;
+    QCursor eraserCursor;
     // QSlider fpsSlider;
     // QCheckBox previewFullSizeButton;
     // QCheckBox onionSkinToggleButton;

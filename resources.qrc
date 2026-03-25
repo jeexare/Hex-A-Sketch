@@ -4,5 +4,7 @@
         <file>pen.svg</file>
         <file>flipVertical.svg</file>
         <file>flipHorizontal.svg</file>
+        <file>eraserCursor.svg</file>
+        <file>penCursor.svg</file>
     </qresource>
 </RCC>
