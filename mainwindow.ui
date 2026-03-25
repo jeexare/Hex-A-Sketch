@@ -148,6 +148,20 @@
      </rect>
     </property>
     <layout class="QGridLayout" name="onionGridLayout">
+     <item row="0" column="0" colspan="3">
+      <widget class="QCheckBox" name="onionSkinToggleButton">
+       <property name="text">
+        <string>Enable Onion Skin</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="QLabel" name="opacityValueLabel">
+       <property name="text">
+        <string>50</string>
+       </property>
+      </widget>
+     </item>
      <item row="1" column="1">
       <widget class="QSlider" name="onionOpacitySlider">
        <property name="cursor">
@@ -186,17 +200,10 @@
        </property>
       </widget>
      </item>
-     <item row="1" column="2">
-      <widget class="QLabel" name="opacityValueLabel">
+     <item row="1" column="3">
+      <widget class="QLabel" name="percentageSignLabel">
        <property name="text">
-        <string>50%</string>
-       </property>
-      </widget>
-     </item>
-     <item row="0" column="0" colspan="3">
-      <widget class="QCheckBox" name="onionSkinToggleButton">
-       <property name="text">
-        <string>Enable Onion Skin</string>
+        <string>%</string>
        </property>
       </widget>
      </item>
@@ -249,14 +256,34 @@
      </rect>
     </property>
     <layout class="QGridLayout" name="previewGridLayout">
-     <item row="1" column="0" colspan="2">
+     <item row="1" column="0" colspan="3">
       <widget class="QLabel" name="previewCanvas">
        <property name="text">
         <string>TextLabel</string>
        </property>
       </widget>
      </item>
-     <item row="2" column="1">
+     <item row="0" column="0" colspan="3">
+      <widget class="QCheckBox" name="previewFullSizeButton">
+       <property name="text">
+        <string>CheckBox</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="fpsValueLabel">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="text">
+        <string>16</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="2">
       <widget class="QSlider" name="fpsSlider">
        <property name="minimum">
         <number>1</number>
@@ -278,23 +305,10 @@
        </property>
       </widget>
      </item>
-     <item row="2" column="0">
-      <widget class="QLabel" name="fpsLabel">
-       <property name="sizePolicy">
-        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-         <horstretch>0</horstretch>
-         <verstretch>0</verstretch>
-        </sizepolicy>
-       </property>
+     <item row="2" column="1">
+      <widget class="QLabel" name="fpsTitleLabel">
        <property name="text">
-        <string>1 FPS</string>
-       </property>
-      </widget>
-     </item>
-     <item row="0" column="0" colspan="2">
-      <widget class="QCheckBox" name="previewFullSizeButton">
-       <property name="text">
-        <string>CheckBox</string>
+        <string>FPS</string>
        </property>
       </widget>
      </item>
@@ -362,7 +376,7 @@
   <connection>
    <sender>fpsSlider</sender>
    <signal>valueChanged(int)</signal>
-   <receiver>fpsLabel</receiver>
+   <receiver>fpsValueLabel</receiver>
    <slot>setNum(int)</slot>
    <hints>
     <hint type="sourcelabel">
@@ -372,6 +386,22 @@
     <hint type="destinationlabel">
      <x>706</x>
      <y>316</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>onionOpacitySlider</sender>
+   <signal>valueChanged(int)</signal>
+   <receiver>opacityValueLabel</receiver>
+   <slot>setNum(int)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>834</x>
+     <y>525</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>922</x>
+     <y>520</y>
     </hint>
    </hints>
   </connection>
