@@ -1,6 +1,9 @@
 #ifndef CANVAS_H
 #define CANVAS_H
 
+#include <QLabel>
+#include <QMouseEvent>
+#include <QPainter>
 #include <QWidget>
 
 class Canvas : public QWidget
@@ -13,6 +16,7 @@ public:
     QColor getPenColor() const { return penColor; }
     QImage getImage() const { return image; }
     void clearImage();
+    void setImage(QImage image);
 
 private:
     int imageSize;
@@ -22,18 +26,15 @@ private:
     bool modified;
     QColor penColor;
     QImage image;
-    QPoint point;
+    QPoint lastPixel;
 
-    void drawLineTo(const QPoint &endPoint);
+    void drawPixel(const QPoint &endPoint);
 
 protected:
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
     void paintEvent(QPaintEvent *event) override;
-
-public slots:
-    void changeCanvasFrame(QImage image);
 
 signals:
     void updatePixelSignal(QColor color, QPoint point);
