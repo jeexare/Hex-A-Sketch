@@ -10,7 +10,7 @@ Canvas::Canvas(QWidget *parent, int imageSize, int canvasSize)
 {
     this->imageSize = imageSize;
     this->canvasSize = canvasSize;
-    scaleFactor = canvasSize / imageSize;
+    scaleFactor = (double) canvasSize / imageSize;
 
     // backgroundImage = QImage("qrc:/Background/transparent.jpg");
     isDrawing = false;
