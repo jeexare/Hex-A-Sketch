@@ -10,6 +10,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    popup = new newSpriteDialog();
 
     imageSize = 32; // model->getImageSize()
     scaleFactor = (double) canvasSize / (double) imageSize;
@@ -24,10 +25,15 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     eraserCursor = QCursor(eraserCursorPixmap, 0, 0);
     setCursor(penCursor);
 
+    popup->exec();
+
     connect(ui->penButton, &QPushButton::clicked, this, [this]() { setCursor(penCursor); penButtonClicked(); });
     connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { setCursor(eraserCursor); eraserButtonClicked(); });
     connect(ui->canvas, &Canvas::updatePixelSignal, this, &MainWindow::updatePixel);
-    connect(this, &MainWindow::updatePixelSignal, model, &Model::updatePixel);
+    // connect(this, &MainWindow::updatePixelSignal, model, &Model::updatePixel);
+    // connect(ui->actionLoad, &QAction::triggered, model, &Model::load);
+    // connect(ui->actionSave, &QAction::triggered, model, &Model::save);
+    connect(ui->actionNew, &QAction::triggered, this, &MainWindow::showPopup);
 }
 
 MainWindow::~MainWindow()
@@ -63,4 +69,9 @@ void MainWindow::eraserButtonClicked()
 void MainWindow::penButtonClicked()
 {
     ui->canvas->setPenColor(color);
+}
+
+void MainWindow::showPopup()
+{
+    popup->exec();
 }

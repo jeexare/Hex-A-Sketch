@@ -6,6 +6,7 @@
 #include "model.h"
 #include <QColorDialog>
 #include <QMainWindow>
+#include "newspritedialog.h"
 
 using std::vector;
 
@@ -62,6 +63,12 @@ private slots:
      * @param point - The coordinate of the pixel changed.
      */
     void updatePixel(QColor color, QPoint point);
+
+    /**
+     * @brief showPopup - Shows the newSpriteDialog popup prompting the user
+     * for an imageSize.
+     */
+    void showPopup();
 
 signals:
 
@@ -120,6 +127,11 @@ private:
      * @brief ui - ui pointer provided by Qt.
      */
     Ui::MainWindow *ui;
+
+    /**
+     * @brief popup - Popup window to ask the user for the imageSize upon new creation.
+     */
+    newSpriteDialog* popup;
 
     /**
      * @brief canvasSize - The size of the Canvas display size.

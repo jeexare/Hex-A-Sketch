@@ -13,16 +13,19 @@ SOURCES += \
     frame.cpp \
     main.cpp \
     mainwindow.cpp \
-    model.cpp
+    model.cpp \
+    newspritedialog.cpp
 
 HEADERS += \
     frame.h \
     mainwindow.h \
     model.h \
-    canvas.h
+    canvas.h \
+    newspritedialog.h
 
 FORMS += \
-    mainwindow.ui
+    mainwindow.ui \
+    newspritedialog.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
