@@ -84,5 +84,6 @@ void MainWindow::newProject(int valueImageSize)
     scaleFactor = (double) canvasSize / (double) imageSize;
 
     // Send imageSize to model    TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+    // signal to model: resetModelSignal(int imageSize) -> slot in model: (int imageSize)
     // Send scaleFactor to canvas TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
 }
