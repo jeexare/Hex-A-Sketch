@@ -39,13 +39,13 @@ MainWindow::~MainWindow()
 void MainWindow::on_selectColor_clicked()
 {
     QColorDialog colorDialog;
-    penColor = colorDialog.getColor(color, this, tr("Select Color"), QColorDialog::ShowAlphaChannel);
-    ui->canvas->setPenColor(penColor);
+    color = colorDialog.getColor(color, this, tr("Select Color"), QColorDialog::ShowAlphaChannel);
+    ui->canvas->setPenColor(color);
 
     std::ostringstream rgbColorStream;
     rgbColorStream << "QLabel#colorPreview { background-color: rgba(" <<
-        penColor.red() << ", " << penColor.green() << ", " <<
-        penColor.blue() << ", " << penColor.alpha() << "); }";
+        color.red() << ", " << color.green() << ", " <<
+        color.blue() << ", " << color.alpha() << "); }";
 
     std::string rgbColorString = rgbColorStream.str();
 
@@ -59,5 +59,5 @@ void MainWindow::eraserButtonClicked()
 
 void MainWindow::penButtonClicked()
 {
-    ui->canvas->setPenColor(penColor);
+    ui->canvas->setPenColor(color);
 }

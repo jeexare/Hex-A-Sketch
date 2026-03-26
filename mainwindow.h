@@ -39,6 +39,12 @@ public:
      * @brief ~MainWindow - Destructor for the MainWindow View.
      */
     ~MainWindow();
+
+    /**
+     * @brief color - The active color. Given by the QColorDialog.
+     * Will set the color for the pen on the canvas, as well as in the colorPreview.
+     * Default is black, rgba(0,0,0,255).
+     */
     QColor color;
 
 private slots:
@@ -98,6 +104,9 @@ signals:
     void changeCanvasFrameSignal(QImage image);
 
 private:
+    /**
+     * @brief ui - ui pointer provided by Qt.
+     */
     Ui::MainWindow *ui;
 
     /**
@@ -118,9 +127,14 @@ private:
      */
     double scaleFactor;
 
-    QColor penColor;
-
+    /**
+     * @brief penCursor - Contains an icon to represent the user's drawing state: drawing.
+     */
     QCursor penCursor;
+
+    /**
+     * @brief eraserCursor - Contains an icon to represent the user's drawing state: erasing.
+     */
     QCursor eraserCursor;
 
     /**
