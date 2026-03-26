@@ -52,33 +52,8 @@
     </rect>
    </property>
    <property name="currentText">
-    <string>32x32</string>
+    <string/>
    </property>
-   <item>
-    <property name="text">
-     <string>8x8</string>
-    </property>
-   </item>
-   <item>
-    <property name="text">
-     <string>16x16</string>
-    </property>
-   </item>
-   <item>
-    <property name="text">
-     <string>32x32</string>
-    </property>
-   </item>
-   <item>
-    <property name="text">
-     <string>64x64</string>
-    </property>
-   </item>
-   <item>
-    <property name="text">
-     <string>128x128</string>
-    </property>
-   </item>
   </widget>
  </widget>
  <resources/>
@@ -90,8 +65,8 @@
    <slot>accept()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>248</x>
-     <y>254</y>
+     <x>240</x>
+     <y>224</y>
     </hint>
     <hint type="destinationlabel">
      <x>157</x>
@@ -106,8 +81,8 @@
    <slot>reject()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>316</x>
-     <y>260</y>
+     <x>240</x>
+     <y>230</y>
     </hint>
     <hint type="destinationlabel">
      <x>286</x>

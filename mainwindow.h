@@ -70,6 +70,14 @@ private slots:
      */
     void showPopup();
 
+    /**
+     * @brief newProject - Creates a new sprite project, resetting the model
+     * and canvas, and initializing the imageSize.
+     *
+     * @param valueImageSize - The value to set the imageSize for the new project.
+     */
+    void newProject(int valueImageSize);
+
 signals:
 
     /**

@@ -12,9 +12,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     ui->setupUi(this);
     popup = new newSpriteDialog();
 
-    imageSize = 32; // model->getImageSize()
-    scaleFactor = (double) canvasSize / (double) imageSize;
-
     color = QColor(0,0,0);
     ui->colorPreview->setStyleSheet("QLabel#colorPreview { background-color: rgb(0, 0, 0); }");
     ui->canvas->showFullScreen();
@@ -25,15 +22,20 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     eraserCursor = QCursor(eraserCursorPixmap, 0, 0);
     setCursor(penCursor);
 
-    popup->exec();
-
     connect(ui->penButton, &QPushButton::clicked, this, [this]() { setCursor(penCursor); penButtonClicked(); });
     connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { setCursor(eraserCursor); eraserButtonClicked(); });
     connect(ui->canvas, &Canvas::updatePixelSignal, this, &MainWindow::updatePixel);
+
+    // Uncomment this when Model/Frames are implemented TODOOOOOOOOOOOOOOOOOOOOOOOOOOO
+
     // connect(this, &MainWindow::updatePixelSignal, model, &Model::updatePixel);
     // connect(ui->actionLoad, &QAction::triggered, model, &Model::load);
     // connect(ui->actionSave, &QAction::triggered, model, &Model::save);
+
     connect(ui->actionNew, &QAction::triggered, this, &MainWindow::showPopup);
+    connect(popup, &newSpriteDialog::createNewProjectSignal, this, &MainWindow::newProject);
+
+    popup->exec();
 }
 
 MainWindow::~MainWindow()
@@ -74,4 +76,13 @@ void MainWindow::penButtonClicked()
 void MainWindow::showPopup()
 {
     popup->exec();
+}
+
+void MainWindow::newProject(int valueImageSize)
+{
+    imageSize = valueImageSize;
+    scaleFactor = (double) canvasSize / (double) imageSize;
+
+    // Send imageSize to model    TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+    // Send scaleFactor to canvas TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
 }

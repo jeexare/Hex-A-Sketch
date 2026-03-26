@@ -6,9 +6,21 @@ newSpriteDialog::newSpriteDialog(QWidget *parent) :
     ui(new Ui::newSpriteDialog)
 {
     ui->setupUi(this);
+
+    ui->spriteSizeOptionBox->addItem("8x8", QVariant(8));
+    ui->spriteSizeOptionBox->addItem("16x16", QVariant(16));
+    ui->spriteSizeOptionBox->addItem("32x32", QVariant(32));
+    ui->spriteSizeOptionBox->addItem("64x64", QVariant(64));
+    ui->spriteSizeOptionBox->addItem("128x128", QVariant(128));
+
 }
 
 newSpriteDialog::~newSpriteDialog()
 {
     delete ui;
+}
+
+void newSpriteDialog::on_buttonBox_accepted()
+{
+    emit createNewProjectSignal(ui->spriteSizeOptionBox->itemData(ui->spriteSizeOptionBox->currentIndex()).toInt());
 }
