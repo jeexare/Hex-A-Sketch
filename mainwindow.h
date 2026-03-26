@@ -48,16 +48,20 @@ public:
     QColor color;
 
 private slots:
+    /**
+     * @brief on_selectColor_clicked - Opens the QColorDialog when selectColorButton is clicked.
+     * Also updates the canvas pen color, and the colorPreview label background.
+     */
     void on_selectColor_clicked();
 
-    // /**
-    //  * @brief updatePixel - Slot to receive a signal from
-    //  * the Canvas to update the corresponding pixel in the Model's frames.
-    //  *
-    //  * @param color - The color of the pixel changed.
-    //  * @param point - The coordinate of the pixel changed.
-    //  */
-    // void updatePixel(QColor color, QPoint point);
+    /**
+     * @brief updatePixel - Slot to receive a signal from
+     * the Canvas to update the corresponding pixel in the Model's frames.
+     *
+     * @param color - The color of the pixel changed.
+     * @param point - The coordinate of the pixel changed.
+     */
+    void updatePixel(QColor color, QPoint point);
 
 signals:
 
@@ -102,6 +106,14 @@ signals:
      * @param image - The QImage of the currently selected frame to send to the Canvas.
      */
     void changeCanvasFrameSignal(QImage image);
+
+    /**
+     * @brief updatePixelSignal - Notifies the Model to update a pixel in the current frame.
+     *
+     * @param color - The color the point will be set to.
+     * @param point - The point to be updated.
+     */
+    void updatePixelSignal(QColor color, QPoint point);
 
 private:
     /**

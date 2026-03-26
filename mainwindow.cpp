@@ -14,26 +14,29 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     imageSize = 32; // model->getImageSize()
     scaleFactor = (double) canvasSize / (double) imageSize;
 
-    penColor = QColor(0,0,0);
+    color = QColor(0,0,0);
     ui->colorPreview->setStyleSheet("QLabel#colorPreview { background-color: rgb(0, 0, 0); }");
+    ui->canvas->showFullScreen();
 
     QPixmap penCursorPixmap(":/icons/penCursor.svg");
     QPixmap eraserCursorPixmap(":/icons/eraserCursor.svg");
-
     penCursor = QCursor(penCursorPixmap, 0, 0);
     eraserCursor = QCursor(eraserCursorPixmap, 0, 0);
-
     setCursor(penCursor);
 
     connect(ui->penButton, &QPushButton::clicked, this, [this]() { setCursor(penCursor); penButtonClicked(); });
     connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { setCursor(eraserCursor); eraserButtonClicked(); });
-            
-    ui->canvas->showFullScreen();
+    connect(ui->canvas, &Canvas::updatePixelSignal, this, &MainWindow::updatePixel);
+    connect(this, &MainWindow::updatePixelSignal, model, &Model::updatePixel);
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::updatePixel(QColor color, QPoint point) {
+    emit updatePixelSignal(color, point);
 }
 
 void MainWindow::on_selectColor_clicked()
