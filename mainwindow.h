@@ -21,7 +21,15 @@ public:
 private slots:
     void on_selectColor_clicked();
 
+    void on_eraserButton_clicked();
+
+    void on_penButton_clicked();
+
+    void on_verticalMirrorButton_clicked();
+
 private:
     Ui::MainWindow *ui;
+    int canvasSize;
+    QImage temp;
 };
 #endif // MAINWINDOW_H
