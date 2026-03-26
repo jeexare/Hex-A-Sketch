@@ -55,6 +55,8 @@ public:
      */
     void load();
 
+    //Add a slot called getImageSize or imageSizeSlot with an int param
+
 signals:
     /**
      * @brief pixelUpdatedSignal - Sends a signal to notify the View that a pixel has been updated.

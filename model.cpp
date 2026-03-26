@@ -20,11 +20,21 @@ Model::Model(QObject *parent)
     //TODO: We need a signal from the file picker dialogue to the model to communicate the size
     //      of the image.
     //int imageSize;
+
+    //The default project will be given by the new dialogue which is the first window served to the user
+    //So this will come from the getImageSize slot at project initialization
+
+    //We also need a slot which receieves resetModelSignal with int imageSize param.
+    //Which will correspond to new image size.
+    //should reset the state of the model. For wiping the canvas
+
+    //We also need to create a slot to recieve selected frame, we might have this ...
 }
 
-void Model::updatePixel(QColor color, QPoint point)
+void Model::updatePixel(QColor color, QPoint point) //Make all of these slots!
 {
     frames[currFrameIndex].setPixel(color, point);
+    //Emit update preview to view :D
 }
 
 void Model::addFrame()
@@ -43,7 +53,7 @@ void Model::deleteFrame()
     if(currFrameIndex != 0){
         currFrameIndex--;
     }
-    changeFrame(currFrameIndex);
+    changeFrame(currFrameIndex);  //EMIT
 }
 
 void Model::save()
