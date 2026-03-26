@@ -4,6 +4,8 @@
 #include <QHash>
 #include <QPoint>
 #include <QColor>
+#include <QDataStream>
+#include <QJsonObject>
 
 /**
  * @brief The Frame class - Represents a single frame within a sprite editor
@@ -20,7 +22,7 @@ public:
      *
      * @param size - The given size.
      */
-    Frame(int size);
+    Frame();
 
     /**
      * @brief getPixel - Returns the color value of the given point in this Frame.
@@ -46,12 +48,22 @@ public:
      */
     void removePixel(QPoint point);
 
+    //TODO: Talk about this approach, breaks from UML / Assignment 7 submission
+    //Can also rename this :D
+    QJsonObject serialize() const;
+
 private:
     /**
      * @brief canvas - The collection of pixels in this Frame.
      */
     QHash<QPoint, QColor> canvas;
 
+    //Operator overload for JSON serialization
+    friend QDataStream &operator<<(QDataStream &out, const Frame &frame);
+    friend QDataStream &operator>>(QDataStream &in, Frame &frame);
 };
+
+QDataStream &operator<<(QDataStream &out, const Frame &frame);
+QDataStream &operator>>(QDataStream &in, Frame &frame);
 
 #endif // FRAME_H
