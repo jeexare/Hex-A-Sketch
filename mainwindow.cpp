@@ -35,7 +35,7 @@ void MainWindow::on_selectColor_clicked()
 
 void MainWindow::on_eraserButton_clicked()
 {
-    ui->canvas->setImage(temp);
+    ui->canvas->setPenColor(QColor(0, 0, 0, 0));
 }
 
 void MainWindow::on_penButton_clicked()

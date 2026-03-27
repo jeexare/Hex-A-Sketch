@@ -14,12 +14,12 @@ Canvas::Canvas(QWidget *parent, int imageSize, int canvasSize)
     scaleFactor = (double) canvasSize / imageSize;
 
     backgroundImage = QImage("://resources/Backgrounds/Transparent.jpg");
-    image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32_Premultiplied);
+    image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
+    image.fill(QColor(0, 0, 0, 0));
 
     isDrawing = false;
     isMirroredHorizontal = false;
     isMirroredVertical = false;
-
     penColor = Qt::black;
     lastPixel = QPoint(-1, -1);
 }
@@ -44,7 +44,7 @@ void Canvas::setImage(QImage image)
 void Canvas::clearImage()
 {
     image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
-    image.fill(Qt::lightGray);
+    image.fill(QColor(0, 0, 0, 0));
     update();
 }
 
@@ -121,7 +121,6 @@ void Canvas::drawPixel(const QPoint &currentPixel)
     }
 
     lastPixel = currentPixel;
-    update();
 }
 
 void Canvas::fillPixel(QPoint pixel)
@@ -134,5 +133,6 @@ void Canvas::fillPixel(QPoint pixel)
                      scaleFactor,
                      penColor);
     emit updatePixelSignal(penColor, pixel);
+    update();
     painter.end();
 }
