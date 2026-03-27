@@ -17,7 +17,7 @@ Canvas::Canvas(QWidget *parent, int imageSize, int canvasSize)
     modified = false;
     penColor = Qt::black;
     image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
-    image.fill(Qt::red);
+    image.fill(Qt::white);
     lastPixel = QPoint(-1, -1);
 }
 

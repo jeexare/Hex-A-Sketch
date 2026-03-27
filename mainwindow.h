@@ -137,11 +137,6 @@ signals:
      * @param imageSize - The value of the sprite image size (8x8, 16x16, 32x32, 64x64, 128x128).
      */
     void newImageSizeSignal(int imageSize);
-    void on_eraserButton_clicked();
-
-    void on_penButton_clicked();
-
-    void on_verticalMirrorButton_clicked();
 
 private:
     /**
@@ -291,7 +286,15 @@ private:
      * and the Model.
      */
     void deleteFrame();
-    int canvasSize;
+
     QImage temp;
+
+protected:
+    /**
+     * @brief keyPressEvent - Listens for the delete key to delete a frame in
+     * the ScrollArea.
+     * @param event - The event to listen to the delete key being pressed.
+     */
+    void keyPressEvent(QKeyEvent *event) override;
 };
 #endif // MAINWINDOW_H

@@ -7,12 +7,16 @@
 #include <QDebug>
 #include <QPixmap>
 #include <iostream>
+#include <QKeyEvent>
 
 MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+
+    this->setFocusPolicy(Qt::StrongFocus);
+    // QKeyEvent* pressEvent = new QKeyEvent(QEvent::KeyPress, Qt::Key_Delete, Qt::NoModifier);
 
     popup = new newSpriteDialog();
 
@@ -45,13 +49,9 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(popup, &newSpriteDialog::createNewProjectSignal, this, &MainWindow::newProject);
 
     popup->exec();
-    
-    int imageSize = 12;
+
     int defaultCanvasSize = ui->canvas->size().height();
     canvasSize = defaultCanvasSize - defaultCanvasSize % imageSize;
-
-    std::cout << "Image Size: " << imageSize << std::endl;
-    std::cout << "Canvas Size: " << canvasSize << std::endl;
 
     ui->canvas = new Canvas(ui->canvas, imageSize, canvasSize);
     ui->canvas->resize(canvasSize, canvasSize);
@@ -66,7 +66,7 @@ MainWindow::~MainWindow()
 void MainWindow::updatePixel() {
     QImage updatedImage = ui->canvas->getImage();
 
-    // ui->canvas->setImage(updatedImage);
+    ui->canvas->setImage(updatedImage);
 
     frames[currFrameIndex] = updatedImage;
 }
@@ -108,9 +108,15 @@ void MainWindow::newProject(int valueImageSize)
 
     imageSize = valueImageSize;
 
-    // ui->canvas->clearImage();
+    int defaultCanvasSize = ui->canvas->size().height();
+    canvasSize = defaultCanvasSize - defaultCanvasSize % imageSize;
+
+    ui->canvas = new Canvas(ui->canvas, imageSize, canvasSize);
+    ui->canvas->resize(canvasSize, canvasSize);
+    ui->canvas->show();
+
     // TODO: CLEAR THE MODEL TOO.
-    canvasSize = 500 - (500 % imageSize);
+    // canvasSize = 500 - (500 % imageSize);
 
     qDebug() << canvasSize;
 
@@ -135,7 +141,7 @@ void MainWindow::newProject(int valueImageSize)
 
 void MainWindow::on_pushButton_clicked()
 {
-    // ui->canvas->clearImage();
+    ui->canvas->clearImage();
 
     QPushButton* newFrame = new QPushButton(this);
     QImage newImage = ui->canvas->getImage();
@@ -145,6 +151,7 @@ void MainWindow::on_pushButton_clicked()
     QIcon ButtonIcon(pixmap);
     newFrame->setIcon(ButtonIcon);
     newFrame->setIconSize(QSize(120, 120));
+
 
     ui->horizontalFrameLayout->addWidget(newFrame);
 
@@ -157,23 +164,24 @@ void MainWindow::on_pushButton_clicked()
     connect(newFrame, &QPushButton::clicked, this, [this, index]() {
         ui->canvas->setImage(frames[index]);
         currFrameIndex = index;
+        emit changeFrameSignal(currFrameIndex);
     });
 }
 
-void MainWindow::on_eraserButton_clicked()
-{
-    QImage image(canvasSize, canvasSize, QImage::Format_ARGB32);
-    image.fill(Qt::red);
+void MainWindow::keyPressEvent(QKeyEvent *event) {
 
-    ui->canvas->setImage(temp);
+    if ((event->key() == 16777219 || event->key() == 16777223) && frames.size() > 1) {
+        frameButtons.at(currFrameIndex)->deleteLater();
+
+        frames.erase(frames.begin() + currFrameIndex);
+        frameButtons.erase(frameButtons.begin() + currFrameIndex);
+
+        currFrameIndex--;
+    }
+
+    qDebug() << "number of frames " << frames.size();
+    qDebug() << "currFrameIndex: " << currFrameIndex;
+
+    QWidget::keyPressEvent(event);
 }
 
-void MainWindow::on_penButton_clicked()
-{
-    temp = ui->canvas->getImage();
-}
-
-void MainWindow::on_verticalMirrorButton_clicked()
-{
-    ui->canvas->clearImage();
-}
