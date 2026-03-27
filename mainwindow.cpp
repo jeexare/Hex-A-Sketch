@@ -257,11 +257,11 @@ void MainWindow::saveButtonClicked()
 {
     QFileDialog fileDialog(this);
 
-    QString dir = QFileDialog::getExistingDirectory(this, tr("Open Directory"),
-                                                    "/home",
-                                                    QFileDialog::ShowDirsOnly
-                                                    | QFileDialog::DontResolveSymlinks);
+    QString fileName = QFileDialog::getSaveFileName(nullptr,
+                                                    "Save Document",
+                                                    QDir::homePath(),
+                                                    "SSP Files (*.ssp);;All Files (*)");
 
-    emit saveButtonClickedSignal(dir);
+    emit saveButtonClickedSignal(fileName);
 }
 
