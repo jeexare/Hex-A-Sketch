@@ -6,6 +6,7 @@
 #include <sstream>
 #include <QDebug>
 #include <QPixmap>
+#include <iostream>
 
 MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent)
@@ -44,6 +45,17 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(popup, &newSpriteDialog::createNewProjectSignal, this, &MainWindow::newProject);
 
     popup->exec();
+    
+    int imageSize = 12;
+    int defaultCanvasSize = ui->canvas->size().height();
+    canvasSize = defaultCanvasSize - defaultCanvasSize % imageSize;
+
+    std::cout << "Image Size: " << imageSize << std::endl;
+    std::cout << "Canvas Size: " << canvasSize << std::endl;
+
+    ui->canvas = new Canvas(ui->canvas, imageSize, canvasSize);
+    ui->canvas->resize(canvasSize, canvasSize);
+    ui->canvas->show();
 }
 
 MainWindow::~MainWindow()
@@ -148,3 +160,20 @@ void MainWindow::on_pushButton_clicked()
     });
 }
 
+void MainWindow::on_eraserButton_clicked()
+{
+    QImage image(canvasSize, canvasSize, QImage::Format_ARGB32);
+    image.fill(Qt::red);
+
+    ui->canvas->setImage(temp);
+}
+
+void MainWindow::on_penButton_clicked()
+{
+    temp = ui->canvas->getImage();
+}
+
+void MainWindow::on_verticalMirrorButton_clicked()
+{
+    ui->canvas->clearImage();
+}

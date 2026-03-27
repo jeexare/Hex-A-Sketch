@@ -3,23 +3,46 @@
 
 Canvas::Canvas(QWidget *parent)
     : QWidget{parent}
-    , canvasSize{500}
-{
-    // Default image size: 32x32
-    imageSize = 10;
-    scaleFactor = canvasSize / imageSize;
+{}
 
+Canvas::Canvas(QWidget *parent, int imageSize, int canvasSize)
+    : QWidget{parent}
+{
+    this->imageSize = imageSize;
+    this->canvasSize = canvasSize;
+    scaleFactor = (double) canvasSize / imageSize;
+
+    // backgroundImage = QImage("qrc:/Background/transparent.jpg");
     isDrawing = false;
     modified = false;
     penColor = Qt::black;
     image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
-    image.fill(Qt::white);
+    image.fill(Qt::red);
     lastPixel = QPoint(-1, -1);
 }
 
-void Canvas::setPenColor(const QColor &newColor)
+void Canvas::setPenColor(QColor newColor)
 {
     penColor = newColor;
+}
+
+void Canvas::setPixel(QColor color, QPoint pixel)
+{
+    setPenColor(color);
+    drawPixel(pixel);
+}
+
+void Canvas::setImage(QImage image)
+{
+    this->image = QImage(image);
+    update();
+}
+
+void Canvas::clearImage()
+{
+    image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
+    image.fill(Qt::lightGray);
+    update();
 }
 
 void Canvas::mousePressEvent(QMouseEvent *event)
@@ -29,6 +52,7 @@ void Canvas::mousePressEvent(QMouseEvent *event)
                             event->position().toPoint().y() / scaleFactor);
 
         drawPixel(currentPixel);
+        emit updatePixelSignal(penColor, currentPixel);
         isDrawing = true;
     }
 }
@@ -39,9 +63,9 @@ void Canvas::mouseMoveEvent(QMouseEvent *event)
         QPoint currentPixel(event->position().toPoint().x() / scaleFactor,
                             event->position().toPoint().y() / scaleFactor);
 
-        if (currentPixel != lastPixel && currentPixel.x() >= 0 && currentPixel.x() < imageSize
-            && currentPixel.y() >= 0 && currentPixel.y() < imageSize) {
+        if (currentPixel != lastPixel) {
             drawPixel(currentPixel);
+            emit updatePixelSignal(penColor, currentPixel);
         }
     }
 }
@@ -55,7 +79,7 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event)
 void Canvas::paintEvent(QPaintEvent *event)
 {
     QPainter painter(this);
-    painter.drawImage(rect(), image);
+    painter.drawImage(event->rect(), image);
 }
 
 void Canvas::drawPixel(const QPoint &currentPixel)
@@ -72,5 +96,6 @@ void Canvas::drawPixel(const QPoint &currentPixel)
                      penColor);
     modified = true;
     lastPixel = currentPixel;
+
     update();
 }

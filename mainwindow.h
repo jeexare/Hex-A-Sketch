@@ -137,6 +137,11 @@ signals:
      * @param imageSize - The value of the sprite image size (8x8, 16x16, 32x32, 64x64, 128x128).
      */
     void newImageSizeSignal(int imageSize);
+    void on_eraserButton_clicked();
+
+    void on_penButton_clicked();
+
+    void on_verticalMirrorButton_clicked();
 
 private:
     /**
@@ -286,5 +291,7 @@ private:
      * and the Model.
      */
     void deleteFrame();
+    int canvasSize;
+    QImage temp;
 };
 #endif // MAINWINDOW_H
