@@ -47,5 +47,3 @@ void MainWindow::on_verticalMirrorButton_clicked()
 {
     ui->canvas->mirrorVertical(true);
 }
-
-void MainWindow::on_horizontalMirrorButton_clicked() {}
