@@ -5,11 +5,10 @@
 #include <iostream>
 
 MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+    : QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    int imageSize = 12;
+    int imageSize = 50;
     int defaultCanvasSize = ui->canvas->size().height();
     canvasSize = defaultCanvasSize - defaultCanvasSize % imageSize;
 
@@ -46,4 +45,9 @@ void MainWindow::on_penButton_clicked()
 void MainWindow::on_verticalMirrorButton_clicked()
 {
     ui->canvas->mirrorVertical(true);
+}
+
+void MainWindow::on_horizontalMirrorButton_clicked()
+{
+    ui->canvas->mirrorHorizontal(true);
 }

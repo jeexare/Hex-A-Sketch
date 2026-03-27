@@ -27,6 +27,8 @@ private slots:
 
     void on_verticalMirrorButton_clicked();
 
+    void on_horizontalMirrorButton_clicked();
+
 private:
     Ui::MainWindow *ui;
     int canvasSize;
