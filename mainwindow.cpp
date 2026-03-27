@@ -139,6 +139,12 @@ void MainWindow::on_pushButton_clicked()
     frameButtons.push_back(newFrame);
     frames.push_back(newImage);
 
+    int index = frames.size() - 1;
     currFrameIndex++;
+
+    connect(newFrame, &QPushButton::clicked, this, [this, index]() {
+        ui->canvas->setImage(frames[index]);
+        currFrameIndex = index;
+    });
 }
 
