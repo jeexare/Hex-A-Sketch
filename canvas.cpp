@@ -2,7 +2,9 @@
 
 Canvas::Canvas(QWidget *parent)
     : QWidget{parent}
-{}
+{
+    image = QImage(500, 500, QImage::Format_ARGB32_Premultiplied);
+}
 
 Canvas::Canvas(QWidget *parent, int imageSize, int canvasSize)
     : QWidget{parent}
@@ -103,20 +105,18 @@ void Canvas::drawPixel(const QPoint &currentPixel)
     fillPixel(currentPixel);
 
     if (isMirroredVertical) {
-        QPoint mirroredVertical(currentPixelX * scaleFactor,
-                                (imageSize - currentPixelY) * scaleFactor);
+        QPoint mirroredVertical(currentPixelX, imageSize - currentPixelY - 1);
         fillPixel(mirroredVertical);
     }
 
     if (isMirroredHorizontal) {
-        QPoint mirroredHorizontal((imageSize - currentPixelX) * scaleFactor,
-                                  currentPixelY * scaleFactor);
+        QPoint mirroredHorizontal(imageSize - currentPixelX - 1, currentPixelY);
         fillPixel(mirroredHorizontal);
     }
 
     if (isMirroredVertical && isMirroredHorizontal) {
-        QPoint mirroredVerticalHorizontal((imageSize - currentPixelX) * scaleFactor,
-                                          (imageSize - currentPixelY) * scaleFactor);
+        QPoint mirroredVerticalHorizontal(imageSize - currentPixelX - 1,
+                                          imageSize - currentPixelY - 1);
         fillPixel(mirroredVerticalHorizontal);
     }
 
