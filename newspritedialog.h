@@ -13,7 +13,7 @@ class newSpriteDialog;
  * the user to choose the size for their sprite (8x8, 16x16, 32x32, 64x64, 128x128).
  *
  * @authors Adlyn Holmes and Gabriela Rubio
- * @version 03/25/2026 TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+ * @version 03/26/2026 TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
  */
 
 class newSpriteDialog : public QDialog
@@ -36,6 +36,7 @@ signals:
     /**
      * @brief createNewProjectSignal - Send the selected imageSize data to the
      * MainWindow.
+     *
      * @param imageSize - The selected imageSize (8x8, 16x16, 32x32, 64x64, 128x128) by the user.
      */
     void createNewProjectSignal(int imageSize);
@@ -44,8 +45,11 @@ private slots:
     /**
      * @brief on_buttonBox_accepted - When the "Ok" button is clicked,
      * emits createNewProjectSignal, sending the imageSize data to the view.
+     * Otherwise, if rejected, the default size of the Canvas is set to 32x32.
+     *
+     * @param result - The result of accepting (1) or rejecting (0) the popup window.
      */
-    void on_buttonBox_accepted();
+    void on_newSpriteDialog_finished(int result);
 
 private:
     /**

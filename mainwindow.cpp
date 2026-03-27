@@ -67,7 +67,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(this, &MainWindow::saveButtonClickedSignal,
             model, &Model::save);
 
-    // Shift control to popup window.
+    // Shift control to popup window when first starting the application.
     popup->exec();
 
     // Sets the canvasSize according to the chosen image size from user.
@@ -84,7 +84,8 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::updatePixel() {
+void MainWindow::updatePixel()
+{
     QImage updatedImage = ui->canvas->getImage();
 
     ui->canvas->setImage(updatedImage);
@@ -127,6 +128,12 @@ void MainWindow::showPopup()
 
 void MainWindow::newProject(int valueImageSize)
 {
+    ui->canvas->clearImage();
+
+    // Clears the QPushButtons from the UI.
+    for (size_t i = 0; i < frameButtons.size(); i++)
+        frameButtons.at(i)->deleteLater();
+
     currFrameIndex = 0;
 
     // Setting the imageSize according to user input
@@ -135,7 +142,7 @@ void MainWindow::newProject(int valueImageSize)
 
     // Set Canvas size and reset it
     int defaultCanvasSize = ui->canvas->size().height();
-    canvasSize = defaultCanvasSize - defaultCanvasSize % imageSize;
+    canvasSize = defaultCanvasSize - (defaultCanvasSize % imageSize);
     ui->canvas = new Canvas(ui->canvas, imageSize, canvasSize);
     ui->canvas->resize(canvasSize, canvasSize);
     ui->canvas->show();
@@ -154,7 +161,8 @@ void MainWindow::newProject(int valueImageSize)
     ui->horizontalFrameLayout->addWidget(newFrame);
 
     // Establish a connection between the button and its corresponding image
-    connect(newFrame, &QPushButton::clicked, this, [this]() {
+    connect(newFrame, &QPushButton::clicked, this, [this]()
+    {
         ui->canvas->setImage(frames[0]);
         currFrameIndex = 0;
         emit changeFrameSignal(currFrameIndex);
@@ -163,8 +171,6 @@ void MainWindow::newProject(int valueImageSize)
     // Add the initial frame and image to the vectors.
     frameButtons = { newFrame };
     frames = { newImage };
-
-
 }
 
 void MainWindow::on_pushButton_clicked()
@@ -196,17 +202,19 @@ void MainWindow::on_pushButton_clicked()
 
     // Establish a connection to show the QImage corresponding to
     // each frame's button.
-    connect(newFrame, &QPushButton::clicked, this, [this, index]() {
+    connect(newFrame, &QPushButton::clicked, this, [this, index]()
+    {
         ui->canvas->setImage(frames[index]);
         currFrameIndex = index;
         emit changeFrameSignal(currFrameIndex);
     });
 }
 
-void MainWindow::keyPressEvent(QKeyEvent *event) {
-
+void MainWindow::keyPressEvent(QKeyEvent *event)
+{
     // Listen for the user pressing "delete" or "backspace" key
-    if ((event->key() == 16777219 || event->key() == 16777223) && frames.size() > 1) {
+    if ((event->key() == 16777219 || event->key() == 16777223) && frames.size() > 1)
+    {
         // Deletes the UI frame element.
         frameButtons.at(currFrameIndex)->deleteLater();
 
@@ -217,8 +225,10 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
         currFrameIndex--;
 
         // Adjust the index for each button after deletion.
-        for (size_t i = currFrameIndex; i < frameButtons.size(); i++) {
-            connect(frameButtons.at(i), &QPushButton::clicked, this, [this, i]() {
+        for (size_t i = currFrameIndex; i < frameButtons.size(); i++)
+        {
+            connect(frameButtons.at(i), &QPushButton::clicked, this, [this, i]()
+            {
                 ui->canvas->setImage(frames[i]);
                 currFrameIndex = i;
                 emit changeFrameSignal(currFrameIndex);
@@ -229,20 +239,22 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
     QWidget::keyPressEvent(event);
 }
 
-void MainWindow::loadButtonClicked() {
+void MainWindow::loadButtonClicked()
+{
     QFileDialog fileDialog(this);
 
-    auto fileContentReady = [this](const QString &fileName, const QByteArray &fileContent) {
-        if (fileName.isEmpty()) {
+    auto fileContentReady = [this](const QString &fileName, const QByteArray &fileContent)
+    {
+        if (fileName.isEmpty())
             return;
-        } else {
+        else
             emit loadButtonClickedSignal(fileContent);
-        }
     };
     QFileDialog::getOpenFileContent("*.ssp",  fileContentReady);
 }
 
-void MainWindow::saveButtonClicked() {
+void MainWindow::saveButtonClicked()
+{
     QFileDialog fileDialog(this);
 
     QString dir = QFileDialog::getExistingDirectory(this, tr("Open Directory"),

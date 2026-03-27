@@ -21,7 +21,11 @@ newSpriteDialog::~newSpriteDialog()
     delete ui;
 }
 
-void newSpriteDialog::on_buttonBox_accepted()
+void newSpriteDialog::on_newSpriteDialog_finished(int result)
 {
-    emit createNewProjectSignal(ui->spriteSizeOptionBox->itemData(ui->spriteSizeOptionBox->currentIndex()).toInt());
+    if (result == 1)
+        emit createNewProjectSignal(ui->spriteSizeOptionBox->itemData(ui->spriteSizeOptionBox->currentIndex()).toInt());
+    else
+        emit createNewProjectSignal(32);
 }
+
