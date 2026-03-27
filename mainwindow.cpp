@@ -35,9 +35,6 @@ void MainWindow::on_selectColor_clicked()
 
 void MainWindow::on_eraserButton_clicked()
 {
-    QImage image(canvasSize, canvasSize, QImage::Format_ARGB32);
-    image.fill(Qt::red);
-
     ui->canvas->setImage(temp);
 }
 
@@ -48,5 +45,7 @@ void MainWindow::on_penButton_clicked()
 
 void MainWindow::on_verticalMirrorButton_clicked()
 {
-    ui->canvas->clearImage();
+    ui->canvas->mirrorVertical(true);
 }
+
+void MainWindow::on_horizontalMirrorButton_clicked() {}

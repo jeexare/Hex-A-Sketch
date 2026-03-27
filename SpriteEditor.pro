@@ -33,4 +33,5 @@ DISTFILES += \
     uml_spriteeditor_brainstorm.qmodel
 
 RESOURCES += \
+    Backgrounds.qrc \
     Icons.qrc

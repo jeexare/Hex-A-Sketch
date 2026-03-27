@@ -1,5 +1,4 @@
 #include "canvas.h"
-#include <iostream>
 
 Canvas::Canvas(QWidget *parent)
     : QWidget{parent}
@@ -12,12 +11,14 @@ Canvas::Canvas(QWidget *parent, int imageSize, int canvasSize)
     this->canvasSize = canvasSize;
     scaleFactor = (double) canvasSize / imageSize;
 
-    // backgroundImage = QImage("qrc:/Background/transparent.jpg");
+    backgroundImage = QImage("://resources/Backgrounds/Transparent.jpg");
+    image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32_Premultiplied);
+
     isDrawing = false;
-    modified = false;
+    isMirroredHorizontal = false;
+    isMirroredVertical = false;
+
     penColor = Qt::black;
-    image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
-    image.fill(Qt::red);
     lastPixel = QPoint(-1, -1);
 }
 
@@ -43,6 +44,16 @@ void Canvas::clearImage()
     image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
     image.fill(Qt::lightGray);
     update();
+}
+
+void Canvas::mirrorHorizontal(bool isMirroredHorizontal)
+{
+    this->isMirroredHorizontal = isMirroredHorizontal;
+}
+
+void Canvas::mirrorVertical(bool isMirroredVertical)
+{
+    this->isMirroredVertical = isMirroredVertical;
 }
 
 void Canvas::mousePressEvent(QMouseEvent *event)
@@ -79,23 +90,49 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event)
 void Canvas::paintEvent(QPaintEvent *event)
 {
     QPainter painter(this);
+    painter.drawImage(event->rect(), backgroundImage);
     painter.drawImage(event->rect(), image);
+    painter.end();
 }
 
 void Canvas::drawPixel(const QPoint &currentPixel)
 {
+    int currentPixelX = currentPixel.x();
+    int currentPixelY = currentPixel.y();
+
+    fillPixel(currentPixel);
+
+    if (isMirroredVertical) {
+        QPoint mirroredVertical(currentPixelX * scaleFactor,
+                                (imageSize - currentPixelY) * scaleFactor);
+        fillPixel(mirroredVertical);
+    }
+
+    if (isMirroredHorizontal) {
+        QPoint mirroredHorizontal((imageSize - currentPixelX) * scaleFactor,
+                                  currentPixelY * scaleFactor);
+        fillPixel(mirroredHorizontal);
+    }
+
+    if (isMirroredVertical && isMirroredHorizontal) {
+        QPoint mirroredVerticalHorizontal((imageSize - currentPixelX) * scaleFactor,
+                                          (imageSize - currentPixelY) * scaleFactor);
+        fillPixel(mirroredVerticalHorizontal);
+    }
+
+    lastPixel = currentPixel;
+    update();
+}
+
+void Canvas::fillPixel(QPoint pixel)
+{
     QPainter painter(&image);
-    painter.eraseRect(currentPixel.x() * scaleFactor,
-                      currentPixel.y() * scaleFactor,
-                      scaleFactor,
-                      scaleFactor);
-    painter.fillRect(currentPixel.x() * scaleFactor,
-                     currentPixel.y() * scaleFactor,
+    painter.setCompositionMode(QPainter::CompositionMode_Source);
+    painter.fillRect(pixel.x() * scaleFactor,
+                     pixel.y() * scaleFactor,
                      scaleFactor,
                      scaleFactor,
                      penColor);
-    modified = true;
-    lastPixel = currentPixel;
-
-    update();
+    emit updatePixelSignal(penColor, pixel);
+    painter.end();
 }
