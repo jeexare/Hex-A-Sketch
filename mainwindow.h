@@ -76,6 +76,9 @@ private slots:
      */
     void newProject(int valueImageSize);
 
+    /**
+     * @brief on_pushButton_clicked - Adds a new frame/image to the ScrollArea.
+     */
     void on_pushButton_clicked();
 
 signals:
@@ -286,8 +289,6 @@ private:
      * and the Model.
      */
     void deleteFrame();
-
-    QImage temp;
 
 protected:
     /**
