@@ -108,8 +108,8 @@ private:
     int imageSize;
 
     //Operator overload for JSON serialization
-    friend QDataStream &operator<<(QDataStream &out, const Model &);
-    friend QDataStream &operator>>(QDataStream &in, Model &);
+    // friend QDataStream &operator<<(QDataStream &out, const Model &);
+    // friend QDataStream &operator>>(QDataStream &in, Model &);
 };
 
 #endif // MODEL_H

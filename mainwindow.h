@@ -57,12 +57,10 @@ private slots:
 
     /**
      * @brief updatePixel - Slot to receive a signal from
-     * the Canvas to update the corresponding pixel in the Model's frames.
-     *
-     * @param color - The color of the pixel changed.
-     * @param point - The coordinate of the pixel changed.
+     * the Model to notify that something changed (was drawn).
+     * The Canvas is then prompted for the new QImage to display in the View.
      */
-    void updatePixel(QColor color, QPoint point);
+    void updatePixel();
 
     /**
      * @brief showPopup - Shows the newSpriteDialog popup prompting the user
@@ -77,6 +75,8 @@ private slots:
      * @param valueImageSize - The value to set the imageSize for the new project.
      */
     void newProject(int valueImageSize);
+
+    void on_pushButton_clicked();
 
 signals:
 
@@ -130,6 +130,14 @@ signals:
      */
     void updatePixelSignal(QColor color, QPoint point);
 
+
+    /**
+     * @brief newImageSizeSignal - Sends the imageSize value that the user selects
+     * from the popup window to the model.
+     * @param imageSize - The value of the sprite image size (8x8, 16x16, 32x32, 64x64, 128x128).
+     */
+    void newImageSizeSignal(int imageSize);
+
 private:
     /**
      * @brief ui - ui pointer provided by Qt.
@@ -143,21 +151,15 @@ private:
 
     /**
      * @brief canvasSize - The size of the Canvas display size.
+     * Default is 500 pixels by 500 pixels, but this changes according
+     * to the imageSize to make up for drawing gaps.
      */
-    const int canvasSize = 500;
+    int canvasSize = 500;
 
     /**
      * @brief imageSize - The size of the sprite image (e.g., 16x16, 8x8 pixels).
      */
     int imageSize;
-
-    /**
-     * @brief scaleFactor - The scaling factor from drawing onto the Canvas
-     * and calculating the corresponding sprite pixel to draw.
-     *
-     * This is canvasSize / imageSize.
-     */
-    double scaleFactor;
 
     /**
      * @brief penCursor - Contains an icon to represent the user's drawing state: drawing.
@@ -179,7 +181,7 @@ private:
      * @brief frameButtons - Stores the buttons corresponding to each frame in the ScrollArea.
      * These buttons are stacked with QImages to represent the frames.
      */
-    vector<QPushButton> frameButtons;
+    vector<QPushButton*> frameButtons;
 
     /**
      * @brief currFrameIndex - The index of the currently selected frame displayed onto the Canvas.

@@ -77,15 +77,15 @@ void Model::load()
 }
 
 
-QDataStream &operator<<(QDataStream &out, const Model &item){
-    out << item.frames;
-    out << item.imageSize;
-    return out;
-}
+// QDataStream &operator<<(QDataStream &out, const Model &item){
+//     out << item.frames;
+//     out << item.imageSize;
+//     return out;
+// }
 
 
-QDataStream &operator>>(QDataStream &in, Model &item){
-    in >> item.frames;
-    in >> item.imageSize;
-    return in;
-}
+// QDataStream &operator>>(QDataStream &in, Model &item){
+//     in >> item.frames;
+//     in >> item.imageSize;
+//     return in;
+// }

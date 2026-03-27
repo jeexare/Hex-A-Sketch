@@ -4,23 +4,31 @@
 #include "ui_mainwindow.h"
 #include <string>
 #include <sstream>
+#include <QDebug>
+#include <QPixmap>
 
 MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+
     popup = new newSpriteDialog();
 
     color = QColor(0,0,0);
     ui->colorPreview->setStyleSheet("QLabel#colorPreview { background-color: rgb(0, 0, 0); }");
     ui->canvas->showFullScreen();
 
+    // Sets the cursors
     QPixmap penCursorPixmap(":/icons/penCursor.svg");
     QPixmap eraserCursorPixmap(":/icons/eraserCursor.svg");
     penCursor = QCursor(penCursorPixmap, 0, 0);
     eraserCursor = QCursor(eraserCursorPixmap, 0, 0);
     setCursor(penCursor);
+
+    // Makes the scrollArea scrollable
+    ui->scrollArea->setWidget(ui->scrollAreaFrameLayout);
+    ui->scrollAreaFrameLayout->setLayout(ui->horizontalFrameLayout);
 
     connect(ui->penButton, &QPushButton::clicked, this, [this]() { setCursor(penCursor); penButtonClicked(); });
     connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { setCursor(eraserCursor); eraserButtonClicked(); });
@@ -43,8 +51,12 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::updatePixel(QColor color, QPoint point) {
-    emit updatePixelSignal(color, point);
+void MainWindow::updatePixel() {
+    QImage updatedImage = ui->canvas->getImage();
+
+    // ui->canvas->setImage(updatedImage);
+
+    frames[currFrameIndex] = updatedImage;
 }
 
 void MainWindow::on_selectColor_clicked()
@@ -80,10 +92,53 @@ void MainWindow::showPopup()
 
 void MainWindow::newProject(int valueImageSize)
 {
-    imageSize = valueImageSize;
-    scaleFactor = (double) canvasSize / (double) imageSize;
+    currFrameIndex = 0;
 
-    // Send imageSize to model    TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
-    // signal to model: resetModelSignal(int imageSize) -> slot in model: (int imageSize)
-    // Send scaleFactor to canvas TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+    imageSize = valueImageSize;
+
+    // ui->canvas->clearImage();
+    // TODO: CLEAR THE MODEL TOO.
+    canvasSize = 500 - (500 % imageSize);
+
+    qDebug() << canvasSize;
+
+    emit newImageSizeSignal(imageSize);
+    // ui->canvas->setImageSize(imageSize);
+    // ui->canvas->setCanvasSize(canvasSize);
+    // Resize the canvasSize on the UI TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+
+    QPushButton* newFrame = new QPushButton(this);
+    QImage newImage = ui->canvas->getImage();
+    QPixmap pixmap;
+    pixmap.convertFromImage(newImage);
+    QIcon ButtonIcon(pixmap);
+    newFrame->setIcon(ButtonIcon);
+    newFrame->setIconSize(QSize(120, 120));
+
+    ui->horizontalFrameLayout->addWidget(newFrame);
+
+    frameButtons = { newFrame };
+    frames = { newImage };
 }
+
+void MainWindow::on_pushButton_clicked()
+{
+    // ui->canvas->clearImage();
+
+    QPushButton* newFrame = new QPushButton(this);
+    QImage newImage = ui->canvas->getImage();
+
+    QPixmap pixmap;
+    pixmap.convertFromImage(newImage);
+    QIcon ButtonIcon(pixmap);
+    newFrame->setIcon(ButtonIcon);
+    newFrame->setIconSize(QSize(120, 120));
+
+    ui->horizontalFrameLayout->addWidget(newFrame);
+
+    frameButtons.push_back(newFrame);
+    frames.push_back(newImage);
+
+    currFrameIndex++;
+}
+

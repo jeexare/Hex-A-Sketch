@@ -38,6 +38,9 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#eraserButton { background-color: rgb(70, 70, 70) }</string>
        </property>
@@ -57,6 +60,9 @@
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#horizontalMirrorButton { background-color: rgb(70, 70, 70) }</string>
@@ -78,6 +84,9 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#verticalMirrorButton { background-color: rgb(70, 70, 70) }</string>
        </property>
@@ -97,6 +106,9 @@
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#penButton { background-color: rgb(70, 70, 70) }</string>
@@ -120,6 +132,9 @@
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#selectColor { background-color: rgb(70, 70, 70) }</string>
@@ -150,6 +165,9 @@
     <layout class="QGridLayout" name="onionGridLayout">
      <item row="0" column="0" colspan="3">
       <widget class="QCheckBox" name="onionSkinToggleButton">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="text">
         <string>Enable Onion Skin</string>
        </property>
@@ -165,7 +183,7 @@
      <item row="1" column="1">
       <widget class="QSlider" name="onionOpacitySlider">
        <property name="cursor">
-        <cursorShape>ArrowCursor</cursorShape>
+        <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="minimum">
         <number>1</number>
@@ -212,7 +230,7 @@
    <widget class="QScrollArea" name="scrollArea">
     <property name="geometry">
      <rect>
-      <x>50</x>
+      <x>10</x>
       <y>540</y>
       <width>871</width>
       <height>161</height>
@@ -222,6 +240,9 @@
      <font>
       <kerning>true</kerning>
      </font>
+    </property>
+    <property name="cursor" stdset="0">
+     <cursorShape>SizeHorCursor</cursorShape>
     </property>
     <property name="frameShadow">
      <enum>QFrame::Shadow::Sunken</enum>
@@ -241,9 +262,24 @@
        <x>0</x>
        <y>0</y>
        <width>869</width>
-       <height>142</height>
+       <height>149</height>
       </rect>
      </property>
+     <widget class="QWidget" name="horizontalLayoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>166</width>
+        <height>151</height>
+       </rect>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalFrameLayout">
+       <property name="sizeConstraint">
+        <enum>QLayout::SizeConstraint::SetNoConstraint</enum>
+       </property>
+      </layout>
+     </widget>
     </widget>
    </widget>
    <widget class="QWidget" name="gridLayoutWidget_3">
@@ -265,8 +301,11 @@
      </item>
      <item row="0" column="0" colspan="3">
       <widget class="QCheckBox" name="previewFullSizeButton">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="text">
-        <string>CheckBox</string>
+        <string>Change display size</string>
        </property>
       </widget>
      </item>
@@ -285,6 +324,9 @@
      </item>
      <item row="2" column="2">
       <widget class="QSlider" name="fpsSlider">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="minimum">
         <number>1</number>
        </property>
@@ -324,6 +366,28 @@
      </rect>
     </property>
    </widget>
+   <widget class="QPushButton" name="pushButton">
+    <property name="geometry">
+     <rect>
+      <x>890</x>
+      <y>550</y>
+      <width>80</width>
+      <height>131</height>
+     </rect>
+    </property>
+    <property name="cursor">
+     <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton#addNewFrameButton { background-color: rgb(70, 70, 70) }</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::ListAdd"/>
+    </property>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -331,7 +395,7 @@
      <x>0</x>
      <y>0</y>
      <width>981</width>
-     <height>25</height>
+     <height>17</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
@@ -400,8 +464,8 @@
      <y>525</y>
     </hint>
     <hint type="destinationlabel">
-     <x>922</x>
-     <y>520</y>
+     <x>937</x>
+     <y>533</y>
     </hint>
    </hints>
   </connection>
