@@ -86,14 +86,18 @@ signals:
     /**
      * @brief saveButtonClickedSignal - Sends a signal when the "save"
      * button is clicked.
+     *
+     * @param directory - The directory of the file to save.
      */
-    void saveButtonClickedSignal();
+    void saveButtonClickedSignal(QString directory);
 
     /**
      * @brief loadButtonClickedSignal - Sends a signal when the "load"
      * button is clicked.
+     *
+     * @param fileContent - The content of the file to parse.
      */
-    void loadButtonClickedSignal();
+    void loadButtonClickedSignal(const QByteArray &fileContent);
 
     /**
      * @brief newFrameButtonClickedSignal - Signal to notify the

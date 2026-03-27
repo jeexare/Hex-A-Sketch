@@ -5,6 +5,7 @@
 #include<QJsonObject>
 #include<QJsonArray>
 #include<QFile>
+#include <QDebug>
 
 Model::Model(QObject *parent)
     : QObject{parent}
@@ -46,10 +47,10 @@ void Model::deleteFrame()
     changeFrame(currFrameIndex);
 }
 
-void Model::save()
+void Model::save(QString filename)
 {
     //TODO: Replace with user chosen path from param
-    QFile saveFile("project.ssp");
+    QFile saveFile(filename);
 
     if(!saveFile.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)){
         //TODO: Determine how we want to handle errors, should live in style sheet for assignment 8 submission
@@ -71,9 +72,9 @@ void Model::save()
     saveFile.close();
 }
 
-void Model::load()
+void Model::load(const QByteArray &fileContent)
 {
-
+    qDebug() << "In load: " << fileContent;
 }
 
 

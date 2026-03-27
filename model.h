@@ -3,6 +3,9 @@
 
 #include "frame.h"
 #include <QObject>
+
+#include <string>
+using std::string;
 //#include <vector> //TODO: Changed from std::vector to QVector for frames to support serialization
 
 
@@ -47,13 +50,17 @@ public:
 
     /**
      * @brief save - Saves the current project to an .ssp file.
+     *
+     * @param filename - The name of the file to save.
      */
-    void save();
+    void save(QString filename);
 
     /**
      * @brief load - Loads a project from the selected .ssp file.
+     *
+     * @param fileContent - The content of the file to be parsed.
      */
-    void load();
+    void load(const QByteArray &fileContent);
 
     /**
      * @brief getImageSize - Gets the image size of the sprite.

@@ -6,6 +6,7 @@
 #include <iostream>
 #include <sstream>
 #include <QColorDialog>
+#include <QFileDialog>
 #include <QKeyEvent>
 #include <QPixmap>
 
@@ -57,6 +58,16 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
             this, &MainWindow::showPopup);
     connect(popup, &newSpriteDialog::createNewProjectSignal,
             this, &MainWindow::newProject);
+
+    // Saving/Loading connections.
+    connect(ui->actionLoad, &QAction::triggered,
+            this, &MainWindow::loadButtonClicked);
+    connect(ui->actionSave, &QAction::triggered,
+            this, &MainWindow::saveButtonClicked);
+    connect(this, &MainWindow::loadButtonClickedSignal,
+            model, &Model::load);
+    connect(this, &MainWindow::saveButtonClickedSignal,
+            model, &Model::save);
 
     // Shift control to popup window.
     popup->exec();
@@ -214,5 +225,29 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
     }
 
     QWidget::keyPressEvent(event);
+}
+
+void MainWindow::loadButtonClicked() {
+    QFileDialog fileDialog(this);
+
+    auto fileContentReady = [this](const QString &fileName, const QByteArray &fileContent) {
+        if (fileName.isEmpty()) {
+            return;
+        } else {
+            emit loadButtonClickedSignal(fileContent);
+        }
+    };
+    QFileDialog::getOpenFileContent("*.ssp",  fileContentReady);
+}
+
+void MainWindow::saveButtonClicked() {
+    QFileDialog fileDialog(this);
+
+    QString dir = QFileDialog::getExistingDirectory(this, tr("Open Directory"),
+                                                    "/home",
+                                                    QFileDialog::ShowDirsOnly
+                                                    | QFileDialog::DontResolveSymlinks);
+
+    emit saveButtonClickedSignal(dir);
 }
 
