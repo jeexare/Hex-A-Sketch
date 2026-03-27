@@ -50,8 +50,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     // Uncomment this when Model/Frames are implemented TODOOOOOOOOOOOOOOOOOOOOOOOOOOO
 
     // connect(this, &MainWindow::updatePixelSignal, model, &Model::updatePixel);
-    // connect(ui->actionLoad, &QAction::triggered, model, &Model::load);
-    // connect(ui->actionSave, &QAction::triggered, model, &Model::save);
 
     // Popup connections.
     connect(ui->actionNew, &QAction::triggered,
