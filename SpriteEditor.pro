@@ -9,20 +9,23 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    frame.cpp \
     canvas.cpp \
+    frame.cpp \
     main.cpp \
     mainwindow.cpp \
-    model.cpp
+    model.cpp \
+    newspritedialog.cpp
 
 HEADERS += \
     frame.h \
     mainwindow.h \
     model.h \
-    canvas.h
+    canvas.h \
+    newspritedialog.h
 
 FORMS += \
-    mainwindow.ui
+    mainwindow.ui \
+    newspritedialog.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
@@ -33,4 +36,4 @@ DISTFILES += \
     uml_spriteeditor_brainstorm.qmodel
 
 RESOURCES += \
-    Icons.qrc
+    resources.qrc

@@ -3,6 +3,9 @@
 
 #include "frame.h"
 #include <QObject>
+
+#include <string>
+using std::string;
 //#include <vector> //TODO: Changed from std::vector to QVector for frames to support serialization
 
 
@@ -47,13 +50,22 @@ public:
 
     /**
      * @brief save - Saves the current project to an .ssp file.
+     *
+     * @param filename - The name of the file to save.
      */
-    void save();
+    void save(QString filename);
 
     /**
      * @brief load - Loads a project from the selected .ssp file.
+     *
+     * @param fileContent - The content of the file to be parsed.
      */
-    void load();
+    void load(const QByteArray &fileContent);
+
+    /**
+     * @brief getImageSize - Gets the image size of the sprite.
+     */
+    int getImageSize();
 
     //Add a slot called getImageSize or imageSizeSlot with an int param
 
@@ -105,8 +117,8 @@ private:
     int imageSize;
 
     //Operator overload for JSON serialization
-    friend QDataStream &operator<<(QDataStream &out, const Model &);
-    friend QDataStream &operator>>(QDataStream &in, Model &);
+    // friend QDataStream &operator<<(QDataStream &out, const Model &);
+    // friend QDataStream &operator>>(QDataStream &in, Model &);
 };
 
 #endif // MODEL_H

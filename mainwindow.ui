@@ -13,6 +13,10 @@
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
+  <property name="windowIcon">
+   <iconset resource="Icons.qrc">
+    <normaloff>:/resources/Icons/hexagon stack.svg</normaloff>:/resources/Icons/hexagon stack.svg</iconset>
+  </property>
   <property name="layoutDirection">
    <enum>Qt::LayoutDirection::LeftToRight</enum>
   </property>
@@ -22,11 +26,11 @@
      <rect>
       <x>700</x>
       <y>320</y>
-      <width>395</width>
+      <width>251</width>
       <height>131</height>
      </rect>
     </property>
-    <layout class="QGridLayout" name="gridLayout">
+    <layout class="QGridLayout" name="toolGridLayout">
      <property name="sizeConstraint">
       <enum>QLayout::SizeConstraint::SetDefaultConstraint</enum>
      </property>
@@ -38,8 +42,18 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#eraserButton { background-color: rgb(70, 70, 70) }</string>
+       </property>
        <property name="text">
-        <string>Eraser</string>
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="resources.qrc">
+         <normaloff>:/icons/eraser.svg</normaloff>:/icons/eraser.svg</iconset>
        </property>
       </widget>
      </item>
@@ -51,8 +65,18 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#horizontalMirrorButton { background-color: rgb(70, 70, 70) }</string>
+       </property>
        <property name="text">
-        <string>HMirror</string>
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="resources.qrc">
+         <normaloff>:/icons/flipHorizontal.svg</normaloff>:/icons/flipHorizontal.svg</iconset>
        </property>
       </widget>
      </item>
@@ -64,8 +88,18 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#verticalMirrorButton { background-color: rgb(70, 70, 70) }</string>
+       </property>
        <property name="text">
-        <string>VMirror</string>
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="resources.qrc">
+         <normaloff>:/icons/flipVertical.svg</normaloff>:/icons/flipVertical.svg</iconset>
        </property>
       </widget>
      </item>
@@ -77,8 +111,21 @@
          <verstretch>0</verstretch>
         </sizepolicy>
        </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#penButton { background-color: rgb(70, 70, 70) }</string>
+       </property>
        <property name="text">
-        <string>Pen</string>
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="resources.qrc">
+         <normaloff>:/icons/pen.svg</normaloff>:/icons/pen.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>false</bool>
        </property>
       </widget>
      </item>
@@ -89,6 +136,12 @@
          <horstretch>0</horstretch>
          <verstretch>0</verstretch>
         </sizepolicy>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#selectColor { background-color: rgb(70, 70, 70) }</string>
        </property>
        <property name="text">
         <string>Select Color</string>
@@ -113,11 +166,28 @@
       <height>65</height>
      </rect>
     </property>
-    <layout class="QGridLayout" name="gridLayout_2">
-     <item row="1" column="1">
-      <widget class="QSlider" name="horizontalSlider">
+    <layout class="QGridLayout" name="onionGridLayout">
+     <item row="0" column="0" colspan="3">
+      <widget class="QCheckBox" name="onionSkinToggleButton">
        <property name="cursor">
-        <cursorShape>ArrowCursor</cursorShape>
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="text">
+        <string>Enable Onion Skin</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="2">
+      <widget class="QLabel" name="opacityValueLabel">
+       <property name="text">
+        <string>50</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QSlider" name="onionOpacitySlider">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="minimum">
         <number>1</number>
@@ -146,23 +216,16 @@
       </widget>
      </item>
      <item row="1" column="0">
-      <widget class="QLabel" name="label">
+      <widget class="QLabel" name="opacityLabel">
        <property name="text">
         <string>Opacity</string>
        </property>
       </widget>
      </item>
-     <item row="1" column="2">
-      <widget class="QLabel" name="label_2">
+     <item row="1" column="3">
+      <widget class="QLabel" name="percentageSignLabel">
        <property name="text">
-        <string>50%</string>
-       </property>
-      </widget>
-     </item>
-     <item row="0" column="0" colspan="3">
-      <widget class="QCheckBox" name="checkBox">
-       <property name="text">
-        <string>Enable Onion Skin</string>
+        <string>%</string>
        </property>
       </widget>
      </item>
@@ -171,7 +234,7 @@
    <widget class="QScrollArea" name="scrollArea">
     <property name="geometry">
      <rect>
-      <x>50</x>
+      <x>10</x>
       <y>540</y>
       <width>871</width>
       <height>161</height>
@@ -181,6 +244,9 @@
      <font>
       <kerning>true</kerning>
      </font>
+    </property>
+    <property name="cursor" stdset="0">
+     <cursorShape>SizeHorCursor</cursorShape>
     </property>
     <property name="frameShadow">
      <enum>QFrame::Shadow::Sunken</enum>
@@ -194,29 +260,31 @@
     <property name="widgetResizable">
      <bool>true</bool>
     </property>
-    <widget class="QWidget" name="scrollAreaWidgetContents">
+    <widget class="QWidget" name="scrollAreaFrameLayout">
      <property name="geometry">
       <rect>
        <x>0</x>
        <y>0</y>
        <width>869</width>
-       <height>142</height>
+       <height>149</height>
       </rect>
      </property>
+     <widget class="QWidget" name="horizontalLayoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>166</width>
+        <height>151</height>
+       </rect>
+      </property>
+      <layout class="QHBoxLayout" name="horizontalFrameLayout">
+       <property name="sizeConstraint">
+        <enum>QLayout::SizeConstraint::SetNoConstraint</enum>
+       </property>
+      </layout>
+     </widget>
     </widget>
-   </widget>
-   <widget class="QLabel" name="drawingCanvas">
-    <property name="geometry">
-     <rect>
-      <x>110</x>
-      <y>10</y>
-      <width>500</width>
-      <height>500</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>placeholder</string>
-    </property>
    </widget>
    <widget class="QWidget" name="gridLayoutWidget_3">
     <property name="geometry">
@@ -227,16 +295,42 @@
       <height>311</height>
      </rect>
     </property>
-    <layout class="QGridLayout" name="gridLayout_3">
-     <item row="1" column="0" colspan="2">
+    <layout class="QGridLayout" name="previewGridLayout">
+     <item row="1" column="0" colspan="3">
       <widget class="QLabel" name="previewCanvas">
        <property name="text">
         <string>TextLabel</string>
        </property>
       </widget>
      </item>
-     <item row="2" column="1">
-      <widget class="QSlider" name="horizontalSlider_2">
+     <item row="0" column="0" colspan="3">
+      <widget class="QCheckBox" name="previewFullSizeButton">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="text">
+        <string>Change display size</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="fpsValueLabel">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="text">
+        <string>16</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="2">
+      <widget class="QSlider" name="fpsSlider">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
        <property name="minimum">
         <number>1</number>
        </property>
@@ -257,27 +351,46 @@
        </property>
       </widget>
      </item>
-     <item row="2" column="0">
-      <widget class="QLabel" name="label_3">
-       <property name="sizePolicy">
-        <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-         <horstretch>0</horstretch>
-         <verstretch>0</verstretch>
-        </sizepolicy>
-       </property>
+     <item row="2" column="1">
+      <widget class="QLabel" name="fpsTitleLabel">
        <property name="text">
-        <string>1 FPS</string>
-       </property>
-      </widget>
-     </item>
-     <item row="0" column="0" colspan="2">
-      <widget class="QCheckBox" name="checkBox_2">
-       <property name="text">
-        <string>CheckBox</string>
+        <string>FPS</string>
        </property>
       </widget>
      </item>
     </layout>
+   </widget>
+   <widget class="Canvas" name="canvas" native="true">
+    <property name="geometry">
+     <rect>
+      <x>110</x>
+      <y>10</y>
+      <width>500</width>
+      <height>500</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton">
+    <property name="geometry">
+     <rect>
+      <x>890</x>
+      <y>550</y>
+      <width>80</width>
+      <height>131</height>
+     </rect>
+    </property>
+    <property name="cursor">
+     <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton#addNewFrameButton { background-color: rgb(70, 70, 70) }</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="icon">
+     <iconset theme="QIcon::ThemeIcon::ListAdd"/>
+    </property>
    </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
@@ -316,6 +429,49 @@
    </property>
   </action>
  </widget>
- <resources/>
- <connections/>
+ <customwidgets>
+  <customwidget>
+   <class>Canvas</class>
+   <extends>QWidget</extends>
+   <header>canvas.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
+ <connections>
+  <connection>
+   <sender>fpsSlider</sender>
+   <signal>valueChanged(int)</signal>
+   <receiver>fpsValueLabel</receiver>
+   <slot>setNum(int)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>771</x>
+     <y>311</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>706</x>
+     <y>316</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>onionOpacitySlider</sender>
+   <signal>valueChanged(int)</signal>
+   <receiver>opacityValueLabel</receiver>
+   <slot>setNum(int)</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>834</x>
+     <y>525</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>937</x>
+     <y>533</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
 </ui>
