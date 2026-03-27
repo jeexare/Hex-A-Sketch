@@ -11,6 +11,8 @@ Model::Model(QObject *parent)
     : QObject{parent}
 {
     Frame frame;
+    frame.setPixel(Qt::black, QPoint(1, 1));
+    frame.setPixel(Qt::black, QPoint(2, 2));
     frames = {frame};
 
     currFrameIndex = 0;
@@ -89,22 +91,46 @@ void Model::load(const QByteArray &fileContent)
 
     if(doc.isObject())
     {
+        frames.clear();
+        //Frame frame;
+        //frames = {frame};
+
+        currFrameIndex = 0;
+
+        isMirrorHorizontal = false;
+        isMirrorVertical = false;
+
      QJsonObject obj = doc.object();
 
-    if(obj.contains("frames"))
-    {
-         QJsonArray framesArray = obj["frames"].toArray();
-        for(int i = 0; i < framesArray.size(); i++)
-         {
-             qDebug() << framesArray[i];
+        if(obj.contains("frames"))
+        {
+             QJsonArray framesArray = obj["frames"].toArray();
+            for(const QJsonValue &frame : framesArray)
+             {
+                Frame currentFrame;
+                QJsonObject frameObj = frame.toObject();
+                QJsonArray pixelsArray = frameObj["pixels"].toArray();
+                for(const QJsonValue &pixel : pixelsArray){
+                    int x = pixel["x"].toInt();
+                    int y = pixel["y"].toInt();
+                    QPoint currentPoint(x, y);
+
+                    int r = pixel["r"].toInt();
+                    int g = pixel["g"].toInt();
+                    int b = pixel["b"].toInt();
+                    int a = pixel["a"].toInt();
+                    QColor currentColor(r, g, b, a);
+
+                    currentFrame.setPixel(currentColor, currentPoint);
+                }
+                frames.push_back(currentFrame);
+            }
+
         }
     }
-
-    }
-
-
-
 }
+
+
 
 
 // QDataStream &operator<<(QDataStream &out, const Model &item){
