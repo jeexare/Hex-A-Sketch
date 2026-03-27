@@ -11,7 +11,7 @@ Model::Model(QObject *parent)
     : QObject{parent}
 {
     Frame frame;
-    QVector<Frame> frames = {frame};
+    frames = {frame};
 
     currFrameIndex = 0;
 
@@ -85,6 +85,25 @@ void Model::save(QString filename)
 void Model::load(const QByteArray &fileContent)
 {
     qDebug() << "In load: " << fileContent;
+    QJsonDocument doc = QJsonDocument::fromJson(fileContent);
+
+    if(doc.isObject())
+    {
+     QJsonObject obj = doc.object();
+
+    if(obj.contains("frames"))
+    {
+         QJsonArray framesArray = obj["frames"].toArray();
+        for(int i = 0; i < framesArray.size(); i++)
+         {
+             qDebug() << framesArray[i];
+        }
+    }
+
+    }
+
+
+
 }
 
 
