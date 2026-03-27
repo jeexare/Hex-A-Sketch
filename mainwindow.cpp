@@ -169,6 +169,10 @@ void MainWindow::newProject(int valueImageSize)
 
 void MainWindow::on_pushButton_clicked()
 {
+    // Do not add a new frame if the max number of frames is hit.
+    if (frameButtons.size() == 64)
+        return;
+
     ui->canvas->clearImage();
 
     // Create and assign a new frame button,
