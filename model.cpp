@@ -119,6 +119,7 @@ void Model::load(const QByteArray &fileContent)
              QJsonArray framesArray = obj["frames"].toArray();
             for(const QJsonValue &frame : framesArray)
              {
+                emit frameIndexSignal(currFrameIndex);
                 Frame currentFrame;
                 QJsonObject frameObj = frame.toObject();
                 QJsonArray pixelsArray = frameObj["pixels"].toArray();
@@ -134,12 +135,14 @@ void Model::load(const QByteArray &fileContent)
                     QColor currentColor(r, g, b, a);
 
                     currentFrame.setPixel(currentColor, currentPoint);
+                    emit pixelUpdatedSignal(currentColor, currentPoint);
                 }
                 frames.push_back(currentFrame);
+                currFrameIndex++;
             }
 
         }
-
+        currFrameIndex = 0;
         emit endOfLoadSignal();
     }
 }
