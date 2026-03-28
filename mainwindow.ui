@@ -14,8 +14,8 @@
    <string>MainWindow</string>
   </property>
   <property name="windowIcon">
-   <iconset resource="Icons.qrc">
-    <normaloff>:/resources/Icons/hexagon stack.svg</normaloff>:/resources/Icons/hexagon stack.svg</iconset>
+   <iconset resource="resources.qrc">
+    <normaloff>:/resources/icons/hexagon stack.svg</normaloff>:/resources/icons/hexagon stack.svg</iconset>
   </property>
   <property name="layoutDirection">
    <enum>Qt::LayoutDirection::LeftToRight</enum>
@@ -53,7 +53,7 @@
        </property>
        <property name="icon">
         <iconset resource="resources.qrc">
-         <normaloff>:/icons/eraser.svg</normaloff>:/icons/eraser.svg</iconset>
+         <normaloff>:/resources/icons/eraser.svg</normaloff>:/resources/icons/eraser.svg</iconset>
        </property>
       </widget>
      </item>
@@ -76,7 +76,7 @@
        </property>
        <property name="icon">
         <iconset resource="resources.qrc">
-         <normaloff>:/icons/flipHorizontal.svg</normaloff>:/icons/flipHorizontal.svg</iconset>
+         <normaloff>:/resources/icons/flipHorizontal.svg</normaloff>:/resources/icons/flipHorizontal.svg</iconset>
        </property>
       </widget>
      </item>
@@ -99,7 +99,7 @@
        </property>
        <property name="icon">
         <iconset resource="resources.qrc">
-         <normaloff>:/icons/flipVertical.svg</normaloff>:/icons/flipVertical.svg</iconset>
+         <normaloff>:/resources/icons/flipVertical.svg</normaloff>:/resources/icons/flipVertical.svg</iconset>
        </property>
       </widget>
      </item>
@@ -122,7 +122,7 @@
        </property>
        <property name="icon">
         <iconset resource="resources.qrc">
-         <normaloff>:/icons/pen.svg</normaloff>:/icons/pen.svg</iconset>
+         <normaloff>:/resources/icons/pen.svg</normaloff>:/resources/icons/pen.svg</iconset>
        </property>
        <property name="checkable">
         <bool>false</bool>
@@ -266,7 +266,7 @@
        <x>0</x>
        <y>0</y>
        <width>869</width>
-       <height>149</height>
+       <height>142</height>
       </rect>
      </property>
      <widget class="QWidget" name="horizontalLayoutWidget">

@@ -27,8 +27,8 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     ui->canvas->showFullScreen();
 
     // Sets the cursors.
-    QPixmap penCursorPixmap(":/icons/penCursor.svg");
-    QPixmap eraserCursorPixmap(":/icons/eraserCursor.svg");
+    QPixmap penCursorPixmap(":/resources/icons/penCursor.svg");
+    QPixmap eraserCursorPixmap(":/resources/icons/eraserCursor.svg");
     penCursor = QCursor(penCursorPixmap, 0, 0);
     eraserCursor = QCursor(eraserCursorPixmap, 0, 0);
     setCursor(penCursor);
