@@ -37,3 +37,5 @@ DISTFILES += \
 
 RESOURCES += \
     resources.qrc
+    Backgrounds.qrc \
+    Icons.qrc

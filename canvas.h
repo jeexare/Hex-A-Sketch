@@ -54,6 +54,10 @@ public:
      */
     void clearImage();
 
+    void mirrorHorizontal(bool isMirroredHorizontal);
+
+    void mirrorVertical(bool isMirroredVertical);
+
 private:
     /**
      * @brief imageSize - The size of the image in pixels. 
@@ -76,11 +80,6 @@ private:
     bool isDrawing;
 
     /**
-     * @brief modified - True if the image has been modified since it has been saved. 
-     */
-    bool modified;
-
-    /**
      * @brief penColor - The current color of the pen. 
      */
     QColor penColor;
@@ -90,6 +89,9 @@ private:
      */
     QImage image;
 
+    /**
+     * @brief backgroundImage - The background image.
+     */
     QImage backgroundImage;
 
     /**
@@ -97,7 +99,13 @@ private:
      */
     QPoint lastPixel;
 
+    bool isMirroredHorizontal;
+
+    bool isMirroredVertical;
+
     void drawPixel(const QPoint &endPoint);
+
+    void fillPixel(QPoint pixel);
 
 protected:
     /**

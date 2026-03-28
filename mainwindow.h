@@ -145,6 +145,8 @@ signals:
      */
     void newImageSizeSignal(int imageSize);
 
+    void on_horizontalMirrorButton_clicked();
+
 private:
     /**
      * @brief ui - ui pointer provided by Qt.
