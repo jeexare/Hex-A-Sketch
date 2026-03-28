@@ -7,6 +7,7 @@
 #include <QColorDialog>
 #include <QMainWindow>
 #include "newspritedialog.h"
+#include <QTimer>
 
 using std::vector;
 
@@ -80,6 +81,8 @@ private slots:
      * @brief on_pushButton_clicked - Adds a new frame/image to the ScrollArea.
      */
     void on_pushButton_clicked();
+
+    void on_previewFullSizeButton_checkStateChanged(const Qt::CheckState &arg1);
 
 signals:
 
@@ -157,6 +160,17 @@ private:
      * @brief popup - Popup window to ask the user for the imageSize upon new creation.
      */
     newSpriteDialog* popup;
+
+    /**
+     * @brief timer - The timer that controls the animation preview. The FPS are
+     * updated in the view via a slider.
+     */
+    QTimer* timer;
+
+    /**
+     * @brief currPreviewIndex - The index the preview is currently at while looping.
+     */
+    size_t currPreviewIndex = 0;
 
     /**
      * @brief canvasSize - The size of the Canvas display size.

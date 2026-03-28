@@ -84,6 +84,34 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
             model, &Model::addFrame);
     connect(this, &MainWindow::deleteFrameSignal,
             model, &Model::deleteFrame);
+
+    timer = new QTimer(this);
+    timer->setInterval(1000 / 16);
+
+    // Connects the fpsSlider to the time interval of the timer.
+    connect(ui->fpsSlider, &QSlider::valueChanged,
+            this, [this]() { timer->setInterval(1000 / ui->fpsSlider->value()); });
+
+    // Changes the previewFrame everytime the timer times out (FPS value).
+    connect(timer, &QTimer::timeout,
+            this, [this]()
+    {
+        QPixmap pixmap;
+        pixmap.convertFromImage(frames[currPreviewIndex]);
+        ui->previewCanvas->setPixmap(pixmap);
+        // ui->previewCanvas->setFixedSize(QSize(imageSize, imageSize));
+        ui->previewCanvas->setScaledContents(true);
+
+        if (currPreviewIndex >= frames.size() - 1)
+            currPreviewIndex = 0;
+        else
+            currPreviewIndex++;
+    });
+
+    timer->start();
+
+    connect(ui->previewFullSizeButton, &QCheckBox::checkStateChanged,
+            this, &MainWindow::on_previewFullSizeButton_checkStateChanged);
 }
 
 MainWindow::~MainWindow()
@@ -281,3 +309,9 @@ void MainWindow::saveButtonClicked()
 
     emit saveButtonClickedSignal(fileName);
 }
+
+void MainWindow::on_previewFullSizeButton_checkStateChanged(const Qt::CheckState &arg1)
+{
+
+}
+
