@@ -43,12 +43,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(ui->eraserButton, &QPushButton::clicked,
             this, [this]() { setCursor(eraserCursor); eraserButtonClicked(); });
 
-    // Connection for when user is actively drawing.
-    // connect(this, &MainWindow::updatePixelSignal,
-    //         model, &Model::updatePixel);
-
-    // Uncomment this when Model/Frames are implemented TODOOOOOOOOOOOOOOOOOOOOOOOOOOO
-
     // Popup connections.
     connect(ui->actionNew, &QAction::triggered,
             this, &MainWindow::showPopup);
@@ -76,6 +70,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     ui->canvas->resize(canvasSize, canvasSize);
     ui->canvas->show();
 
+    // Connection for when user is actively drawing.
     connect(ui->canvas, &Canvas::updatePixelSignal,
             this, &MainWindow::updatePixelSignal);
     connect(this, &MainWindow::updatePixelSignal,
@@ -84,7 +79,11 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
             this, &MainWindow::updatePixel);
     connect(this, &MainWindow::changeFrameSignal,
             model, &Model::changeFrame);
-    // addButton and deleteButton signals (connect to model)
+
+    connect(this, &MainWindow::newFrameButtonClickedSignal,
+            model, &Model::addFrame);
+    connect(this, &MainWindow::deleteFrameSignal,
+            model, &Model::deleteFrame);
 }
 
 MainWindow::~MainWindow()
@@ -95,9 +94,6 @@ MainWindow::~MainWindow()
 void MainWindow::updatePixel()
 {
     QImage updatedImage = ui->canvas->getImage();
-
-    // ui->canvas->setImage(updatedImage);
-
     frames[currFrameIndex] = updatedImage;
     QPixmap pixmap;
     pixmap.convertFromImage(updatedImage);
@@ -215,6 +211,9 @@ void MainWindow::on_pushButton_clicked()
     int index = frames.size() - 1;
     currFrameIndex++;
 
+    emit newFrameButtonClickedSignal();
+    emit changeFrameSignal(currFrameIndex);
+
     // Establish a connection to show the QImage corresponding to
     // each frame's button.
     connect(newFrame, &QPushButton::clicked, this, [this, index]()
@@ -238,6 +237,9 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
         frameButtons.erase(frameButtons.begin() + currFrameIndex);
 
         currFrameIndex--;
+
+        emit deleteFrameSignal();
+        emit changeFrameSignal(currFrameIndex);
 
         // Adjust the index for each button after deletion.
         for (size_t i = currFrameIndex; i < frameButtons.size(); i++)

@@ -11,8 +11,6 @@ Model::Model(QObject *parent)
     : QObject{parent}
 {
     Frame frame;
-    frame.setPixel(Qt::black, QPoint(1, 1));
-    frame.setPixel(Qt::black, QPoint(2, 2));
     frames = {frame};
 
     currFrameIndex = 0;
@@ -22,7 +20,7 @@ Model::Model(QObject *parent)
 
     //TODO: We need a signal from the file picker dialogue to the model to communicate the size
     //      of the image.
-    //int imageSize;
+    int imageSize = 32;
 
     //The default project will be given by the new dialogue which is the first window served to the user
     //So this will come from the getImageSize slot at project initialization
@@ -37,7 +35,6 @@ Model::Model(QObject *parent)
 void Model::updatePixel(QColor color, QPoint point) //Make all of these slots!
 {
     frames[currFrameIndex].setPixel(color, point);
-    //Emit update preview to view :D
     emit updatePixelSignal();
 }
 
@@ -47,8 +44,6 @@ void Model::addFrame()
     //      the newly added frame as the current frame. May be incorrect.
     Frame newFrame;
     frames.push_back(newFrame);
-    // currFrameIndex = frames.size() - 1;
-    // changeFrame(currFrameIndex);
 }
 
 void Model::deleteFrame()
@@ -57,7 +52,6 @@ void Model::deleteFrame()
     if(currFrameIndex != 0){
         currFrameIndex--;
     }
-    // changeFrame(currFrameIndex);  //EMIT
 }
 
 void Model::save(QString filename)
