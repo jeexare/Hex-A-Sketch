@@ -82,8 +82,6 @@ private slots:
      */
     void on_pushButton_clicked();
 
-    void on_previewFullSizeButton_checkStateChanged(const Qt::CheckState &arg1);
-
 signals:
 
     /**

@@ -98,9 +98,18 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     {
         QPixmap pixmap;
         pixmap.convertFromImage(frames[currPreviewIndex]);
-        ui->previewCanvas->setPixmap(pixmap);
-        // ui->previewCanvas->setFixedSize(QSize(imageSize, imageSize));
-        ui->previewCanvas->setScaledContents(true);
+        ui->previewCanvas->setAlignment(Qt::AlignCenter);
+
+        if (ui->previewFullSizeButton->isChecked())
+        {
+            ui->previewCanvas->setPixmap(pixmap);
+            ui->previewCanvas->setScaledContents(true);
+        }
+        else
+        {
+            ui->previewCanvas->setPixmap(pixmap.scaledToHeight(imageSize));
+            ui->previewCanvas->setScaledContents(false);
+        }
 
         if (currPreviewIndex >= frames.size() - 1)
             currPreviewIndex = 0;
@@ -109,9 +118,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     });
 
     timer->start();
-
-    connect(ui->previewFullSizeButton, &QCheckBox::checkStateChanged,
-            this, &MainWindow::on_previewFullSizeButton_checkStateChanged);
 }
 
 MainWindow::~MainWindow()
@@ -172,6 +178,7 @@ void MainWindow::newProject(int valueImageSize)
         frameButtons.at(i)->deleteLater();
 
     currFrameIndex = 0;
+    currPreviewIndex = 0;
 
     // Setting the imageSize according to user input
     imageSize = valueImageSize;
@@ -308,10 +315,5 @@ void MainWindow::saveButtonClicked()
                                                     "SSP Files (*.ssp);;All Files (*)");
 
     emit saveButtonClickedSignal(fileName);
-}
-
-void MainWindow::on_previewFullSizeButton_checkStateChanged(const Qt::CheckState &arg1)
-{
-
 }
 
