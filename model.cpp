@@ -38,6 +38,7 @@ void Model::updatePixel(QColor color, QPoint point) //Make all of these slots!
 {
     frames[currFrameIndex].setPixel(color, point);
     //Emit update preview to view :D
+    emit updatePixelSignal();
 }
 
 void Model::addFrame()
@@ -46,8 +47,8 @@ void Model::addFrame()
     //      the newly added frame as the current frame. May be incorrect.
     Frame newFrame;
     frames.push_back(newFrame);
-    currFrameIndex = frames.size() - 1;
-    changeFrame(currFrameIndex);
+    // currFrameIndex = frames.size() - 1;
+    // changeFrame(currFrameIndex);
 }
 
 void Model::deleteFrame()
@@ -56,7 +57,7 @@ void Model::deleteFrame()
     if(currFrameIndex != 0){
         currFrameIndex--;
     }
-    changeFrame(currFrameIndex);  //EMIT
+    // changeFrame(currFrameIndex);  //EMIT
 }
 
 void Model::save(QString filename)
@@ -130,7 +131,10 @@ void Model::load(const QByteArray &fileContent)
     }
 }
 
-
+void Model::changeFrame(int currentFrameIndex)
+{
+    currFrameIndex = currentFrameIndex;
+}
 
 
 // QDataStream &operator<<(QDataStream &out, const Model &item){

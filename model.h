@@ -70,11 +70,18 @@ public slots:
      */
     void load(const QByteArray &fileContent);
 
+    /**
+     * @brief changeFrame - Gets the selected frame from the view.
+     *
+     * @param currentFrameIndex - The index of the selected Frame.
+     */
+    void changeFrame(int currentFrameIndex);
+
     //Add a slot called getImageSize or imageSizeSlot with an int param
 
 signals:
     /**
-     * @brief pixelUpdatedSignal - Sends a signal to notify the View that a pixel has been updated.
+     * @brief pixelUpdatedSignal - Sends a signal to notify the View that a pixel has been updated when loading.
      *
      * @param color - The color of the updated pixel.
      * @param point - The coordinates of the updated pixel.
@@ -82,11 +89,9 @@ signals:
     void pixelUpdatedSignal(QColor color, QPoint point);
 
     /**
-     * @brief changeFrame - Sends a signal to notify the View that a Frame has been selected.
-     *
-     * @param currentFrameIndex - The index of the selected Frame.
+     * @brief updatePixelSignal - Sends a signal to notify the View that a pixel has been updated.
      */
-    void changeFrame(int currentFrameIndex);
+    void updatePixelSignal();
 
 private:
     /**

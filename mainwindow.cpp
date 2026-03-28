@@ -44,12 +44,10 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
             this, [this]() { setCursor(eraserCursor); eraserButtonClicked(); });
 
     // Connection for when user is actively drawing.
-    connect(ui->canvas, &Canvas::updatePixelSignal,
-            this, &MainWindow::updatePixel);
+    // connect(this, &MainWindow::updatePixelSignal,
+    //         model, &Model::updatePixel);
 
     // Uncomment this when Model/Frames are implemented TODOOOOOOOOOOOOOOOOOOOOOOOOOOO
-
-    // connect(this, &MainWindow::updatePixelSignal, model, &Model::updatePixel);
 
     // Popup connections.
     connect(ui->actionNew, &QAction::triggered,
@@ -77,6 +75,16 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     ui->canvas = new Canvas(ui->canvas, imageSize, canvasSize);
     ui->canvas->resize(canvasSize, canvasSize);
     ui->canvas->show();
+
+    connect(ui->canvas, &Canvas::updatePixelSignal,
+            this, &MainWindow::updatePixelSignal);
+    connect(this, &MainWindow::updatePixelSignal,
+            model, &Model::updatePixel);
+    connect(model, &Model::updatePixelSignal,
+            this, &MainWindow::updatePixel);
+    connect(this, &MainWindow::changeFrameSignal,
+            model, &Model::changeFrame);
+    // addButton and deleteButton signals (connect to model)
 }
 
 MainWindow::~MainWindow()
@@ -88,9 +96,14 @@ void MainWindow::updatePixel()
 {
     QImage updatedImage = ui->canvas->getImage();
 
-    ui->canvas->setImage(updatedImage);
+    // ui->canvas->setImage(updatedImage);
 
     frames[currFrameIndex] = updatedImage;
+    QPixmap pixmap;
+    pixmap.convertFromImage(updatedImage);
+    QIcon buttonIcon(pixmap);
+    frameButtons.at(currFrameIndex)->setIcon(buttonIcon);
+    frameButtons.at(currFrameIndex)->setIconSize(QSize(120, 120));
 }
 
 void MainWindow::on_selectColor_clicked()
@@ -148,6 +161,8 @@ void MainWindow::newProject(int valueImageSize)
     ui->canvas->show();
 
     // TODO: CLEAR THE MODEL TOO.
+    connect(ui->canvas, &Canvas::updatePixelSignal,
+            this, &MainWindow::updatePixelSignal);
 
     // Create and assign a new frame button,
     // assigning the canvas image to each new button added.
