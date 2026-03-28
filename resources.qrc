@@ -1,10 +1,13 @@
 <RCC>
-    <qresource prefix="/icons">
-        <file>eraser.svg</file>
-        <file>pen.svg</file>
-        <file>flipVertical.svg</file>
-        <file>flipHorizontal.svg</file>
-        <file>eraserCursor.svg</file>
-        <file>penCursor.svg</file>
+    <qresource prefix="/">
+        <file>resources/backgrounds/transparent.png</file>
+        <file>resources/backgrounds/transparent2.jpg</file>
+        <file>resources/icons/eraser.svg</file>
+        <file>resources/icons/eraserCursor.svg</file>
+        <file>resources/icons/flipHorizontal.svg</file>
+        <file>resources/icons/flipVertical.svg</file>
+        <file>resources/icons/hexagon stack.svg</file>
+        <file>resources/icons/pen.svg</file>
+        <file>resources/icons/penCursor.svg</file>
     </qresource>
 </RCC>
