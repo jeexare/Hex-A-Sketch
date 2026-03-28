@@ -54,6 +54,23 @@ void Model::deleteFrame()
     }
 }
 
+void Model::clearModelSlot()
+{
+    frames.clear();
+    //Frame frame;
+    //frames = {frame};
+
+    currFrameIndex = 0;
+
+    isMirrorHorizontal = false;
+    isMirrorVertical = false;
+}
+
+void Model::setImageSizeSlot(int size)
+{
+    imageSize = size;
+}
+
 void Model::save(QString filename)
 {
     //TODO: Replace with user chosen path from param
@@ -122,6 +139,8 @@ void Model::load(const QByteArray &fileContent)
             }
 
         }
+
+        emit endOfLoadSignal();
     }
 }
 
