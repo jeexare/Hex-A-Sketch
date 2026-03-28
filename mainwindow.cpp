@@ -141,7 +141,7 @@ void MainWindow::newProject(int valueImageSize)
     emit newImageSizeSignal(imageSize);
 
     // Set Canvas size and reset it
-    int defaultCanvasSize = ui->canvas->size().height();
+    int defaultCanvasSize = 500;
     canvasSize = defaultCanvasSize - (defaultCanvasSize % imageSize);
     ui->canvas = new Canvas(ui->canvas, imageSize, canvasSize);
     ui->canvas->resize(canvasSize, canvasSize);

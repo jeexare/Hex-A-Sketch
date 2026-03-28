@@ -1,8 +1,1 @@
-<RCC>
-    <qresource prefix="/">
-        <file>resources/Icons/eraser.svg</file>
-        <file>resources/Icons/flip.svg</file>
-        <file>resources/Icons/pen.svg</file>
-        <file>resources/Icons/hexagon stack.svg</file>
-    </qresource>
-</RCC>
+<RCC/>
