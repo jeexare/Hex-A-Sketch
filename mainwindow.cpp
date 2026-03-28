@@ -8,7 +8,7 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    int imageSize = 50;
+    int imageSize = 15;
     int defaultCanvasSize = ui->canvas->size().height();
     canvasSize = defaultCanvasSize - defaultCanvasSize % imageSize;
 

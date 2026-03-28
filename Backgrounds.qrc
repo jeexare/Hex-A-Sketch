@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/">
         <file>resources/Backgrounds/transparent.png</file>
+        <file>resources/Backgrounds/transparent2.jpg</file>
     </qresource>
 </RCC>
