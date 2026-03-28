@@ -30,6 +30,14 @@ public:
      */
     explicit Model(QObject *parent = nullptr);
 
+
+    /**
+     * @brief getImageSize - Gets the image size of the sprite.
+     */
+    int getImageSize();
+
+
+public slots:
     /**
      * @brief updatePixel - Updates the pixel at the given coordinates with the given color.
      *
@@ -62,10 +70,7 @@ public:
      */
     void load(const QByteArray &fileContent);
 
-    /**
-     * @brief getImageSize - Gets the image size of the sprite.
-     */
-    int getImageSize();
+    //Add a slot called getImageSize or imageSizeSlot with an int param
 
 signals:
     /**

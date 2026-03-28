@@ -11,7 +11,9 @@ Model::Model(QObject *parent)
     : QObject{parent}
 {
     Frame frame;
-    QVector<Frame> frames = {frame};
+    frame.setPixel(Qt::black, QPoint(1, 1));
+    frame.setPixel(Qt::black, QPoint(2, 2));
+    frames = {frame};
 
     currFrameIndex = 0;
 
@@ -21,11 +23,21 @@ Model::Model(QObject *parent)
     //TODO: We need a signal from the file picker dialogue to the model to communicate the size
     //      of the image.
     //int imageSize;
+
+    //The default project will be given by the new dialogue which is the first window served to the user
+    //So this will come from the getImageSize slot at project initialization
+
+    //We also need a slot which receieves resetModelSignal with int imageSize param.
+    //Which will correspond to new image size.
+    //should reset the state of the model. For wiping the canvas
+
+    //We also need to create a slot to recieve selected frame, we might have this ...
 }
 
-void Model::updatePixel(QColor color, QPoint point)
+void Model::updatePixel(QColor color, QPoint point) //Make all of these slots!
 {
     frames[currFrameIndex].setPixel(color, point);
+    //Emit update preview to view :D
 }
 
 void Model::addFrame()
@@ -44,7 +56,7 @@ void Model::deleteFrame()
     if(currFrameIndex != 0){
         currFrameIndex--;
     }
-    changeFrame(currFrameIndex);
+    changeFrame(currFrameIndex);  //EMIT
 }
 
 void Model::save(QString filename)
@@ -75,7 +87,50 @@ void Model::save(QString filename)
 void Model::load(const QByteArray &fileContent)
 {
     qDebug() << "In load: " << fileContent;
+    QJsonDocument doc = QJsonDocument::fromJson(fileContent);
+
+    if(doc.isObject())
+    {
+        frames.clear();
+        //Frame frame;
+        //frames = {frame};
+
+        currFrameIndex = 0;
+
+        isMirrorHorizontal = false;
+        isMirrorVertical = false;
+
+     QJsonObject obj = doc.object();
+
+        if(obj.contains("frames"))
+        {
+             QJsonArray framesArray = obj["frames"].toArray();
+            for(const QJsonValue &frame : framesArray)
+             {
+                Frame currentFrame;
+                QJsonObject frameObj = frame.toObject();
+                QJsonArray pixelsArray = frameObj["pixels"].toArray();
+                for(const QJsonValue &pixel : pixelsArray){
+                    int x = pixel["x"].toInt();
+                    int y = pixel["y"].toInt();
+                    QPoint currentPoint(x, y);
+
+                    int r = pixel["r"].toInt();
+                    int g = pixel["g"].toInt();
+                    int b = pixel["b"].toInt();
+                    int a = pixel["a"].toInt();
+                    QColor currentColor(r, g, b, a);
+
+                    currentFrame.setPixel(currentColor, currentPoint);
+                }
+                frames.push_back(currentFrame);
+            }
+
+        }
+    }
 }
+
+
 
 
 // QDataStream &operator<<(QDataStream &out, const Model &item){

@@ -162,11 +162,11 @@ void MainWindow::newProject(int valueImageSize)
 
     // Establish a connection between the button and its corresponding image
     connect(newFrame, &QPushButton::clicked, this, [this]()
-    {
-        ui->canvas->setImage(frames[0]);
-        currFrameIndex = 0;
-        emit changeFrameSignal(currFrameIndex);
-    });
+            {
+                ui->canvas->setImage(frames[0]);
+                currFrameIndex = 0;
+                emit changeFrameSignal(currFrameIndex);
+            });
 
     // Add the initial frame and image to the vectors.
     frameButtons = { newFrame };
@@ -203,11 +203,11 @@ void MainWindow::on_pushButton_clicked()
     // Establish a connection to show the QImage corresponding to
     // each frame's button.
     connect(newFrame, &QPushButton::clicked, this, [this, index]()
-    {
-        ui->canvas->setImage(frames[index]);
-        currFrameIndex = index;
-        emit changeFrameSignal(currFrameIndex);
-    });
+            {
+                ui->canvas->setImage(frames[index]);
+                currFrameIndex = index;
+                emit changeFrameSignal(currFrameIndex);
+            });
 }
 
 void MainWindow::keyPressEvent(QKeyEvent *event)
@@ -228,11 +228,11 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
         for (size_t i = currFrameIndex; i < frameButtons.size(); i++)
         {
             connect(frameButtons.at(i), &QPushButton::clicked, this, [this, i]()
-            {
-                ui->canvas->setImage(frames[i]);
-                currFrameIndex = i;
-                emit changeFrameSignal(currFrameIndex);
-            });
+                    {
+                        ui->canvas->setImage(frames[i]);
+                        currFrameIndex = i;
+                        emit changeFrameSignal(currFrameIndex);
+                    });
         }
     }
 
@@ -264,4 +264,3 @@ void MainWindow::saveButtonClicked()
 
     emit saveButtonClickedSignal(fileName);
 }
-
