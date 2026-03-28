@@ -42,6 +42,13 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
             this, [this]() { setCursor(penCursor); penButtonClicked(); });
     connect(ui->eraserButton, &QPushButton::clicked,
             this, [this]() { setCursor(eraserCursor); eraserButtonClicked(); });
+    // connect(ui->horizontalMirrorButton, &QPushButton::clicked,
+    //         this, [this] () {
+    //             if (ui->canvas->mirrorHorizontal)
+    //                 horizontalMirrorButtonClicked(false);
+    //             else
+    //                 horizontalMirrorButtonClicked(true);
+    //     });
 
     // Popup connections.
     connect(ui->actionNew, &QAction::triggered,
@@ -162,6 +169,16 @@ void MainWindow::eraserButtonClicked()
 void MainWindow::penButtonClicked()
 {
     ui->canvas->setPenColor(color);
+}
+
+void MainWindow::horizontalMirrorButtonClicked(bool toggled)
+{
+    ui->canvas->mirrorHorizontal(toggled);
+}
+
+void MainWindow::verticalMirrorButtonClicked(bool toggled)
+{
+    ui->canvas->mirrorHorizontal(toggled);
 }
 
 void MainWindow::showPopup()

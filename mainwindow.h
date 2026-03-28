@@ -82,6 +82,8 @@ private slots:
      */
     void on_pushButton_clicked();
 
+    // void on_verticalMirrorButton_clicked(bool checked);
+
 signals:
 
     /**
@@ -146,6 +148,10 @@ signals:
      */
     void newImageSizeSignal(int imageSize);
 
+    /**
+     * @brief on_horizontalMirrorButton_clicked - Signal to change the toggle status
+     * of the horizontal mirror button brush tool.
+     */
     void on_horizontalMirrorButton_clicked();
 
 private:
@@ -229,14 +235,18 @@ private:
     /**
      * @brief horizontalMirrorButtonClicked - Slot that selects the horizontal
      * mirror brush tool to enable drawing symmetrically horizontally.
+     *
+     * @param toggled - Whether or not the button is toggled on or off.
      */
-    void horizontalMirrorButtonClicked();
+    void horizontalMirrorButtonClicked(bool toggled);
 
     /**
      * @brief verticalMirrorButtonClicked - Slot that selects the vertical
      * mirror brush tool to enable drawing symmetrically vertically.
+     *
+     * @param toggled - Whether or not the button is toggled on or off.
      */
-    void verticalMirrorButtonClicked();
+    void verticalMirrorButtonClicked(bool toggled);
 
     /**
      * @brief selectColorButtonClicked - Slot that displays the QColorDialog
