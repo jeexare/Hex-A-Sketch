@@ -77,6 +77,18 @@ public slots:
      */
     void changeFrame(int currentFrameIndex);
 
+    /**
+     * @brief clearModelSlot - Clears the Model of all data.
+     */
+    void clearModelSlot();
+
+    /**
+     * @brief setImageSizeSlot - Sets the image size.
+     *
+     * @param Image Size
+     */
+    void setImageSizeSlot(int size);
+
     //Add a slot called getImageSize or imageSizeSlot with an int param
 
 signals:
@@ -92,6 +104,13 @@ signals:
      * @brief updatePixelSignal - Sends a signal to notify the View that a pixel has been updated.
      */
     void updatePixelSignal();
+
+
+    void imageSizeSignal(int size);
+
+    void endOfLoadSignal();
+
+    void frameIndexSignal(int frameIndex);
 
 private:
     /**
