@@ -54,8 +54,16 @@ public:
      */
     void clearImage();
 
+    /**
+     * @brief mirrorHorizontal - Enables horizontal mirroring.
+     * @param isMirroredHorizontal - True if horizontal mirroring should be enabled; false otherwise. 
+     */
     void mirrorHorizontal(bool isMirroredHorizontal);
 
+    /**
+     * @brief mirrorVertical - Enables vertical mirroring.
+     * @param isMirroredVertical - True if vertical mirroring should be enabled; false otherwise. 
+     */
     void mirrorVertical(bool isMirroredVertical);
 
 private:
@@ -99,12 +107,26 @@ private:
      */
     QPoint lastPixel;
 
+    /**
+     * @brief isMirroredHorizontal - True if horizontal mirroring should be enabled; false otherwise.  
+     */
     bool isMirroredHorizontal;
 
+    /**
+     * @brief isMirroredVertical - True if vertical mirroring should be enabled; false otherwise. 
+     */
     bool isMirroredVertical;
 
-    void drawPixel(const QPoint &endPoint);
+    /**
+     * @brief drawPixel - Draws the given pixel to the image.
+     * @param currentPixel - The given pixel.
+     */
+    void drawPixel(const QPoint &currentPixel);
 
+    /**
+     * @brief fillPixel - Fills the given pixel to image.
+     * @param pixel - The given pixel.
+     */
     void fillPixel(QPoint pixel);
 
 protected:
