@@ -105,7 +105,9 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(model, &Model::imageSizeSignal,
             this, &MainWindow::newProject);
     connect(model, &Model::frameIndexSignal,
-            this, [this](int index){ currFrameIndex = index; });
+            this, [this](int index){
+        currFrameIndex = index;
+    });
     connect(model, &Model::pixelUpdatedSignal,
             this, &MainWindow::loadPixel);
 
@@ -151,12 +153,19 @@ MainWindow::~MainWindow()
 void MainWindow::updatePixel()
 {
     QImage updatedImage = ui->canvas->getImage();
-    frames[currFrameIndex] = updatedImage;
-    QPixmap pixmap;
-    pixmap.convertFromImage(updatedImage);
-    QIcon buttonIcon(pixmap);
-    frameButtons.at(currFrameIndex)->setIcon(buttonIcon);
-    frameButtons.at(currFrameIndex)->setIconSize(QSize(120, 120));
+    if (frames.size() <= (size_t) currFrameIndex)
+    {
+        frames.push_back(updatedImage);
+    }
+    else
+    {
+      frames[currFrameIndex] = updatedImage;
+    }
+    // QPixmap pixmap;
+    // pixmap.convertFromImage(updatedImage);
+    // QIcon buttonIcon(pixmap);
+    // frameButtons.at(currFrameIndex)->setIcon(buttonIcon);
+    // frameButtons.at(currFrameIndex)->setIconSize(QSize(120, 120));
 }
 
 void MainWindow::on_selectColor_clicked()
