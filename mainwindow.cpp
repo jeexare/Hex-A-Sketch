@@ -42,13 +42,21 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
             this, [this]() { setCursor(penCursor); penButtonClicked(); });
     connect(ui->eraserButton, &QPushButton::clicked,
             this, [this]() { setCursor(eraserCursor); eraserButtonClicked(); });
-    // connect(ui->horizontalMirrorButton, &QPushButton::clicked,
-    //         this, [this] () {
-    //             if (ui->canvas->mirrorHorizontal)
-    //                 horizontalMirrorButtonClicked(false);
-    //             else
-    //                 horizontalMirrorButtonClicked(true);
-    //     });
+    connect(ui->horizontalMirrorButton, &QPushButton::clicked,
+            this, [this] () {
+                if (ui->canvas->getMirroredHorizontal())
+                    horizontalMirrorButtonClicked(false);
+                else
+                    horizontalMirrorButtonClicked(true);
+        });
+
+    connect(ui->verticalMirrorButton, &QPushButton::clicked,
+            this, [this] () {
+                if (ui->canvas->getMirroredVertical())
+                    verticalMirrorButtonClicked(false);
+                else
+                    verticalMirrorButtonClicked(true);
+            });
 
     // Popup connections.
     connect(ui->actionNew, &QAction::triggered,
@@ -229,7 +237,7 @@ void MainWindow::horizontalMirrorButtonClicked(bool toggled)
 
 void MainWindow::verticalMirrorButtonClicked(bool toggled)
 {
-    ui->canvas->mirrorHorizontal(toggled);
+    ui->canvas->mirrorVertical(toggled);
 }
 
 void MainWindow::showPopup()
@@ -387,13 +395,4 @@ void MainWindow::saveButtonClicked()
 void MainWindow::loadPixel(QColor color, QPoint point)
 {
     ui->canvas->setPixel(color, point);
-
-    // QImage updatedImage = ui->canvas->getImage();
-    // frames[currFrameIndex] = updatedImage;
-
-    // QPixmap pixmap;
-    // pixmap.convertFromImage(updatedImage);
-    // QIcon buttonIcon(pixmap);
-    // frameButtons.at(currFrameIndex)->setIcon(buttonIcon);
-    // frameButtons.at(currFrameIndex)->setIconSize(QSize(120, 120));
 }

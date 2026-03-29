@@ -104,12 +104,12 @@ void Canvas::drawPixel(const QPoint &currentPixel)
     fillPixel(currentPixel);
 
     if (isMirroredVertical) {
-        QPoint mirroredVertical(currentPixelX, imageSize - currentPixelY - 1);
+        QPoint mirroredVertical(imageSize - currentPixelX - 1, currentPixelY);
         fillPixel(mirroredVertical);
     }
 
     if (isMirroredHorizontal) {
-        QPoint mirroredHorizontal(imageSize - currentPixelX - 1, currentPixelY);
+        QPoint mirroredHorizontal(currentPixelX, imageSize - currentPixelY - 1);
         fillPixel(mirroredHorizontal);
     }
 

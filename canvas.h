@@ -66,8 +66,16 @@ public:
      */
     void mirrorVertical(bool isMirroredVertical);
 
+    /**
+     * @brief getMirroredVertical - Getter for isMirroredVertical.
+     * @return bool - Returns the value of isMirroredHorizontal.
+     */
     bool getMirroredVertical();
 
+    /**
+     * @brief getMirroredHorizontal - Getter for isMirroredHorizontal.
+     * @return bool - Returns the value of isMirroredHorizontal.
+     */
     bool getMirroredHorizontal();
 
 private:
