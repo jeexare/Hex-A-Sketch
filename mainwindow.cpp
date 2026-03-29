@@ -1,14 +1,14 @@
 // Checked by ___________________________________________________
 #include "mainwindow.h"
-#include "canvas.h"
-#include "ui_mainwindow.h"
-#include <string>
-#include <iostream>
-#include <sstream>
 #include <QColorDialog>
 #include <QFileDialog>
 #include <QKeyEvent>
 #include <QPixmap>
+#include "canvas.h"
+#include "ui_mainwindow.h"
+#include <iostream>
+#include <sstream>
+#include <string>
 
 MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent)
@@ -22,7 +22,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     popup = new newSpriteDialog();
 
     // Set the starting pen color to black.
-    color = QColor(0,0,0);
+    color = QColor(0, 0, 0);
     ui->colorPreview->setStyleSheet("QLabel#colorPreview { background-color: rgb(0, 0, 0); }");
     ui->canvas->showFullScreen();
 
@@ -38,108 +38,85 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     ui->scrollAreaFrameLayout->setLayout(ui->horizontalFrameLayout);
 
     // Connections for the pen/eraser tools.
-    connect(ui->penButton, &QPushButton::clicked,
-            this, [this]() { setCursor(penCursor); penButtonClicked(); });
-    connect(ui->eraserButton, &QPushButton::clicked,
-            this, [this]() { setCursor(eraserCursor); eraserButtonClicked(); });
-    connect(ui->horizontalMirrorButton, &QPushButton::clicked,
-            this, [this] () {
-                if (ui->canvas->getMirroredHorizontal())
-                    horizontalMirrorButtonClicked(false);
-                else
-                    horizontalMirrorButtonClicked(true);
-        });
+    connect(ui->penButton, &QPushButton::clicked, this, [this]() {
+        setCursor(penCursor);
+        penButtonClicked();
+    });
+    connect(ui->eraserButton, &QPushButton::clicked, this, [this]() {
+        setCursor(eraserCursor);
+        eraserButtonClicked();
+    });
+    connect(ui->horizontalMirrorButton, &QPushButton::clicked, this, [this]() {
+        if (ui->canvas->getMirroredHorizontal())
+            horizontalMirrorButtonClicked(false);
+        else
+            horizontalMirrorButtonClicked(true);
+    });
 
-    connect(ui->verticalMirrorButton, &QPushButton::clicked,
-            this, [this] () {
-                if (ui->canvas->getMirroredVertical())
-                    verticalMirrorButtonClicked(false);
-                else
-                    verticalMirrorButtonClicked(true);
-            });
+    connect(ui->verticalMirrorButton, &QPushButton::clicked, this, [this]() {
+        if (ui->canvas->getMirroredVertical())
+            verticalMirrorButtonClicked(false);
+        else
+            verticalMirrorButtonClicked(true);
+    });
 
     // Popup connections.
-    connect(ui->actionNew, &QAction::triggered,
-            this, &MainWindow::showPopup);
-    connect(popup, &newSpriteDialog::createNewProjectSignal,
-                this, [this, model](int size)
-                {
-                    model->clearModelSlot();
-                    newProject(size);
-                }
-        );
+    connect(ui->actionNew, &QAction::triggered, this, &MainWindow::showPopup);
+    connect(popup, &newSpriteDialog::createNewProjectSignal, this, [this, model](int size) {
+        model->clearModelSlot();
+        newProject(size);
+    });
     connect(this, &MainWindow::newImageSizeSignal, model, &Model::setImageSizeSlot);
 
     // Saving/Loading connections.
-    connect(ui->actionLoad, &QAction::triggered,
-            this, &MainWindow::loadButtonClicked);
-    connect(ui->actionSave, &QAction::triggered,
-            this, &MainWindow::saveButtonClicked);
-    connect(this, &MainWindow::loadButtonClickedSignal,
-            model, &Model::load);
-    connect(this, &MainWindow::saveButtonClickedSignal,
-            model, &Model::save);
+    connect(ui->actionLoad, &QAction::triggered, this, &MainWindow::loadButtonClicked);
+    connect(ui->actionSave, &QAction::triggered, this, &MainWindow::saveButtonClicked);
+    connect(this, &MainWindow::loadButtonClickedSignal, model, &Model::load);
+    connect(this, &MainWindow::saveButtonClickedSignal, model, &Model::save);
 
     // Shift control to popup window when first starting the application.
     popup->exec();
 
     // Sets the canvasSize according to the chosen image size from user.
-    int defaultCanvasSize = ui->canvas->size().height();
-    canvasSize = defaultCanvasSize - defaultCanvasSize % imageSize;
-
     ui->canvas = new Canvas(ui->canvas, imageSize, canvasSize);
     ui->canvas->resize(canvasSize, canvasSize);
     ui->canvas->show();
 
     // Connection for when user is actively drawing.
-    connect(ui->canvas, &Canvas::updatePixelSignal,
-            this, &MainWindow::updatePixelSignal);
-    connect(this, &MainWindow::updatePixelSignal,
-            model, &Model::updatePixel);
-    connect(model, &Model::updatePixelSignal,
-            this, &MainWindow::updatePixel);
-    connect(this, &MainWindow::changeFrameSignal,
-            model, &Model::changeFrame);
+    connect(ui->canvas, &Canvas::updatePixelSignal, this, &MainWindow::updatePixelSignal);
+    connect(this, &MainWindow::updatePixelSignal, model, &Model::updatePixel);
+    connect(model, &Model::updatePixelSignal, this, &MainWindow::updatePixel);
+    connect(this, &MainWindow::changeFrameSignal, model, &Model::changeFrame);
 
-    connect(this, &MainWindow::newFrameButtonClickedSignal,
-            model, &Model::addFrame);
-    connect(this, &MainWindow::deleteFrameSignal,
-            model, &Model::deleteFrame);
+    connect(this, &MainWindow::newFrameButtonClickedSignal, model, &Model::addFrame);
+    connect(this, &MainWindow::deleteFrameSignal, model, &Model::deleteFrame);
 
     timer = new QTimer(this);
     timer->setInterval(1000 / 16);
 
     // Connections for loading.
-    connect(model, &Model::imageSizeSignal,
-            this, &MainWindow::newProject);
-    connect(model, &Model::frameIndexSignal,
-            this, [this](int index){
-        currFrameIndex = index;
-    });
-    connect(model, &Model::pixelUpdatedSignal,
-            this, &MainWindow::loadPixel);
+    connect(model, &Model::imageSizeSignal, this, &MainWindow::newProject);
+    connect(model, &Model::frameIndexSignal, this, [this](int index) { currFrameIndex = index; });
+    connect(model, &Model::pixelUpdatedSignal, this, &MainWindow::loadPixel);
 
     // Connects the fpsSlider to the time interval of the timer.
-    connect(ui->fpsSlider, &QSlider::valueChanged,
-            this, [this]() { timer->setInterval(1000 / ui->fpsSlider->value()); });
+    connect(ui->fpsSlider, &QSlider::valueChanged, this, [this]() {
+        timer->setInterval(1000 / ui->fpsSlider->value());
+    });
 
     // Changes the previewFrame everytime the timer times out (FPS value).
-    connect(timer, &QTimer::timeout,
-            this, [this]()
-    {
-        if (frames.size() <= 0) return;
+    connect(timer, &QTimer::timeout, this, [this]() {
+        if (frames.size() <= 0)
+            return;
 
         QPixmap pixmap;
         pixmap.convertFromImage(frames[currPreviewIndex]);
         ui->previewCanvas->setAlignment(Qt::AlignCenter);
 
-        if (ui->previewFullSizeButton->isChecked())
-        {
+        if (ui->previewFullSizeButton->isChecked()) {
             ui->previewCanvas->setPixmap(pixmap);
             ui->previewCanvas->setScaledContents(true);
-        }
-        else
-        {
+        } else {
             ui->previewCanvas->setPixmap(pixmap.scaledToHeight(imageSize));
             ui->previewCanvas->setScaledContents(false);
         }
@@ -162,11 +139,10 @@ void MainWindow::updatePixel()
 {
     QImage updatedImage = ui->canvas->getImage();
 
-    if (frames.size() <= (size_t) currFrameIndex)
-    {
+    if (frames.size() <= (size_t) currFrameIndex) {
         frames.push_back(updatedImage);
 
-        QPushButton* newFrame = new QPushButton(this);
+        QPushButton *newFrame = new QPushButton(this);
         QPixmap pixmap;
         pixmap.convertFromImage(updatedImage);
         QIcon ButtonIcon(pixmap);
@@ -182,15 +158,12 @@ void MainWindow::updatePixel()
 
         // Establish a connection to show the QImage corresponding to
         // each frame's button.
-        connect(newFrame, &QPushButton::clicked, this, [this, index]()
-                {
-                    ui->canvas->setImage(frames[index]);
-                    currFrameIndex = index;
-                    emit changeFrameSignal(currFrameIndex);
-                });
-    }
-    else
-    {
+        connect(newFrame, &QPushButton::clicked, this, [this, index]() {
+            ui->canvas->setImage(frames[index]);
+            currFrameIndex = index;
+            emit changeFrameSignal(currFrameIndex);
+        });
+    } else {
         frames[currFrameIndex] = updatedImage;
         QPixmap pixmap;
         pixmap.convertFromImage(updatedImage);
@@ -198,8 +171,6 @@ void MainWindow::updatePixel()
         frameButtons.at(currFrameIndex)->setIcon(buttonIcon);
         frameButtons.at(currFrameIndex)->setIconSize(QSize(120, 120));
     }
-
-
 }
 
 void MainWindow::on_selectColor_clicked()
@@ -214,9 +185,8 @@ void MainWindow::on_selectColor_clicked()
 
     // Converts from QColor to RGBA.
     std::ostringstream rgbColorStream;
-    rgbColorStream << "QLabel#colorPreview { background-color: rgba(" <<
-        color.red() << ", " << color.green() << ", " <<
-        color.blue() << ", " << color.alpha() << "); }";
+    rgbColorStream << "QLabel#colorPreview { background-color: rgba(" << color.red() << ", "
+                   << color.green() << ", " << color.blue() << ", " << color.alpha() << "); }";
 
     std::string rgbColorString = rgbColorStream.str();
 
@@ -265,18 +235,15 @@ void MainWindow::newProject(int valueImageSize)
     emit newImageSizeSignal(imageSize);
 
     // Set Canvas size and reset it
-    int defaultCanvasSize = 500;
-    canvasSize = defaultCanvasSize - (defaultCanvasSize % imageSize);
     ui->canvas = new Canvas(ui->canvas, imageSize, canvasSize);
     ui->canvas->resize(canvasSize, canvasSize);
     ui->canvas->show();
 
-    connect(ui->canvas, &Canvas::updatePixelSignal,
-            this, &MainWindow::updatePixelSignal);
+    connect(ui->canvas, &Canvas::updatePixelSignal, this, &MainWindow::updatePixelSignal);
 
     // Create and assign a new frame button,
     // assigning the canvas image to each new button added.
-    QPushButton* newFrame = new QPushButton(this);
+    QPushButton *newFrame = new QPushButton(this);
     QImage newImage = ui->canvas->getImage();
     QPixmap pixmap;
     pixmap.convertFromImage(newImage);
@@ -286,16 +253,15 @@ void MainWindow::newProject(int valueImageSize)
     ui->horizontalFrameLayout->addWidget(newFrame);
 
     // Establish a connection between the button and its corresponding image
-    connect(newFrame, &QPushButton::clicked, this, [this]()
-            {
-                ui->canvas->setImage(frames[0]);
-                currFrameIndex = 0;
-                emit changeFrameSignal(currFrameIndex);
-            });
+    connect(newFrame, &QPushButton::clicked, this, [this]() {
+        ui->canvas->setImage(frames[0]);
+        currFrameIndex = 0;
+        emit changeFrameSignal(currFrameIndex);
+    });
 
     // Add the initial frame and image to the vectors.
-    frameButtons = { newFrame };
-    frames = { newImage };
+    frameButtons = {newFrame};
+    frames = {newImage};
 }
 
 void MainWindow::on_pushButton_clicked()
@@ -308,7 +274,7 @@ void MainWindow::on_pushButton_clicked()
 
     // Create and assign a new frame button,
     // assigning the canvas image to each new button added.
-    QPushButton* newFrame = new QPushButton(this);
+    QPushButton *newFrame = new QPushButton(this);
     QImage newImage = ui->canvas->getImage();
     QPixmap pixmap;
     pixmap.convertFromImage(newImage);
@@ -330,19 +296,17 @@ void MainWindow::on_pushButton_clicked()
 
     // Establish a connection to show the QImage corresponding to
     // each frame's button.
-    connect(newFrame, &QPushButton::clicked, this, [this, index]()
-            {
-                ui->canvas->setImage(frames[index]);
-                currFrameIndex = index;
-                emit changeFrameSignal(currFrameIndex);
-            });
+    connect(newFrame, &QPushButton::clicked, this, [this, index]() {
+        ui->canvas->setImage(frames[index]);
+        currFrameIndex = index;
+        emit changeFrameSignal(currFrameIndex);
+    });
 }
 
 void MainWindow::keyPressEvent(QKeyEvent *event)
 {
     // Listen for the user pressing "delete" or "backspace" key
-    if ((event->key() == 16777219 || event->key() == 16777223) && frames.size() > 1)
-    {
+    if ((event->key() == 16777219 || event->key() == 16777223) && frames.size() > 1) {
         // Deletes the UI frame element.
         frameButtons.at(currFrameIndex)->deleteLater();
 
@@ -356,14 +320,12 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
         emit changeFrameSignal(currFrameIndex);
 
         // Adjust the index for each button after deletion.
-        for (size_t i = currFrameIndex; i < frameButtons.size(); i++)
-        {
-            connect(frameButtons.at(i), &QPushButton::clicked, this, [this, i]()
-                    {
-                        ui->canvas->setImage(frames[i]);
-                        currFrameIndex = i;
-                        emit changeFrameSignal(currFrameIndex);
-                    });
+        for (size_t i = currFrameIndex; i < frameButtons.size(); i++) {
+            connect(frameButtons.at(i), &QPushButton::clicked, this, [this, i]() {
+                ui->canvas->setImage(frames[i]);
+                currFrameIndex = i;
+                emit changeFrameSignal(currFrameIndex);
+            });
         }
     }
 
@@ -374,14 +336,13 @@ void MainWindow::loadButtonClicked()
 {
     QFileDialog fileDialog(this);
 
-    auto fileContentReady = [this](const QString &fileName, const QByteArray &fileContent)
-    {
+    auto fileContentReady = [this](const QString &fileName, const QByteArray &fileContent) {
         if (fileName.isEmpty())
             return;
         else
             emit loadButtonClickedSignal(fileContent);
     };
-    QFileDialog::getOpenFileContent("*.ssp",  fileContentReady);
+    QFileDialog::getOpenFileContent("*.ssp", fileContentReady);
 }
 
 void MainWindow::saveButtonClicked()

@@ -25,10 +25,27 @@ public:
     Canvas(QWidget *parent, int imageSize, int canvasSize);
 
     /**
+     * @brief ~Canvas - Destructor for the canvas.
+     */
+    ~Canvas();
+
+    /**
      * @brief getImage - Returns the image. 
      * @return image - The image of the canvas. 
      */
     QImage getImage() const { return image; }
+
+    /**
+     * @brief getMirroredVertical - Getter for isMirroredVertical.
+     * @return bool - Returns the value of isMirroredHorizontal.
+     */
+    bool getMirroredVertical() const { return isMirroredVertical; }
+
+    /**
+     * @brief getMirroredHorizontal - Getter for isMirroredHorizontal.
+     * @return bool - Returns the value of isMirroredHorizontal.
+     */
+    bool getMirroredHorizontal() const { return isMirroredHorizontal; }
 
     /**
      * @brief setPenColor - Sets the color of the pen to the given color.
@@ -65,18 +82,6 @@ public:
      * @param isMirroredVertical - True if vertical mirroring should be enabled; false otherwise. 
      */
     void mirrorVertical(bool isMirroredVertical);
-
-    /**
-     * @brief getMirroredVertical - Getter for isMirroredVertical.
-     * @return bool - Returns the value of isMirroredHorizontal.
-     */
-    bool getMirroredVertical();
-
-    /**
-     * @brief getMirroredHorizontal - Getter for isMirroredHorizontal.
-     * @return bool - Returns the value of isMirroredHorizontal.
-     */
-    bool getMirroredHorizontal();
 
 private:
     /**
