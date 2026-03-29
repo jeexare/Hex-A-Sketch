@@ -370,7 +370,7 @@
      </rect>
     </property>
    </widget>
-   <widget class="QPushButton" name="pushButton">
+   <widget class="QPushButton" name="addFrameButton">
     <property name="geometry">
      <rect>
       <x>890</x>

@@ -268,7 +268,7 @@ void MainWindow::newProject(int valueImageSize)
     frames = {newImage};
 }
 
-void MainWindow::on_pushButton_clicked()
+void MainWindow::on_addFrameButton_clicked()
 {
     // Do not add a new frame if the max number of frames is hit.
     if (frameButtons.size() == 64)
@@ -294,7 +294,7 @@ void MainWindow::on_pushButton_clicked()
 
     // Adjust the currently selected frame index.
     int index = frames.size() - 1;
-    currFrameIndex++;
+    currFrameIndex = frames.size() - 1;
 
     emit newFrameButtonClickedSignal();
     emit changeFrameSignal(currFrameIndex);

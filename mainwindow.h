@@ -80,7 +80,7 @@ private slots:
     /**
      * @brief on_pushButton_clicked - Adds a new frame/image to the ScrollArea.
      */
-    void on_pushButton_clicked();
+    void on_addFrameButton_clicked();
 
     /**
      * @brief loadPixel - Draws the pixel on the canvas and stores the frames in their vectors.
