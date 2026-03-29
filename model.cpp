@@ -34,6 +34,9 @@ Model::Model(QObject *parent)
 
 void Model::updatePixel(QColor color, QPoint point) //Make all of these slots!
 {
+    if(frames[currFrameIndex].getPixel(point) == color){
+        return;
+    }
     frames[currFrameIndex].setPixel(color, point);
     emit updatePixelSignal();
 }
