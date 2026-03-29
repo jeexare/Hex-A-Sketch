@@ -14,7 +14,7 @@
    <string>MainWindow</string>
   </property>
   <property name="windowIcon">
-   <iconset resource="resources.qrc">
+   <iconset>
     <normaloff>:/resources/icons/hexagon stack.svg</normaloff>:/resources/icons/hexagon stack.svg</iconset>
   </property>
   <property name="layoutDirection">
@@ -52,7 +52,7 @@
         <string/>
        </property>
        <property name="icon">
-        <iconset resource="resources.qrc">
+        <iconset>
          <normaloff>:/resources/icons/eraser.svg</normaloff>:/resources/icons/eraser.svg</iconset>
        </property>
       </widget>
@@ -75,7 +75,7 @@
         <string/>
        </property>
        <property name="icon">
-        <iconset resource="resources.qrc">
+        <iconset>
          <normaloff>:/resources/icons/flipHorizontal.svg</normaloff>:/resources/icons/flipHorizontal.svg</iconset>
        </property>
       </widget>
@@ -98,7 +98,7 @@
         <string/>
        </property>
        <property name="icon">
-        <iconset resource="resources.qrc">
+        <iconset>
          <normaloff>:/resources/icons/flipVertical.svg</normaloff>:/resources/icons/flipVertical.svg</iconset>
        </property>
       </widget>
@@ -121,7 +121,7 @@
         <string/>
        </property>
        <property name="icon">
-        <iconset resource="resources.qrc">
+        <iconset>
          <normaloff>:/resources/icons/pen.svg</normaloff>:/resources/icons/pen.svg</iconset>
        </property>
        <property name="checkable">
@@ -167,16 +167,6 @@
      </rect>
     </property>
     <layout class="QGridLayout" name="onionGridLayout">
-     <item row="0" column="0" colspan="3">
-      <widget class="QCheckBox" name="onionSkinToggleButton">
-       <property name="cursor">
-        <cursorShape>PointingHandCursor</cursorShape>
-       </property>
-       <property name="text">
-        <string>Enable Onion Skin</string>
-       </property>
-      </widget>
-     </item>
      <item row="1" column="2">
       <widget class="QLabel" name="opacityValueLabel">
        <property name="text">
@@ -226,6 +216,16 @@
       <widget class="QLabel" name="percentageSignLabel">
        <property name="text">
         <string>%</string>
+       </property>
+      </widget>
+     </item>
+     <item row="0" column="0" colspan="4">
+      <widget class="QCheckBox" name="onionSkinToggleButton">
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="text">
+        <string>Enable Onion Skin</string>
        </property>
       </widget>
      </item>
@@ -399,7 +399,7 @@
      <x>0</x>
      <y>0</y>
      <width>981</width>
-     <height>22</height>
+     <height>25</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
@@ -437,9 +437,7 @@
    <container>1</container>
   </customwidget>
  </customwidgets>
- <resources>
-  <include location="resources.qrc"/>
- </resources>
+ <resources/>
  <connections>
   <connection>
    <sender>fpsSlider</sender>

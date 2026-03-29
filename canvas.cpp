@@ -15,9 +15,12 @@ Canvas::Canvas(QWidget *parent, int imageSize, int canvasSize)
     scaleFactor = (double) canvasSize / imageSize;
 
     // Initialize all member variables
-    backgroundImage = QImage(":/resources/backgrounds/transparent2.jpg");
     image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
     image.fill(QColor(0, 0, 0, 0));
+    onionImage = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
+    onionImage.fill(QColor(0, 0, 0, 0));
+    backgroundImage = QImage(":/resources/backgrounds/transparent2.jpg");
+
     isDrawing = false;
     isMirroredHorizontal = false;
     isMirroredVertical = false;
@@ -47,10 +50,23 @@ void Canvas::setImage(QImage image)
     update();
 }
 
+void Canvas::setOnionImage(QImage onionImage)
+{
+    this->onionImage = QImage(onionImage);
+    update();
+}
+
 void Canvas::clearImage()
 {
     image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
     image.fill(QColor(0, 0, 0, 0));
+    update();
+}
+
+void Canvas::clearOnionImage()
+{
+    onionImage = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
+    onionImage.fill(QColor(0, 0, 0, 0));
     update();
 }
 
@@ -62,6 +78,11 @@ void Canvas::mirrorHorizontal(bool isMirroredHorizontal)
 void Canvas::mirrorVertical(bool isMirroredVertical)
 {
     this->isMirroredVertical = isMirroredVertical;
+}
+
+void Canvas::onionSkin(bool isOnionSkin)
+{
+    this->isOnionSkin = isOnionSkin;
 }
 
 void Canvas::mousePressEvent(QMouseEvent *event)
@@ -102,6 +123,10 @@ void Canvas::paintEvent(QPaintEvent *event)
 {
     QPainter painter(this);
     painter.drawImage(event->rect(), backgroundImage);
+
+    if (isOnionSkin)
+        painter.drawImage(event->rect(), onionImage);
+
     painter.drawImage(event->rect(), image);
     painter.end();
 }

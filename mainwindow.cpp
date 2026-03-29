@@ -160,6 +160,7 @@ void MainWindow::updatePixel()
         // each frame's button.
         connect(newFrame, &QPushButton::clicked, this, [this, index]() {
             ui->canvas->setImage(frames[index]);
+            updateOnionSkin();
             currFrameIndex = index;
             emit changeFrameSignal(currFrameIndex);
         });
@@ -255,6 +256,7 @@ void MainWindow::newProject(int valueImageSize)
     // Establish a connection between the button and its corresponding image
     connect(newFrame, &QPushButton::clicked, this, [this]() {
         ui->canvas->setImage(frames[0]);
+        updateOnionSkin();
         currFrameIndex = 0;
         emit changeFrameSignal(currFrameIndex);
     });
@@ -299,6 +301,7 @@ void MainWindow::on_pushButton_clicked()
     // each frame's button.
     connect(newFrame, &QPushButton::clicked, this, [this, index]() {
         ui->canvas->setImage(frames[index]);
+        updateOnionSkin();
         currFrameIndex = index;
         emit changeFrameSignal(currFrameIndex);
     });
@@ -315,9 +318,11 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
         frames.erase(frames.begin() + currFrameIndex);
         frameButtons.erase(frameButtons.begin() + currFrameIndex);
 
+        // Update images in the canvas
         if (currFrameIndex != 0)
             currFrameIndex--;
         ui->canvas->setImage(frames[currFrameIndex]);
+        updateOnionSkin();
 
         emit deleteFrameSignal();
         emit changeFrameSignal(currFrameIndex);
@@ -326,6 +331,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
         for (size_t i = currFrameIndex; i < frameButtons.size(); i++) {
             connect(frameButtons.at(i), &QPushButton::clicked, this, [this, i]() {
                 ui->canvas->setImage(frames[i]);
+                updateOnionSkin();
                 currFrameIndex = i;
                 emit changeFrameSignal(currFrameIndex);
             });
@@ -363,4 +369,19 @@ void MainWindow::saveButtonClicked()
 void MainWindow::loadPixel(QColor color, QPoint point)
 {
     ui->canvas->setPixel(color, point);
+}
+
+void MainWindow::onionSkinClicked(bool selected)
+{
+    ui->canvas->onionSkin(selected);
+}
+
+void MainWindow::onionSkinValueChanged(int value) {}
+
+void MainWindow::updateOnionSkin()
+{
+    if (currFrameIndex != 0)
+        ui->canvas->setOnionImage(frames[currFrameIndex - 1]);
+    else
+        ui->canvas->setOnionImage(frames[frames.size() - 1]);
 }
