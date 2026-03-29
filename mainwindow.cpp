@@ -72,13 +72,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(this, &MainWindow::saveButtonClickedSignal,
             model, &Model::save);
 
-    // Connections for loading.
-    // connect(model, &Model::frameIndexSignal,
-    //         this, [this](int index){ currFrameIndex = index; });
-    // connect(model, &Model::pixelUpdatedSignal,
-    //         this, &MainWindow::loadPixel);
-
-
     // Shift control to popup window when first starting the application.
     popup->exec();
 
@@ -108,6 +101,13 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     timer = new QTimer(this);
     timer->setInterval(1000 / 16);
 
+    // Connections for loading.
+    connect(model, &Model::imageSizeSignal,
+            this, &MainWindow::newProject);
+    // connect(model, &Model::frameIndexSignal,
+    //         this, [this](int index){ currFrameIndex = index; });
+    connect(model, &Model::pixelUpdatedSignal,
+            this, &MainWindow::loadPixel);
     // Connects the fpsSlider to the time interval of the timer.
     connect(ui->fpsSlider, &QSlider::valueChanged,
             this, [this]() { timer->setInterval(1000 / ui->fpsSlider->value()); });
@@ -351,8 +351,10 @@ void MainWindow::saveButtonClicked()
 void MainWindow::loadPixel(QColor color, QPoint point)
 {
     ui->canvas->setPixel(color, point);
+
     // QImage updatedImage = ui->canvas->getImage();
     // frames[currFrameIndex] = updatedImage;
+
     // QPixmap pixmap;
     // pixmap.convertFromImage(updatedImage);
     // QIcon buttonIcon(pixmap);
