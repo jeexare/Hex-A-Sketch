@@ -114,6 +114,12 @@ void Model::load(const QByteArray &fileContent)
 
      QJsonObject obj = doc.object();
 
+        if(obj.contains("imageSize")){
+                int currImageSize = obj["imageSize"].toInt();
+                imageSize = currImageSize;
+                emit imageSizeSignal(imageSize);
+            }
+
         if(obj.contains("frames"))
         {
              QJsonArray framesArray = obj["frames"].toArray();
