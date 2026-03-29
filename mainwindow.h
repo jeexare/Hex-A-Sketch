@@ -121,6 +121,12 @@ private slots:
      */
     void on_onionSkinToggleButton_toggled(bool checked);
 
+    /**
+     * @brief on_onionOpacitySlider_valueChanged - Sets the onion skin opacity to the value of the slider. 
+     * @param value - The value of the slider.
+     */
+    void on_onionOpacitySlider_valueChanged(int value);
+
 signals:
 
     /**

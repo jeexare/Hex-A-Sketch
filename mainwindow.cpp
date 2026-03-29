@@ -116,7 +116,7 @@ MainWindow::~MainWindow()
 void MainWindow::updatePixel()
 {
     QImage updatedImage = ui->canvas->getImage();
-
+    updateOnionSkin();
     if (frames.size() <= (size_t) currFrameIndex) {
         frames.push_back(updatedImage);
 
@@ -139,8 +139,8 @@ void MainWindow::updatePixel()
         // each frame's button.
         connect(newFrame, &QPushButton::clicked, this, [this, index]() {
             ui->canvas->setImage(frames[index]);
-            updateOnionSkin();
             currFrameIndex = index;
+            updateOnionSkin();
             emit changeFrameSignal(currFrameIndex);
         });
     } else {
@@ -217,8 +217,8 @@ void MainWindow::newProject(int valueImageSize)
     // Establish a connection between the button and its corresponding image
     connect(newFrame, &QPushButton::clicked, this, [this]() {
         ui->canvas->setImage(frames[0]);
-        updateOnionSkin();
         currFrameIndex = 0;
+        updateOnionSkin();
         emit changeFrameSignal(currFrameIndex);
     });
 
@@ -255,6 +255,9 @@ void MainWindow::on_addFrameButton_clicked()
     int index = frames.size() - 1;
     currFrameIndex = frames.size() - 1;
 
+    // Update the onion skin.
+    updateOnionSkin();
+
     emit newFrameButtonClickedSignal();
     emit changeFrameSignal(currFrameIndex);
 
@@ -262,8 +265,8 @@ void MainWindow::on_addFrameButton_clicked()
     // each frame's button.
     connect(newFrame, &QPushButton::clicked, this, [this, index]() {
         ui->canvas->setImage(frames[index]);
-        updateOnionSkin();
         currFrameIndex = index;
+        updateOnionSkin();
         emit changeFrameSignal(currFrameIndex);
     });
 }
@@ -283,6 +286,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
         if (currFrameIndex != 0)
             currFrameIndex--;
         ui->canvas->setImage(frames[currFrameIndex]);
+        updateOnionSkin();
 
         emit deleteFrameSignal();
         emit changeFrameSignal(currFrameIndex);
@@ -364,4 +368,9 @@ void MainWindow::on_eraserButton_clicked()
 {
     setCursor(eraserCursor);
     ui->canvas->setPenColor(QColor(0, 0, 0, 0));
+}
+
+void MainWindow::on_onionOpacitySlider_valueChanged(int value)
+{
+    ui->canvas->setOnionOpacity(value);
 }

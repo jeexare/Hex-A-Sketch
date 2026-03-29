@@ -24,6 +24,7 @@ Canvas::Canvas(QWidget *parent, int imageSize, int canvasSize)
     isDrawing = false;
     isMirroredHorizontal = false;
     isMirroredVertical = false;
+    onionOpacity = 50;
     penColor = Qt::black;
     lastPixel = QPoint(-1, -1);
 }
@@ -52,7 +53,13 @@ void Canvas::setImage(QImage image)
 
 void Canvas::setOnionImage(QImage onionImage)
 {
-    this->onionImage = QImage(onionImage);
+    this->onionImage = onionImage;
+    update();
+}
+
+void Canvas::setOnionOpacity(int value)
+{
+    onionOpacity = value;
     update();
 }
 
@@ -127,11 +134,11 @@ void Canvas::paintEvent(QPaintEvent *event)
     painter.drawImage(event->rect(), image);
 
     if (isOnionSkin) {
-        painter.setCompositionMode(QPainter::CompositionMode_Source);
+        painter.setOpacity((double) onionOpacity / 100);
         painter.drawImage(event->rect(), onionImage);
-    } else
-        painter.setCompositionMode(QPainter::CompositionMode_Source);
+    }
 
+    painter.setOpacity(0);
     painter.end();
 }
 

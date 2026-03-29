@@ -100,6 +100,12 @@ public:
      */
     void onionSkin(bool isOnionSkin);
 
+    /**
+     * @brief setOnionOpacity - Sets the opacity of the onion skin.
+     * @param value - The given opacity of the onion skin. 
+     */
+    void setOnionOpacity(int value);
+
 private:
     /**
      * @brief imageSize - The size of the image in pixels. 
@@ -135,6 +141,11 @@ private:
      * @brief onionImage - The image to display under the current image as the onion skin.
      */
     QImage onionImage;
+
+    /**
+     * @brief onionOpacity - The opacity of the onion skin.
+     */
+    int onionOpacity;
 
     /**
      * @brief backgroundImage - The background image.
