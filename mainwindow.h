@@ -183,10 +183,8 @@ private:
 
     /**
      * @brief canvasSize - The size of the Canvas display size.
-     * Default is 500 pixels by 500 pixels, but this changes according
-     * to the imageSize to make up for drawing gaps.
      */
-    int canvasSize = 500;
+    int const canvasSize = 512;
 
     /**
      * @brief imageSize - The size of the sprite image (e.g., 16x16, 8x8 pixels).
