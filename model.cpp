@@ -57,8 +57,8 @@ void Model::deleteFrame()
 void Model::clearModelSlot()
 {
     frames.clear();
-    //Frame frame;
-    //frames = {frame};
+    Frame frame;
+    frames = {frame};
 
     currFrameIndex = 0;
 

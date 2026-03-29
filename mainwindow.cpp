@@ -54,7 +54,13 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(ui->actionNew, &QAction::triggered,
             this, &MainWindow::showPopup);
     connect(popup, &newSpriteDialog::createNewProjectSignal,
-            this, &MainWindow::newProject);
+                this, [this, model](int size)
+                {
+                    model->clearModelSlot();
+                    newProject(size);
+                }
+        );
+    connect(this, &MainWindow::newImageSizeSignal, model, &Model::setImageSizeSlot);
 
     // Saving/Loading connections.
     connect(ui->actionLoad, &QAction::triggered,
@@ -208,7 +214,6 @@ void MainWindow::newProject(int valueImageSize)
     ui->canvas->resize(canvasSize, canvasSize);
     ui->canvas->show();
 
-    // TODO: CLEAR THE MODEL TOO.
     connect(ui->canvas, &Canvas::updatePixelSignal,
             this, &MainWindow::updatePixelSignal);
 
