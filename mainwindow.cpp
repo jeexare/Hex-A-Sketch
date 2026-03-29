@@ -314,7 +314,9 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
         frames.erase(frames.begin() + currFrameIndex);
         frameButtons.erase(frameButtons.begin() + currFrameIndex);
 
-        currFrameIndex--;
+        if (currFrameIndex != 0)
+            currFrameIndex--;
+        ui->canvas->setImage(frames[currFrameIndex]);
 
         emit deleteFrameSignal();
         emit changeFrameSignal(currFrameIndex);
