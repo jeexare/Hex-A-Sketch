@@ -31,6 +31,18 @@ public:
     QImage getImage() const { return image; }
 
     /**
+     * @brief getMirroredVertical - Getter for isMirroredVertical.
+     * @return bool - Returns the value of isMirroredHorizontal.
+     */
+    bool getMirroredVertical() const { return isMirroredVertical; }
+
+    /**
+     * @brief getMirroredHorizontal - Getter for isMirroredHorizontal.
+     * @return bool - Returns the value of isMirroredHorizontal.
+     */
+    bool getMirroredHorizontal() const { return isMirroredHorizontal; }
+
+    /**
      * @brief setPenColor - Sets the color of the pen to the given color.
      * @param newColor - The given color.
      */
@@ -65,18 +77,6 @@ public:
      * @param isMirroredVertical - True if vertical mirroring should be enabled; false otherwise. 
      */
     void mirrorVertical(bool isMirroredVertical);
-
-    /**
-     * @brief getMirroredVertical - Getter for isMirroredVertical.
-     * @return bool - Returns the value of isMirroredHorizontal.
-     */
-    bool getMirroredVertical();
-
-    /**
-     * @brief getMirroredHorizontal - Getter for isMirroredHorizontal.
-     * @return bool - Returns the value of isMirroredHorizontal.
-     */
-    bool getMirroredHorizontal();
 
 private:
     /**

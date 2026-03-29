@@ -9,10 +9,12 @@ Canvas::Canvas(QWidget *parent)
 Canvas::Canvas(QWidget *parent, int imageSize, int canvasSize)
     : QWidget{parent}
 {
+    // Set the sizes of the image and canvas
     this->imageSize = imageSize;
     this->canvasSize = canvasSize;
     scaleFactor = (double) canvasSize / imageSize;
 
+    // Initialize all member variables
     backgroundImage = QImage(":/resources/backgrounds/transparent2.jpg");
     image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
     image.fill(QColor(0, 0, 0, 0));
@@ -59,6 +61,7 @@ void Canvas::mirrorVertical(bool isMirroredVertical)
 
 void Canvas::mousePressEvent(QMouseEvent *event)
 {
+    // Check for mouse press and draw corresponding pixel.
     if (event->button() == Qt::LeftButton) {
         QPoint currentPixel(event->position().toPoint().x() / scaleFactor,
                             event->position().toPoint().y() / scaleFactor);
@@ -71,6 +74,7 @@ void Canvas::mousePressEvent(QMouseEvent *event)
 
 void Canvas::mouseMoveEvent(QMouseEvent *event)
 {
+    // Check for mouse move and draw corresponding pixel.
     if ((event->buttons() & Qt::LeftButton) && isDrawing) {
         QPoint currentPixel(event->position().toPoint().x() / scaleFactor,
                             event->position().toPoint().y() / scaleFactor);
@@ -84,6 +88,7 @@ void Canvas::mouseMoveEvent(QMouseEvent *event)
 
 void Canvas::mouseReleaseEvent(QMouseEvent *event)
 {
+    // Check for mouse release and stop drawing.
     if (event->button() == Qt::LeftButton && isDrawing)
         isDrawing = false;
 }
@@ -124,6 +129,7 @@ void Canvas::drawPixel(const QPoint &currentPixel)
 
 void Canvas::fillPixel(QPoint pixel)
 {
+    // Draw pixel in full size.
     QPainter painter(&image);
     painter.setCompositionMode(QPainter::CompositionMode_Source);
     painter.fillRect(pixel.x() * scaleFactor,
@@ -134,13 +140,4 @@ void Canvas::fillPixel(QPoint pixel)
     emit updatePixelSignal(penColor, pixel);
     update();
     painter.end();
-}
-
-bool Canvas::getMirroredVertical()
-{
-    return isMirroredVertical;
-}
-
-bool Canvas::getMirroredHorizontal(){
-    return isMirroredHorizontal;
 }
