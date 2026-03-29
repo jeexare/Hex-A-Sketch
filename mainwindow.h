@@ -82,7 +82,12 @@ private slots:
      */
     void on_pushButton_clicked();
 
-    // void on_verticalMirrorButton_clicked(bool checked);
+    /**
+     * @brief loadPixel - Draws the pixel on the canvas and stores the frames in their vectors.
+     * @param color - The color for the pixel.
+     * @param point - The pixel being drawn.
+     */
+    void loadPixel(QColor color, QPoint point);
 
 signals:
 
