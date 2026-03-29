@@ -29,8 +29,8 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     // Sets the cursors.
     QPixmap penCursorPixmap(":/resources/icons/penCursor.svg");
     QPixmap eraserCursorPixmap(":/resources/icons/eraserCursor.svg");
-    penCursor = QCursor(penCursorPixmap, 0, 0);
-    eraserCursor = QCursor(eraserCursorPixmap, 0, 0);
+    penCursor = QCursor(penCursorPixmap, 2, 20);
+    eraserCursor = QCursor(eraserCursorPixmap, 2, 20);
     setCursor(penCursor);
 
     // Makes the scrollArea scrollable.
@@ -204,9 +204,13 @@ void MainWindow::updatePixel()
 
 void MainWindow::on_selectColor_clicked()
 {
+    // Select color from color dialog.
     QColorDialog colorDialog;
     color = colorDialog.getColor(color, this, tr("Select Color"), QColorDialog::ShowAlphaChannel);
     ui->canvas->setPenColor(color);
+
+    // Change back to pen cursor.
+    setCursor(penCursor);
 
     // Converts from QColor to RGBA.
     std::ostringstream rgbColorStream;
