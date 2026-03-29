@@ -277,6 +277,7 @@ void MainWindow::on_pushButton_clicked()
     QPushButton *newFrame = new QPushButton(this);
     QImage newImage = ui->canvas->getImage();
     QPixmap pixmap;
+    pixmap.fill(QColor(0, 0, 0, 0));
     pixmap.convertFromImage(newImage);
     QIcon ButtonIcon(pixmap);
     newFrame->setIcon(ButtonIcon);
