@@ -275,6 +275,11 @@ private:
     void onionSkinValueChanged(int value);
 
     /**
+     * @brief updateOnionSkin - Updates the onion skin image in the canvas.
+     */
+    void updateOnionSkin();
+
+    /**
      * @brief previewFullSizeClicked - Changes the preview in the top-right
      * corner to switch between actual size of the sprite and the zommed-in
      * version of it.

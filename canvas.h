@@ -67,9 +67,20 @@ public:
     void setImage(QImage image);
 
     /**
+     * @brief setOnionImage - Sets the onion skin image to the given image.
+     * @param onionImage - The given image.
+     */
+    void setOnionImage(QImage onionImage);
+
+    /**
      * @brief clearImage - Clears all the contents of the canvas and the image. 
      */
     void clearImage();
+
+    /**
+     * @brief clearOnionImage - Clears all the contents of the onion skin image. 
+     */
+    void clearOnionImage();
 
     /**
      * @brief mirrorHorizontal - Enables horizontal mirroring.
@@ -82,6 +93,12 @@ public:
      * @param isMirroredVertical - True if vertical mirroring should be enabled; false otherwise. 
      */
     void mirrorVertical(bool isMirroredVertical);
+
+    /**
+     * @brief onionSkin - Enables onion skin.
+     * @param isOnionSkin - True is onion skin should be enabled; false otherwise.
+     */
+    void onionSkin(bool isOnionSkin);
 
 private:
     /**
@@ -110,9 +127,14 @@ private:
     QColor penColor;
 
     /**
-     * @brief image -  The underlying image that stores the pixel data. 
+     * @brief image - The underlying image that stores the pixel data. 
      */
     QImage image;
+
+    /**
+     * @brief onionImage - The image to display under the current image as the onion skin.
+     */
+    QImage onionImage;
 
     /**
      * @brief backgroundImage - The background image.
@@ -125,14 +147,19 @@ private:
     QPoint lastPixel;
 
     /**
-     * @brief isMirroredHorizontal - True if horizontal mirroring should be enabled; false otherwise.  
+     * @brief isMirroredHorizontal - True if horizontal mirroring is currently enabled; false otherwise.  
      */
     bool isMirroredHorizontal;
 
     /**
-     * @brief isMirroredVertical - True if vertical mirroring should be enabled; false otherwise. 
+     * @brief isMirroredVertical - True if vertical mirroring is currently enabled; false otherwise. 
      */
     bool isMirroredVertical;
+
+    /**
+     * @brief isOnionSkin - True if onion skin is currently enabled; false otherwise.
+     */
+    bool isOnionSkin;
 
     /**
      * @brief drawPixel - Draws the given pixel to the image.
