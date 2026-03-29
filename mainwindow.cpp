@@ -283,7 +283,6 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
         if (currFrameIndex != 0)
             currFrameIndex--;
         ui->canvas->setImage(frames[currFrameIndex]);
-        updateOnionSkin();
 
         emit deleteFrameSignal();
         emit changeFrameSignal(currFrameIndex);

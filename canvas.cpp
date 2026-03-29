@@ -83,6 +83,7 @@ void Canvas::mirrorVertical(bool isMirroredVertical)
 void Canvas::onionSkin(bool isOnionSkin)
 {
     this->isOnionSkin = isOnionSkin;
+    update();
 }
 
 void Canvas::mousePressEvent(QMouseEvent *event)
@@ -123,11 +124,14 @@ void Canvas::paintEvent(QPaintEvent *event)
 {
     QPainter painter(this);
     painter.drawImage(event->rect(), backgroundImage);
-
-    if (isOnionSkin)
-        painter.drawImage(event->rect(), onionImage);
-
     painter.drawImage(event->rect(), image);
+
+    if (isOnionSkin) {
+        painter.setCompositionMode(QPainter::CompositionMode_Source);
+        painter.drawImage(event->rect(), onionImage);
+    } else
+        painter.setCompositionMode(QPainter::CompositionMode_Source);
+
     painter.end();
 }
 
