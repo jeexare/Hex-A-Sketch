@@ -110,6 +110,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
             return;
 
         QPixmap pixmap;
+        pixmap.fill(QColor(0, 0, 0, 0));
         pixmap.convertFromImage(frames[currPreviewIndex]);
         ui->previewCanvas->setAlignment(Qt::AlignCenter);
 
@@ -144,6 +145,7 @@ void MainWindow::updatePixel()
 
         QPushButton *newFrame = new QPushButton(this);
         QPixmap pixmap;
+        pixmap.fill(QColor(0, 0, 0, 0));
         pixmap.convertFromImage(updatedImage);
         QIcon ButtonIcon(pixmap);
         newFrame->setIcon(ButtonIcon);
@@ -166,6 +168,7 @@ void MainWindow::updatePixel()
     } else {
         frames[currFrameIndex] = updatedImage;
         QPixmap pixmap;
+        pixmap.fill(QColor(0, 0, 0, 0));
         pixmap.convertFromImage(updatedImage);
         QIcon buttonIcon(pixmap);
         frameButtons.at(currFrameIndex)->setIcon(buttonIcon);
@@ -246,6 +249,7 @@ void MainWindow::newProject(int valueImageSize)
     QPushButton *newFrame = new QPushButton(this);
     QImage newImage = ui->canvas->getImage();
     QPixmap pixmap;
+    pixmap.fill(QColor(0, 0, 0, 0));
     pixmap.convertFromImage(newImage);
     QIcon ButtonIcon(pixmap);
     newFrame->setIcon(ButtonIcon);
