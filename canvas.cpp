@@ -135,3 +135,12 @@ void Canvas::fillPixel(QPoint pixel)
     update();
     painter.end();
 }
+
+bool Canvas::getMirroredVertical()
+{
+    return isMirroredVertical;
+}
+
+bool Canvas::getMirroredHorizontal(){
+    return isMirroredHorizontal;
+}

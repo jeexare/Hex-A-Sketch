@@ -66,6 +66,10 @@ public:
      */
     void mirrorVertical(bool isMirroredVertical);
 
+    bool getMirroredVertical();
+
+    bool getMirroredHorizontal();
+
 private:
     /**
      * @brief imageSize - The size of the image in pixels. 

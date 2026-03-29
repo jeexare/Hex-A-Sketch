@@ -151,7 +151,7 @@ void Model::load(const QByteArray &fileContent)
             }
 
         }
-        currFrameIndex = 0;
+        currFrameIndex--;
         emit endOfLoadSignal();
     }
 }
