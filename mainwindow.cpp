@@ -104,10 +104,11 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     // Connections for loading.
     connect(model, &Model::imageSizeSignal,
             this, &MainWindow::newProject);
-    // connect(model, &Model::frameIndexSignal,
-    //         this, [this](int index){ currFrameIndex = index; });
+    connect(model, &Model::frameIndexSignal,
+            this, [this](int index){ currFrameIndex = index; });
     connect(model, &Model::pixelUpdatedSignal,
             this, &MainWindow::loadPixel);
+
     // Connects the fpsSlider to the time interval of the timer.
     connect(ui->fpsSlider, &QSlider::valueChanged,
             this, [this]() { timer->setInterval(1000 / ui->fpsSlider->value()); });
