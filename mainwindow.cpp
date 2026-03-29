@@ -153,19 +153,45 @@ MainWindow::~MainWindow()
 void MainWindow::updatePixel()
 {
     QImage updatedImage = ui->canvas->getImage();
+
     if (frames.size() <= (size_t) currFrameIndex)
     {
         frames.push_back(updatedImage);
+
+        QPushButton* newFrame = new QPushButton(this);
+        QPixmap pixmap;
+        pixmap.convertFromImage(updatedImage);
+        QIcon ButtonIcon(pixmap);
+        newFrame->setIcon(ButtonIcon);
+        newFrame->setIconSize(QSize(120, 120));
+        ui->horizontalFrameLayout->addWidget(newFrame);
+
+        // Add the new frame and image to the vectors.
+        frameButtons.push_back(newFrame);
+
+        // Adjust the currently selected frame index.
+        int index = frames.size() - 1;
+
+        // Establish a connection to show the QImage corresponding to
+        // each frame's button.
+        connect(newFrame, &QPushButton::clicked, this, [this, index]()
+                {
+                    ui->canvas->setImage(frames[index]);
+                    currFrameIndex = index;
+                    emit changeFrameSignal(currFrameIndex);
+                });
     }
     else
     {
-      frames[currFrameIndex] = updatedImage;
+        frames[currFrameIndex] = updatedImage;
+        QPixmap pixmap;
+        pixmap.convertFromImage(updatedImage);
+        QIcon buttonIcon(pixmap);
+        frameButtons.at(currFrameIndex)->setIcon(buttonIcon);
+        frameButtons.at(currFrameIndex)->setIconSize(QSize(120, 120));
     }
-    // QPixmap pixmap;
-    // pixmap.convertFromImage(updatedImage);
-    // QIcon buttonIcon(pixmap);
-    // frameButtons.at(currFrameIndex)->setIcon(buttonIcon);
-    // frameButtons.at(currFrameIndex)->setIconSize(QSize(120, 120));
+
+
 }
 
 void MainWindow::on_selectColor_clicked()
