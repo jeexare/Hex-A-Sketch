@@ -89,6 +89,38 @@ private slots:
      */
     void loadPixel(QColor color, QPoint point);
 
+    /**
+     * @brief on_verticalMirrorButton_clicked - Changes the toggle status
+     * of the vertical mirror button brush tool.
+     */
+    void on_verticalMirrorButton_clicked();
+
+    /**
+     * @brief on_horizontalMirrorButton_clicked - Changes the toggle status
+     * of the horizontal mirror button brush tool.
+     */
+    void on_horizontalMirrorButton_clicked();
+
+    /**
+     * @brief on_penButton_clicked - Displays the QColorDialog
+     * to select a new color.
+     */
+    void on_penButton_clicked();
+
+    /**
+     * @brief on_eraserButton_clicked - Selects the eraser tool
+     * to enable erasing (removes pixels).
+     */
+    void on_eraserButton_clicked();
+
+    /**
+     * @brief on_onionSkinToggleButton_toggled - Enables or disables the onion skin extra feature
+     * according to if it is currently active or not.
+     *
+     * @param checked - Determines status of the onion skin check box.
+     */
+    void on_onionSkinToggleButton_toggled(bool checked);
+
 signals:
 
     /**
@@ -153,12 +185,6 @@ signals:
      */
     void newImageSizeSignal(int imageSize);
 
-    /**
-     * @brief on_horizontalMirrorButton_clicked - Signal to change the toggle status
-     * of the horizontal mirror button brush tool.
-     */
-    void on_horizontalMirrorButton_clicked();
-
 private:
     /**
      * @brief ui - ui pointer provided by Qt.
@@ -222,48 +248,6 @@ private:
      * @brief preview - The preview to display in the top-right corner.
      */
     QImage preview;
-
-    /**
-     * @brief penButtonClicked - Slot that selects the pen tool
-     * to enable drawing.
-     */
-    void penButtonClicked();
-
-    /**
-     * @brief eraserButtonClicked - Slot that selects the eraser tool
-     * to enable erasing (removes pixels).
-     */
-    void eraserButtonClicked();
-
-    /**
-     * @brief horizontalMirrorButtonClicked - Slot that selects the horizontal
-     * mirror brush tool to enable drawing symmetrically horizontally.
-     *
-     * @param toggled - Whether or not the button is toggled on or off.
-     */
-    void horizontalMirrorButtonClicked(bool toggled);
-
-    /**
-     * @brief verticalMirrorButtonClicked - Slot that selects the vertical
-     * mirror brush tool to enable drawing symmetrically vertically.
-     *
-     * @param toggled - Whether or not the button is toggled on or off.
-     */
-    void verticalMirrorButtonClicked(bool toggled);
-
-    /**
-     * @brief selectColorButtonClicked - Slot that displays the QColorDialog
-     * to select a new color.
-     */
-    void selectColorButtonClicked();
-
-    /**
-     * @brief onionSkinClicked - Enables or disables the onion skin extra feature
-     * according to if it is currently active or not.
-     *
-     * @param selected - Determines status of the onion skin check box.
-     */
-    void onionSkinClicked(bool selected);
 
     /**
      * @brief onionSkinValueChanged - Slot that updates the opacity of the

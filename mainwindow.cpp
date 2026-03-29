@@ -37,29 +37,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     ui->scrollArea->setWidget(ui->scrollAreaFrameLayout);
     ui->scrollAreaFrameLayout->setLayout(ui->horizontalFrameLayout);
 
-    // Connections for the pen/eraser tools.
-    connect(ui->penButton, &QPushButton::clicked, this, [this]() {
-        setCursor(penCursor);
-        penButtonClicked();
-    });
-    connect(ui->eraserButton, &QPushButton::clicked, this, [this]() {
-        setCursor(eraserCursor);
-        eraserButtonClicked();
-    });
-    connect(ui->horizontalMirrorButton, &QPushButton::clicked, this, [this]() {
-        if (ui->canvas->getMirroredHorizontal())
-            horizontalMirrorButtonClicked(false);
-        else
-            horizontalMirrorButtonClicked(true);
-    });
-
-    connect(ui->verticalMirrorButton, &QPushButton::clicked, this, [this]() {
-        if (ui->canvas->getMirroredVertical())
-            verticalMirrorButtonClicked(false);
-        else
-            verticalMirrorButtonClicked(true);
-    });
-
     // Popup connections.
     connect(ui->actionNew, &QAction::triggered, this, &MainWindow::showPopup);
     connect(popup, &newSpriteDialog::createNewProjectSignal, this, [this, model](int size) {
@@ -196,26 +173,6 @@ void MainWindow::on_selectColor_clicked()
 
     // Set the color preview box to the currently selected pen color.
     ui->colorPreview->setStyleSheet(QString::fromStdString(rgbColorString));
-}
-
-void MainWindow::eraserButtonClicked()
-{
-    ui->canvas->setPenColor(QColor(0, 0, 0, 0));
-}
-
-void MainWindow::penButtonClicked()
-{
-    ui->canvas->setPenColor(color);
-}
-
-void MainWindow::horizontalMirrorButtonClicked(bool toggled)
-{
-    ui->canvas->mirrorHorizontal(toggled);
-}
-
-void MainWindow::verticalMirrorButtonClicked(bool toggled)
-{
-    ui->canvas->mirrorVertical(toggled);
 }
 
 void MainWindow::showPopup()
@@ -375,12 +332,10 @@ void MainWindow::loadPixel(QColor color, QPoint point)
     ui->canvas->setPixel(color, point);
 }
 
-void MainWindow::onionSkinClicked(bool selected)
+void MainWindow::on_onionSkinToggleButton_toggled(bool checked)
 {
-    ui->canvas->onionSkin(selected);
+    ui->canvas->onionSkin(checked);
 }
-
-void MainWindow::onionSkinValueChanged(int value) {}
 
 void MainWindow::updateOnionSkin()
 {
@@ -388,4 +343,26 @@ void MainWindow::updateOnionSkin()
         ui->canvas->setOnionImage(frames[currFrameIndex - 1]);
     else
         ui->canvas->setOnionImage(frames[frames.size() - 1]);
+}
+
+void MainWindow::on_verticalMirrorButton_clicked()
+{
+    ui->canvas->mirrorVertical(!ui->canvas->getMirroredVertical());
+}
+
+void MainWindow::on_horizontalMirrorButton_clicked()
+{
+    ui->canvas->mirrorHorizontal(!ui->canvas->getMirroredHorizontal());
+}
+
+void MainWindow::on_penButton_clicked()
+{
+    setCursor(penCursor);
+    ui->canvas->setPenColor(color);
+}
+
+void MainWindow::on_eraserButton_clicked()
+{
+    setCursor(eraserCursor);
+    ui->canvas->setPenColor(QColor(0, 0, 0, 0));
 }
