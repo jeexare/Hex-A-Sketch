@@ -19,7 +19,7 @@ Canvas::Canvas(QWidget *parent, int imageSize, int canvasSize)
     image.fill(QColor(0, 0, 0, 0));
     onionImage = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
     onionImage.fill(QColor(0, 0, 0, 0));
-    backgroundImage = QImage(":/resources/backgrounds/transparent2.jpg");
+    backgroundImage = QImage(":/resources/backgrounds/transparent.png");
 
     isDrawing = false;
     isMirroredHorizontal = false;
