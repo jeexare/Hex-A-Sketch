@@ -6,12 +6,11 @@ Canvas::Canvas(QWidget *parent)
     image = QImage(500, 500, QImage::Format_ARGB32_Premultiplied);
 }
 
-Canvas::Canvas(QWidget *parent, int imageSize, int canvasSize)
+Canvas::Canvas(QWidget *parent, int imageSize)
     : QWidget{parent}
 {
     // Set the sizes of the image and canvas
     this->imageSize = imageSize;
-    this->canvasSize = canvasSize;
     scaleFactor = (double) canvasSize / imageSize;
 
     // Initialize all member variables

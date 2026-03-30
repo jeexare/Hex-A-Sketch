@@ -54,8 +54,9 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     // Shift control to popup window when first starting the application.
     popup->exec();
 
-    // Sets the imageSize according to the chosen image size from user.
+    // Sets the canvasSize according to the chosen image size from user.
     ui->canvas = new Canvas(ui->canvas, imageSize);
+    ui->canvas->resize(canvasSize, canvasSize);
     ui->canvas->show();
 
     // Connection for when user is actively drawing.
@@ -72,7 +73,10 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     // Connections for loading.
     connect(model, &Model::imageSizeSignal, this, &MainWindow::newProject);
-    connect(model, &Model::frameIndexSignal, this, [this](int index) { currFrameIndex = index; });
+    connect(model, &Model::frameIndexSignal, this, [this](int index) {
+        // ui->canvas->clearImage();
+        currFrameIndex = index;
+    });
     connect(model, &Model::pixelUpdatedSignal, this, &MainWindow::loadPixel);
 
     // Connects the fpsSlider to the time interval of the timer.
@@ -196,6 +200,7 @@ void MainWindow::newProject(int valueImageSize)
 
     // Set Canvas size and reset it
     ui->canvas = new Canvas(ui->canvas, imageSize);
+    ui->canvas->resize(canvasSize, canvasSize);
     ui->canvas->show();
 
     connect(ui->canvas, &Canvas::updatePixelSignal, this, &MainWindow::updatePixelSignal);
