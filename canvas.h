@@ -6,6 +6,12 @@
 #include <QPainter>
 #include <QWidget>
 
+/**
+ * @brief The Canvas class - Represents the main drawing canvas where the user can draw pixels based on the image size.
+ *                  
+ * @authors Zach Mattson and Josh Buckner
+ * @version 3/30/26 
+ */
 class Canvas : public QWidget
 {
     Q_OBJECT
