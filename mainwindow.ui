@@ -45,6 +45,9 @@
        <property name="cursor">
         <cursorShape>PointingHandCursor</cursorShape>
        </property>
+       <property name="toolTip">
+        <string>Eraser</string>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#eraserButton { background-color: rgb(70, 70, 70) }</string>
        </property>
@@ -67,6 +70,9 @@
        </property>
        <property name="cursor">
         <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="toolTip">
+        <string>Mirror Horizontally</string>
        </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#horizontalMirrorButton { background-color: rgb(70, 70, 70) }</string>
@@ -91,6 +97,9 @@
        <property name="cursor">
         <cursorShape>PointingHandCursor</cursorShape>
        </property>
+       <property name="toolTip">
+        <string>Mirror Vertically</string>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#verticalMirrorButton { background-color: rgb(70, 70, 70) }</string>
        </property>
@@ -113,6 +122,9 @@
        </property>
        <property name="cursor">
         <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="toolTip">
+        <string>Pen</string>
        </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#penButton { background-color: rgb(70, 70, 70) }</string>
