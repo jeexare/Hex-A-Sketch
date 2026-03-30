@@ -23,7 +23,10 @@ void Model::updatePixel(QColor color, QPoint point) //Make all of these slots!
     if(frames[currFrameIndex].getPixel(point) == color)
         return;
 
-    frames[currFrameIndex].setPixel(color, point);
+    if(color.alpha() == 0 && color.green() == color.blue() == color.red() == 0)
+        frames[currFrameIndex].removePixel(point);
+    else
+        frames[currFrameIndex].setPixel(color, point);
     emit updatePixelSignal();
 }
 
