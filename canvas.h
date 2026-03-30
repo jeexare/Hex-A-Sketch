@@ -73,11 +73,6 @@ public:
     void clearImage();
 
     /**
-     * @brief clearOnionImage - Clears all the contents of the onion skin image. 
-     */
-    void clearOnionImage();
-
-    /**
      * @brief mirrorHorizontal - Enables horizontal mirroring.
      * @param isMirroredHorizontal - True if horizontal mirroring should be enabled; false otherwise. 
      */
