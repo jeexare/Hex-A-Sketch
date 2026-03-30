@@ -87,6 +87,9 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
         QPixmap pixmap(0, 0);
         pixmap.fill(QColor(0, 0, 0, 0));
+        if (!pixmap.convertFromImage(frames[currPreviewIndex]))
+            return;
+
         pixmap.convertFromImage(frames[currPreviewIndex]);
         ui->previewCanvas->setAlignment(Qt::AlignCenter);
 
@@ -183,7 +186,10 @@ void MainWindow::newProject(int valueImageSize)
 
     // Clears the QPushButtons from the UI.
     for (size_t i = 0; i < frameButtons.size(); i++)
-        frameButtons.at(i)->deleteLater();
+    {
+        ui->horizontalFrameLayout->removeWidget(frameButtons.at(i));
+        delete frameButtons.at(i);
+    }
 
     currFrameIndex = 0;
     currPreviewIndex = 0;
@@ -276,7 +282,8 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
     if ((event->key() == 16777219 || event->key() == 16777223) && frames.size() > 1)
     {
         // Deletes the UI frame element.
-        frameButtons.at(currFrameIndex)->deleteLater();
+        ui->horizontalFrameLayout->removeWidget(frameButtons.at(currFrameIndex));
+        delete frameButtons.at(currFrameIndex);
 
         // Removes the frame from the vectors.
         frames.erase(frames.begin() + currFrameIndex);
