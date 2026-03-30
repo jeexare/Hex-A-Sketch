@@ -141,7 +141,9 @@
         <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="styleSheet">
-        <string notr="true">QPushButton#selectColor { background-color: rgb(70, 70, 70) }</string>
+        <string notr="true">QPushButton#selectColor { background-color: rgb(70, 70, 70) }
+
+QPushButton#selectColor { color: rgb(239, 239, 239) }</string>
        </property>
        <property name="text">
         <string>Select Color</string>
@@ -399,7 +401,7 @@
      <x>0</x>
      <y>0</y>
      <width>981</width>
-     <height>26</height>
+     <height>25</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">

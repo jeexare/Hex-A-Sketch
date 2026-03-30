@@ -31,6 +31,8 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     penCursor = QCursor(penCursorPixmap, 2, penCursorPixmap.height() - 2);
     eraserCursor = QCursor(eraserCursorPixmap, 2, eraserCursorPixmap.height() - 2);
     ui->canvas->setCursor(penCursor);
+    ui->penButton->setStyleSheet("QPushButton#penButton { background-color: rgb(45, 45, 45) }");
+    ui->eraserButton->setStyleSheet("QPushButton#eraserButton { background-color: rgb(70, 70, 70) }");
 
     // Makes the scrollArea scrollable.
     ui->scrollArea->setWidget(ui->scrollAreaFrameLayout);
@@ -168,6 +170,8 @@ void MainWindow::on_selectColor_clicked()
 
     // Change back to pen cursor.
     ui->canvas->setCursor(penCursor);
+    ui->penButton->setStyleSheet("QPushButton#penButton { background-color: rgb(45, 45, 45) }");
+    ui->eraserButton->setStyleSheet("QPushButton#penButton { background-color: rgb(70, 70, 70) }");
 
     // Converts from QColor to RGBA.
     std::ostringstream rgbColorStream;
@@ -334,23 +338,39 @@ void MainWindow::updateOnionSkin()
 void MainWindow::on_verticalMirrorButton_clicked()
 {
     ui->canvas->mirrorVertical(!ui->canvas->getMirroredVertical());
+
+    if (!ui->canvas->getMirroredVertical())
+        ui->verticalMirrorButton->setStyleSheet("QPushButton#verticalMirrorButton { background-color: rgb(70, 70, 70) }");
+    else
+        ui->verticalMirrorButton->setStyleSheet("QPushButton#verticalMirrorButton { background-color: rgb(45, 45, 45); }");
 }
 
 void MainWindow::on_horizontalMirrorButton_clicked()
 {
     ui->canvas->mirrorHorizontal(!ui->canvas->getMirroredHorizontal());
+
+    if (!ui->canvas->getMirroredHorizontal())
+        ui->horizontalMirrorButton->setStyleSheet("QPushButton#horizontalMirrorButton { background-color: rgb(70, 70, 70) }");
+    else
+        ui->horizontalMirrorButton->setStyleSheet("QPushButton#horizontalMirrorButton { background-color: rgb(45, 45, 45); }");
 }
 
 void MainWindow::on_penButton_clicked()
 {
     ui->canvas->setCursor(penCursor);
     ui->canvas->setPenColor(color);
+
+    ui->penButton->setStyleSheet("QPushButton#penButton { background-color: rgb(45, 45, 45) }");
+    ui->eraserButton->setStyleSheet("QPushButton#eraserButton { background-color: rgb(70, 70, 70) }");
 }
 
 void MainWindow::on_eraserButton_clicked()
 {
     ui->canvas->setCursor(eraserCursor);
     ui->canvas->setPenColor(QColor(0, 0, 0, 0));
+
+    ui->penButton->setStyleSheet("QPushButton#penButton { background-color: rgb(70, 70, 70) }");
+    ui->eraserButton->setStyleSheet("QPushButton#eraserButton { background-color: rgb(45, 45, 45) }");
 }
 
 void MainWindow::on_onionOpacitySlider_valueChanged(int value)
