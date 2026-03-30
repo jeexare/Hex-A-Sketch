@@ -85,8 +85,11 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
         if (frames.size() <= 0)
             return;
 
-        QPixmap pixmap;
+        QPixmap pixmap(0, 0);
         pixmap.fill(QColor(0, 0, 0, 0));
+        if (!pixmap.convertFromImage(frames[currPreviewIndex]))
+            return;
+
         pixmap.convertFromImage(frames[currPreviewIndex]);
         ui->previewCanvas->setAlignment(Qt::AlignCenter);
 
@@ -114,13 +117,13 @@ MainWindow::~MainWindow()
 void MainWindow::updatePixel()
 {
     QImage updatedImage = ui->canvas->getImage();
-    updateOnionSkin();
+
     if (frames.size() <= (size_t)currFrameIndex)
     {
         frames.push_back(updatedImage);
 
         QPushButton *newFrame = new QPushButton(this);
-        QPixmap pixmap;
+        QPixmap pixmap(0, 0);
         pixmap.fill(QColor(0, 0, 0, 0));
         pixmap.convertFromImage(updatedImage);
         QIcon ButtonIcon(pixmap);
@@ -146,13 +149,14 @@ void MainWindow::updatePixel()
     else
     {
         frames[currFrameIndex] = updatedImage;
-        QPixmap pixmap;
+        QPixmap pixmap(0, 0);
         pixmap.fill(QColor(0, 0, 0, 0));
         pixmap.convertFromImage(updatedImage);
         QIcon buttonIcon(pixmap);
         frameButtons.at(currFrameIndex)->setIcon(buttonIcon);
         frameButtons.at(currFrameIndex)->setIconSize(QSize(120, 120));
     }
+    updateOnionSkin();
 }
 
 void MainWindow::on_selectColor_clicked()
@@ -182,7 +186,10 @@ void MainWindow::newProject(int valueImageSize)
 
     // Clears the QPushButtons from the UI.
     for (size_t i = 0; i < frameButtons.size(); i++)
-        frameButtons.at(i)->deleteLater();
+    {
+        ui->horizontalFrameLayout->removeWidget(frameButtons.at(i));
+        delete frameButtons.at(i);
+    }
 
     currFrameIndex = 0;
     currPreviewIndex = 0;
@@ -204,7 +211,7 @@ void MainWindow::newProject(int valueImageSize)
     // assigning the canvas image to each new button added.
     QPushButton *newFrame = new QPushButton(this);
     QImage newImage = ui->canvas->getImage();
-    QPixmap pixmap;
+    QPixmap pixmap(0, 0);
     pixmap.fill(QColor(0, 0, 0, 0));
     pixmap.convertFromImage(newImage);
     QIcon ButtonIcon(pixmap);
@@ -237,7 +244,7 @@ void MainWindow::on_addFrameButton_clicked()
     // assigning the canvas image to each new button added.
     QPushButton *newFrame = new QPushButton(this);
     QImage newImage = ui->canvas->getImage();
-    QPixmap pixmap;
+    QPixmap pixmap(0, 0);
     pixmap.fill(QColor(0, 0, 0, 0));
     pixmap.convertFromImage(newImage);
     QIcon ButtonIcon(pixmap);
@@ -275,7 +282,8 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
     if ((event->key() == 16777219 || event->key() == 16777223) && frames.size() > 1)
     {
         // Deletes the UI frame element.
-        frameButtons.at(currFrameIndex)->deleteLater();
+        ui->horizontalFrameLayout->removeWidget(frameButtons.at(currFrameIndex));
+        delete frameButtons.at(currFrameIndex);
 
         // Removes the frame from the vectors.
         frames.erase(frames.begin() + currFrameIndex);
