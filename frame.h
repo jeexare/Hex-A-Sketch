@@ -48,8 +48,6 @@ public:
      */
     void removePixel(QPoint point);
 
-    //TODO: Talk about this approach, breaks from UML / Assignment 7 submission
-    //Can also rename this :D
     /**
      * @brief serialize - Serializes the current frame.
      *
