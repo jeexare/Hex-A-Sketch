@@ -31,7 +31,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     QPixmap eraserCursorPixmap(":/resources/icons/eraserCursor.svg");
     penCursor = QCursor(penCursorPixmap, 2, penCursorPixmap.height() - 2);
     eraserCursor = QCursor(eraserCursorPixmap, 2, eraserCursorPixmap.height() - 2);
-    setCursor(penCursor);
+    ui->canvas->setCursor(penCursor);
 
     // Makes the scrollArea scrollable.
     ui->scrollArea->setWidget(ui->scrollAreaFrameLayout);
@@ -162,7 +162,7 @@ void MainWindow::on_selectColor_clicked()
     ui->canvas->setPenColor(color);
 
     // Change back to pen cursor.
-    setCursor(penCursor);
+    ui->canvas->setCursor(penCursor);
 
     // Converts from QColor to RGBA.
     std::ostringstream rgbColorStream;
@@ -194,6 +194,8 @@ void MainWindow::newProject(int valueImageSize)
     ui->canvas = new Canvas(ui->canvas, imageSize);
     ui->canvas->resize(canvasSize, canvasSize);
     ui->canvas->show();
+
+    ui->canvas->setCursor(penCursor);
 
     connect(ui->canvas, &Canvas::updatePixelSignal, this, &MainWindow::updatePixelSignal);
 
@@ -330,13 +332,13 @@ void MainWindow::on_horizontalMirrorButton_clicked()
 
 void MainWindow::on_penButton_clicked()
 {
-    setCursor(penCursor);
+    ui->canvas->setCursor(penCursor);
     ui->canvas->setPenColor(color);
 }
 
 void MainWindow::on_eraserButton_clicked()
 {
-    setCursor(eraserCursor);
+    ui->canvas->setCursor(eraserCursor);
     ui->canvas->setPenColor(QColor(0, 0, 0, 0));
 }
 
