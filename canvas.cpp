@@ -1,5 +1,10 @@
+// * Checked by Akshat Dhiman.
 #include "canvas.h"
-
+/**
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshoua Buckner, Matthew Bigelow, and Zach Mattson.
+ *
+ * @version 03/30/2026
+ */
 Canvas::Canvas(QWidget *parent)
     : QWidget{parent}
 {
@@ -9,11 +14,11 @@ Canvas::Canvas(QWidget *parent)
 Canvas::Canvas(QWidget *parent, int imageSize)
     : QWidget{parent}
 {
-    // Set the sizes of the image and canvas
+    // Set the sizes of the image and canvas.
     this->imageSize = imageSize;
     scaleFactor = (double) canvasSize / imageSize;
 
-    // Initialize all member variables
+    // Initialize all member variables.
     image = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
     image.fill(QColor(0, 0, 0, 0));
     onionImage = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
@@ -83,7 +88,8 @@ void Canvas::onionSkin(bool isOnionSkin)
 void Canvas::mousePressEvent(QMouseEvent *event)
 {
     // Check for mouse press and draw corresponding pixel.
-    if (event->button() == Qt::LeftButton) {
+    if (event->button() == Qt::LeftButton)
+    {
         QPoint currentPixel(event->position().toPoint().x() / scaleFactor,
                             event->position().toPoint().y() / scaleFactor);
 
@@ -95,7 +101,8 @@ void Canvas::mousePressEvent(QMouseEvent *event)
 void Canvas::mouseMoveEvent(QMouseEvent *event)
 {
     // Check for mouse move and draw corresponding pixel.
-    if ((event->buttons() & Qt::LeftButton) && isDrawing) {
+    if ((event->buttons() & Qt::LeftButton) && isDrawing)
+    {
         QPoint currentPixel(event->position().toPoint().x() / scaleFactor,
                             event->position().toPoint().y() / scaleFactor);
 
@@ -118,7 +125,8 @@ void Canvas::paintEvent(QPaintEvent *event)
     painter.drawImage(event->rect(), backgroundImage);
     painter.drawImage(event->rect(), image);
 
-    if (isOnionSkin) {
+    if (isOnionSkin)
+    {
         painter.setOpacity((double) onionOpacity / 100);
         painter.drawImage(event->rect(), onionImage);
     }
@@ -134,17 +142,20 @@ void Canvas::drawPixel(const QPoint &currentPixel)
 
     fillPixel(currentPixel);
 
-    if (isMirroredVertical) {
+    if (isMirroredVertical)
+    {
         QPoint mirroredVertical(imageSize - currentPixelX - 1, currentPixelY);
         fillPixel(mirroredVertical);
     }
 
-    if (isMirroredHorizontal) {
+    if (isMirroredHorizontal)
+    {
         QPoint mirroredHorizontal(currentPixelX, imageSize - currentPixelY - 1);
         fillPixel(mirroredHorizontal);
     }
 
-    if (isMirroredVertical && isMirroredHorizontal) {
+    if (isMirroredVertical && isMirroredHorizontal)
+    {
         QPoint mirroredVerticalHorizontal(imageSize - currentPixelX - 1,
                                           imageSize - currentPixelY - 1);
         fillPixel(mirroredVerticalHorizontal);
