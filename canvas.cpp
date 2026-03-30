@@ -64,13 +64,6 @@ void Canvas::clearImage()
     update();
 }
 
-void Canvas::clearOnionImage()
-{
-    onionImage = QImage(canvasSize, canvasSize, QImage::Format_ARGB32);
-    onionImage.fill(QColor(0, 0, 0, 0));
-    update();
-}
-
 void Canvas::mirrorHorizontal(bool isMirroredHorizontal)
 {
     this->isMirroredHorizontal = isMirroredHorizontal;
