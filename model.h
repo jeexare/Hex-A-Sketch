@@ -1,3 +1,5 @@
+// * Checked by Gabriela Rubio
+
 #ifndef MODEL_H
 #define MODEL_H
 
@@ -9,8 +11,8 @@
  * file management and the modification of images, as well as controlling the state of images
  * and frames within a sprite editor project.
  *
- * @authors Akshat Dhiman and Matthew Bigelow
- * @version 03/24/2026
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshua Buckner, Matthew Bigelow, and Zach Mattson.
+ * @version 03/30/2026
  */
 class Model : public QObject
 {
@@ -71,7 +73,7 @@ public slots:
     /**
      * @brief setImageSizeSlot - Sets the image size.
      *
-     * @param Image Size
+     * @param size - Image size to be set.
      */
     void setImageSizeSlot(int size);
 
