@@ -114,7 +114,7 @@ MainWindow::~MainWindow()
 void MainWindow::updatePixel()
 {
     QImage updatedImage = ui->canvas->getImage();
-    updateOnionSkin();
+
     if (frames.size() <= (size_t)currFrameIndex)
     {
         frames.push_back(updatedImage);
@@ -153,6 +153,7 @@ void MainWindow::updatePixel()
         frameButtons.at(currFrameIndex)->setIcon(buttonIcon);
         frameButtons.at(currFrameIndex)->setIconSize(QSize(120, 120));
     }
+    updateOnionSkin();
 }
 
 void MainWindow::on_selectColor_clicked()
