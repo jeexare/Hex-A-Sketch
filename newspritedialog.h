@@ -1,4 +1,4 @@
-// Checked by _______ TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+// Checked by Zach Mattson
 #ifndef NEWSPRITEDIALOG_H
 #define NEWSPRITEDIALOG_H
 
@@ -13,7 +13,7 @@ class newSpriteDialog;
  * the user to choose the size for their sprite (8x8, 16x16, 32x32, 64x64, 128x128).
  *
  * @authors Adlyn Holmes and Gabriela Rubio
- * @version 03/26/2026 TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+ * @version 03/30/2026 
  */
 
 class newSpriteDialog : public QDialog

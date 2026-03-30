@@ -1,4 +1,4 @@
-// Checked by _______ TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+// Checked by Zach Mattson
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
@@ -23,7 +23,7 @@ QT_END_NAMESPACE
  * between the two accordingly.
  *
  * @authors Adlyn Holmes and Gabriela Rubio
- * @version 03/23/2026 TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+ * @version 03/30/2026 
  */
 class MainWindow : public QMainWindow
 {
@@ -140,7 +140,6 @@ private slots:
     void on_actionNew_triggered();
 
 signals:
-
     /**
      * @brief saveButtonClickedSignal - Sends a signal when the "save"
      * button is clicked.
