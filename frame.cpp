@@ -1,7 +1,5 @@
 #include "frame.h"
 
-#include<QJsonArray>
-
 Frame::Frame() {
     QHash<QPoint, QColor> canvas;
 }
@@ -23,19 +21,24 @@ void Frame::removePixel(QPoint point){
 
 QJsonObject Frame::serialize() const{
     QJsonObject frameJsonObject;
-    QJsonArray pixelArray;
+    QJsonObject pixelsObject;
 
     for(auto currentPixel = canvas.begin(); currentPixel != canvas.end(); currentPixel++){
-        QJsonObject pixel;
-        pixel["x"] = currentPixel.key().x();
-        pixel["y"] = currentPixel.key().y();
-        pixel["r"] = currentPixel.value().red();
-        pixel["g"] = currentPixel.value().green();
-        pixel["b"] = currentPixel.value().blue();
-        pixel["a"] = currentPixel.value().alpha();
-        pixelArray.append(pixel);
+        QPoint point = currentPixel.key();
+        QColor color = currentPixel.value();
+
+        QString pointString = QString::number(point.x()) + "," + QString::number(point.y());
+
+        QJsonObject pixelColor;
+        pixelColor["red"] = color.red();
+        pixelColor["green"] = color.green();
+        pixelColor["blue"] = color.blue();
+        pixelColor["alpha"] = color.alpha();
+
+
+        pixelsObject[pointString] = pixelColor;
     }
 
-    frameJsonObject["pixels"] = pixelArray;
+    frameJsonObject["pixels"] = pixelsObject;
     return frameJsonObject;
 }

@@ -4,13 +4,6 @@
 #include "frame.h"
 #include <QObject>
 
-#include <string>
-using std::string;
-//#include <vector> //TODO: Changed from std::vector to QVector for frames to support serialization
-
-
-//using std::vector;
-
 /**
  * @brief The Model class - Contains the logic for the Model. The Model handles the logic for
  * file management and the modification of images, as well as controlling the state of images
@@ -89,8 +82,6 @@ public slots:
      */
     void setImageSizeSlot(int size);
 
-    //Add a slot called getImageSize or imageSizeSlot with an int param
-
 signals:
     /**
      * @brief pixelUpdatedSignal - Sends a signal to notify the View that a pixel has been updated when loading.
@@ -105,11 +96,23 @@ signals:
      */
     void updatePixelSignal();
 
-
+    /**
+     * @brief imageSizeSignal - Notifies the view of the image size of this project during loading.
+     *
+     * @param size - the image size of this project.
+     */
     void imageSizeSignal(int size);
 
+    /**
+     * @brief endOfLoadSignal - Notifies the view that all state information has been loaded from a .ssp file.
+     */
     void endOfLoadSignal();
 
+    /**
+     * @brief frameIndexSignal - Notifies the view of the current frame index.
+     *
+     * @param frameIndex - the current frame index.
+     */
     void frameIndexSignal(int frameIndex);
 
 private:
@@ -142,10 +145,6 @@ private:
      * @brief imageSize - The size of the sprite image (e.g., 8x8, 128x128).
      */
     int imageSize;
-
-    //Operator overload for JSON serialization
-    // friend QDataStream &operator<<(QDataStream &out, const Model &);
-    // friend QDataStream &operator>>(QDataStream &in, Model &);
 };
 
 #endif // MODEL_H
