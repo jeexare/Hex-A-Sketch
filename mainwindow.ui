@@ -58,6 +58,12 @@
         <iconset resource="resources.qrc">
          <normaloff>:/resources/icons/eraser.svg</normaloff>:/resources/icons/eraser.svg</iconset>
        </property>
+       <property name="iconSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
       </widget>
      </item>
      <item row="1" column="3">
@@ -83,6 +89,12 @@
        <property name="icon">
         <iconset resource="resources.qrc">
          <normaloff>:/resources/icons/flipHorizontal.svg</normaloff>:/resources/icons/flipHorizontal.svg</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
        </property>
       </widget>
      </item>
@@ -110,6 +122,12 @@
         <iconset resource="resources.qrc">
          <normaloff>:/resources/icons/flipVertical.svg</normaloff>:/resources/icons/flipVertical.svg</iconset>
        </property>
+       <property name="iconSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
+       </property>
       </widget>
      </item>
      <item row="1" column="0">
@@ -135,6 +153,12 @@
        <property name="icon">
         <iconset resource="resources.qrc">
          <normaloff>:/resources/icons/pen.svg</normaloff>:/resources/icons/pen.svg</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>30</width>
+         <height>30</height>
+        </size>
        </property>
        <property name="checkable">
         <bool>false</bool>
@@ -388,11 +412,14 @@
       <x>890</x>
       <y>550</y>
       <width>80</width>
-      <height>131</height>
+      <height>130</height>
      </rect>
     </property>
     <property name="cursor">
      <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="toolTip">
+     <string>Add Frame</string>
     </property>
     <property name="styleSheet">
      <string notr="true">QPushButton#addNewFrameButton { background-color: rgb(70, 70, 70) }</string>
@@ -401,7 +428,14 @@
      <string/>
     </property>
     <property name="icon">
-     <iconset theme="QIcon::ThemeIcon::ListAdd"/>
+     <iconset resource="resources.qrc">
+      <normaloff>:/resources/icons/addFrame.svg</normaloff>:/resources/icons/addFrame.svg</iconset>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>30</width>
+      <height>30</height>
+     </size>
     </property>
    </widget>
   </widget>
