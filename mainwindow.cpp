@@ -29,8 +29,8 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     // Sets the cursors.
     QPixmap penCursorPixmap(":/resources/icons/penCursor.svg");
     QPixmap eraserCursorPixmap(":/resources/icons/eraserCursor.svg");
-    penCursor = QCursor(penCursorPixmap, 2, 20);
-    eraserCursor = QCursor(eraserCursorPixmap, 2, 20);
+    penCursor = QCursor(penCursorPixmap, 2, penCursorPixmap.height() - 2);
+    eraserCursor = QCursor(eraserCursorPixmap, 2, eraserCursorPixmap.height() - 2);
     setCursor(penCursor);
 
     // Makes the scrollArea scrollable.
