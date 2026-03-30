@@ -88,7 +88,6 @@ void Canvas::mousePressEvent(QMouseEvent *event)
                             event->position().toPoint().y() / scaleFactor);
 
         drawPixel(currentPixel);
-        emit updatePixelSignal(penColor, currentPixel);
         isDrawing = true;
     }
 }
@@ -100,10 +99,9 @@ void Canvas::mouseMoveEvent(QMouseEvent *event)
         QPoint currentPixel(event->position().toPoint().x() / scaleFactor,
                             event->position().toPoint().y() / scaleFactor);
 
-        if (currentPixel != lastPixel) {
+        if (currentPixel != lastPixel && currentPixel.x() >= 0 && currentPixel.x() < imageSize
+            && currentPixel.y() >= 0 && currentPixel.y() < imageSize)
             drawPixel(currentPixel);
-            emit updatePixelSignal(penColor, currentPixel);
-        }
     }
 }
 
@@ -165,6 +163,7 @@ void Canvas::fillPixel(QPoint pixel)
                      scaleFactor,
                      scaleFactor,
                      penColor);
+
     emit updatePixelSignal(penColor, pixel);
     update();
     painter.end();
