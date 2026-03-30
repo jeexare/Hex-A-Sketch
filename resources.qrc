@@ -12,5 +12,6 @@
         <file>resources/icons/loadSprite.svg</file>
         <file>resources/icons/newSprite.svg</file>
         <file>resources/icons/saveSpriteAs.svg</file>
+        <file>resources/icons/addFrame.svg</file>
     </qresource>
 </RCC>
