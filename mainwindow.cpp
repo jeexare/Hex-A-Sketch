@@ -74,7 +74,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     // Connections for loading.
     connect(model, &Model::imageSizeSignal, this, &MainWindow::newProject);
     connect(model, &Model::frameIndexSignal, this, [this](int index) {
-        // ui->canvas->clearImage();
+        ui->canvas->clearImage();
         currFrameIndex = index;
     });
     connect(model, &Model::pixelUpdatedSignal, this, &MainWindow::loadPixel);
