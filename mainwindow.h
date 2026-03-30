@@ -22,7 +22,7 @@ QT_END_NAMESPACE
  * The MainWindow has a Model and a Canvas and handles the communication
  * between the two accordingly.
  *
- * @authors Adlyn Holmes and Gabriela Rubio
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshoua Buckner, Matthew Bigelow, and Zach Mattson.
  * @version 03/30/2026 
  */
 class MainWindow : public QMainWindow
@@ -78,6 +78,7 @@ private slots:
 
     /**
      * @brief loadPixel - Draws the pixel on the canvas and stores the frames in their vectors.
+     * 
      * @param color - The color for the pixel.
      * @param point - The pixel being drawn.
      */
@@ -117,6 +118,7 @@ private slots:
 
     /**
      * @brief on_onionOpacitySlider_valueChanged - Sets the onion skin opacity to the value of the slider. 
+     * 
      * @param value - The value of the slider.
      */
     void on_onionOpacitySlider_valueChanged(int value);
@@ -197,6 +199,7 @@ signals:
     /**
      * @brief newImageSizeSignal - Sends the imageSize value that the user selects
      * from the popup window to the model.
+     * 
      * @param imageSize - The value of the sprite image size (8x8, 16x16, 32x32, 64x64, 128x128).
      */
     void newImageSizeSignal(int imageSize);
@@ -274,6 +277,7 @@ protected:
     /**
      * @brief keyPressEvent - Listens for the delete key to delete a frame in
      * the ScrollArea.
+     * 
      * @param event - The event to listen to the delete key being pressed.
      */
     void keyPressEvent(QKeyEvent *event) override;
