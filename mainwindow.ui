@@ -14,7 +14,7 @@
    <string>MainWindow</string>
   </property>
   <property name="windowIcon">
-   <iconset>
+   <iconset resource="resources.qrc">
     <normaloff>:/resources/icons/hexagon stack.svg</normaloff>:/resources/icons/hexagon stack.svg</iconset>
   </property>
   <property name="layoutDirection">
@@ -52,7 +52,7 @@
         <string/>
        </property>
        <property name="icon">
-        <iconset>
+        <iconset resource="resources.qrc">
          <normaloff>:/resources/icons/eraser.svg</normaloff>:/resources/icons/eraser.svg</iconset>
        </property>
       </widget>
@@ -75,7 +75,7 @@
         <string/>
        </property>
        <property name="icon">
-        <iconset>
+        <iconset resource="resources.qrc">
          <normaloff>:/resources/icons/flipHorizontal.svg</normaloff>:/resources/icons/flipHorizontal.svg</iconset>
        </property>
       </widget>
@@ -98,7 +98,7 @@
         <string/>
        </property>
        <property name="icon">
-        <iconset>
+        <iconset resource="resources.qrc">
          <normaloff>:/resources/icons/flipVertical.svg</normaloff>:/resources/icons/flipVertical.svg</iconset>
        </property>
       </widget>
@@ -121,7 +121,7 @@
         <string/>
        </property>
        <property name="icon">
-        <iconset>
+        <iconset resource="resources.qrc">
          <normaloff>:/resources/icons/pen.svg</normaloff>:/resources/icons/pen.svg</iconset>
        </property>
        <property name="checkable">
@@ -399,7 +399,7 @@
      <x>0</x>
      <y>0</y>
      <width>981</width>
-     <height>25</height>
+     <height>26</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
@@ -437,7 +437,9 @@
    <container>1</container>
   </customwidget>
  </customwidgets>
- <resources/>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
  <connections>
   <connection>
    <sender>fpsSlider</sender>
@@ -466,8 +468,8 @@
      <y>525</y>
     </hint>
     <hint type="destinationlabel">
-     <x>937</x>
-     <y>533</y>
+     <x>930</x>
+     <y>549</y>
     </hint>
    </hints>
   </connection>

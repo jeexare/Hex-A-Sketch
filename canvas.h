@@ -25,11 +25,6 @@ public:
     Canvas(QWidget *parent, int imageSize);
 
     /**
-     * @brief ~Canvas - Destructor for the canvas.
-     */
-    ~Canvas();
-
-    /**
      * @brief getImage - Returns the image. 
      * @return image - The image of the canvas. 
      */

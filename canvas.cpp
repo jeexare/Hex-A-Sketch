@@ -28,11 +28,6 @@ Canvas::Canvas(QWidget *parent, int imageSize)
     lastPixel = QPoint(-1, -1);
 }
 
-Canvas::~Canvas()
-{
-    delete this;
-}
-
 void Canvas::setPenColor(QColor newColor)
 {
     penColor = newColor;

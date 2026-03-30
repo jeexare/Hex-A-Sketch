@@ -64,12 +64,6 @@ private slots:
     void updatePixel();
 
     /**
-     * @brief showPopup - Shows the newSpriteDialog popup prompting the user
-     * for an imageSize.
-     */
-    void showPopup();
-
-    /**
      * @brief newProject - Creates a new sprite project, resetting the model
      * and canvas, and initializing the imageSize.
      *
@@ -127,6 +121,24 @@ private slots:
      */
     void on_onionOpacitySlider_valueChanged(int value);
 
+    /**
+     * @brief on_actionSave_triggered - Slot that sends a signal to the Model to
+     * save the sprite.
+     */
+    void on_actionSave_triggered();
+
+    /**
+     * @brief on_actionLoad_triggered - Slot to open the File dialog and sends a
+     * signal to the Model to handle loading a JSON into the view.
+     */
+    void on_actionLoad_triggered();
+
+    /**
+     * @brief on_actionNew_triggered - Shows the newSpriteDialog popup prompting the user
+     * for an imageSize.
+     */
+    void on_actionNew_triggered();
+
 signals:
 
     /**
@@ -182,7 +194,6 @@ signals:
      * @param point - The point to be updated.
      */
     void updatePixelSignal(QColor color, QPoint point);
-
 
     /**
      * @brief newImageSizeSignal - Sends the imageSize value that the user selects
@@ -256,56 +267,9 @@ private:
     QImage preview;
 
     /**
-     * @brief onionSkinValueChanged - Slot that updates the opacity of the
-     * onion skin feature once the slider is changed in the view.
-     * Default onion skin opacity is set to 50%.
-     *
-     * @param value - New value of the onion skin opacity.
-     */
-    void onionSkinValueChanged(int value);
-
-    /**
      * @brief updateOnionSkin - Updates the onion skin image in the canvas.
      */
     void updateOnionSkin();
-
-    /**
-     * @brief saveButtonClicked - Slot that sends a signal to the Model to
-     * save the sprite.
-     */
-    void saveButtonClicked();
-
-    /**
-     * @brief loadButtonClicked - Slot to open the File dialog and sends a
-     * signal to the Model to handle loading a JSON into the view.
-     */
-    void loadButtonClicked();
-
-    /**
-     * @brief newButtonClicked - Calls the constructor to build a new Model and
-     * Canvas. This clears the current sprite from existence to create a new one.
-     */
-    void newButtonClicked();
-
-    /**
-     * @brief newFrameButtonClicked - Slot to send a signal to the Model to add
-     * a new frame to the animation. Also adds a new frame to the ScrollArea in the
-     * view.
-     */
-    void newFrameButtonClicked();
-
-    /**
-     * @brief frameButtonClicked - Updates the currently selected frame to display
-     * onto the canvas. Emits a signal to display QImage from the Canvas to display and updates
-     * the current frame in the Model.
-     */
-    void frameButtonClicked();
-
-    /**
-     * @brief deleteFrame - Deletes the currently selected frame from the view
-     * and the Model.
-     */
-    void deleteFrame();
 
 protected:
     /**

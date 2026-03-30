@@ -38,7 +38,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     ui->scrollAreaFrameLayout->setLayout(ui->horizontalFrameLayout);
 
     // Popup connections.
-    connect(ui->actionNew, &QAction::triggered, this, &MainWindow::showPopup);
     connect(popup, &newSpriteDialog::createNewProjectSignal, this, [this, model](int size) {
         model->clearModelSlot();
         newProject(size);
@@ -46,8 +45,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(this, &MainWindow::newImageSizeSignal, model, &Model::setImageSizeSlot);
 
     // Saving/Loading connections.
-    connect(ui->actionLoad, &QAction::triggered, this, &MainWindow::loadButtonClicked);
-    connect(ui->actionSave, &QAction::triggered, this, &MainWindow::saveButtonClicked);
     connect(this, &MainWindow::loadButtonClickedSignal, model, &Model::load);
     connect(this, &MainWindow::saveButtonClickedSignal, model, &Model::save);
 
@@ -178,11 +175,6 @@ void MainWindow::on_selectColor_clicked()
     ui->colorPreview->setStyleSheet(QString::fromStdString(rgbColorString));
 }
 
-void MainWindow::showPopup()
-{
-    popup->exec();
-}
-
 void MainWindow::newProject(int valueImageSize)
 {
     ui->canvas->clearImage();
@@ -308,31 +300,6 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
     QWidget::keyPressEvent(event);
 }
 
-void MainWindow::loadButtonClicked()
-{
-    QFileDialog fileDialog(this);
-
-    auto fileContentReady = [this](const QString &fileName, const QByteArray &fileContent) {
-        if (fileName.isEmpty())
-            return;
-        else
-            emit loadButtonClickedSignal(fileContent);
-    };
-    QFileDialog::getOpenFileContent("*.ssp", fileContentReady);
-}
-
-void MainWindow::saveButtonClicked()
-{
-    QFileDialog fileDialog(this);
-
-    QString fileName = QFileDialog::getSaveFileName(nullptr,
-                                                    "Save Document",
-                                                    QDir::homePath(),
-                                                    "SSP Files (*.ssp);;All Files (*)");
-
-    emit saveButtonClickedSignal(fileName);
-}
-
 void MainWindow::loadPixel(QColor color, QPoint point)
 {
     ui->canvas->setPixel(color, point);
@@ -376,4 +343,34 @@ void MainWindow::on_eraserButton_clicked()
 void MainWindow::on_onionOpacitySlider_valueChanged(int value)
 {
     ui->canvas->setOnionOpacity(value);
+}
+
+void MainWindow::on_actionSave_triggered()
+{
+    QFileDialog fileDialog(this);
+
+    QString fileName = QFileDialog::getSaveFileName(nullptr,
+                                                    "Save Document",
+                                                    QDir::homePath(),
+                                                    "SSP Files (*.ssp);;All Files (*)");
+
+    emit saveButtonClickedSignal(fileName);
+}
+
+void MainWindow::on_actionLoad_triggered()
+{
+    QFileDialog fileDialog(this);
+
+    auto fileContentReady = [this](const QString &fileName, const QByteArray &fileContent) {
+        if (fileName.isEmpty())
+            return;
+        else
+            emit loadButtonClickedSignal(fileContent);
+    };
+    QFileDialog::getOpenFileContent("*.ssp", fileContentReady);
+}
+
+void MainWindow::on_actionNew_triggered()
+{
+    popup->exec();
 }
