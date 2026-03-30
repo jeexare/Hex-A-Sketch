@@ -9,5 +9,8 @@
         <file>resources/icons/hexagon stack.svg</file>
         <file>resources/icons/pen.svg</file>
         <file>resources/icons/penCursor.svg</file>
+        <file>resources/icons/loadSprite.svg</file>
+        <file>resources/icons/newSprite.svg</file>
+        <file>resources/icons/saveSpriteAs.svg</file>
     </qresource>
 </RCC>
