@@ -1,4 +1,4 @@
-// Checked by ___________________________________________________
+// Checked by Matthew Bigelow
 #include "mainwindow.h"
 #include <QColorDialog>
 #include <QFileDialog>
@@ -7,6 +7,10 @@
 #include "canvas.h"
 #include "ui_mainwindow.h"
 
+/**
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshua Buckner, Matthew Bigelow, and Zachary Mattson.
+ * @version 03/30/2026
+ */
 MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow)
 {
@@ -193,7 +197,7 @@ void MainWindow::newProject(int valueImageSize)
         delete frameButtons.at(i);
     }
 
-    // Resetting View
+    // Resetting View.
     ui->canvas->mirrorVertical(false);
     ui->verticalMirrorButton->setStyleSheet(
         "QPushButton#verticalMirrorButton { background-color: rgb(70, 70, 70) }");
@@ -212,11 +216,11 @@ void MainWindow::newProject(int valueImageSize)
     currFrameIndex = 0;
     currPreviewIndex = 0;
 
-    // Setting the imageSize according to user input
+    // Setting the imageSize according to user input.
     imageSize = valueImageSize;
     emit newImageSizeSignal(imageSize);
 
-    // Set Canvas size and reset it
+    // Set Canvas size and reset it.
     ui->canvas = new Canvas(ui->canvas, imageSize);
     ui->canvas->resize(canvasSize, canvasSize);
     ui->canvas->show();
@@ -237,7 +241,7 @@ void MainWindow::newProject(int valueImageSize)
     newFrame->setIconSize(QSize(120, 120));
     ui->horizontalFrameLayout->addWidget(newFrame);
 
-    // Establish a connection between the button and its corresponding image
+    // Establish a connection between the button and its corresponding image.
     connect(newFrame, &QPushButton::clicked, this, [this]()
             {
         ui->canvas->setImage(frames[0]);
@@ -296,7 +300,7 @@ void MainWindow::on_addFrameButton_clicked()
 
 void MainWindow::keyPressEvent(QKeyEvent *event)
 {
-    // Listen for the user pressing "delete" or "backspace" key
+    // Listen for the user pressing "delete" or "backspace" key.
     if ((event->key() == 16777219 || event->key() == 16777223) && frames.size() > 1)
     {
         // Deletes the UI frame element.
@@ -307,7 +311,7 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
         frames.erase(frames.begin() + currFrameIndex);
         frameButtons.erase(frameButtons.begin() + currFrameIndex);
 
-        // Update images in the canvas
+        // Update images in the canvas.
         if (currFrameIndex != 0)
             currFrameIndex--;
         ui->canvas->setImage(frames[currFrameIndex]);
