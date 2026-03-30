@@ -50,6 +50,11 @@ public:
 
     //TODO: Talk about this approach, breaks from UML / Assignment 7 submission
     //Can also rename this :D
+    /**
+     * @brief serialize - Serializes the current frame.
+     *
+     * @return - a QJsonObject representing the current frame.
+     */
     QJsonObject serialize() const;
 
 private:
@@ -57,13 +62,6 @@ private:
      * @brief canvas - The collection of pixels in this Frame.
      */
     QHash<QPoint, QColor> canvas;
-
-    //Operator overload for JSON serialization
-    friend QDataStream &operator<<(QDataStream &out, const Frame &frame);
-    friend QDataStream &operator>>(QDataStream &in, Frame &frame);
 };
-
-QDataStream &operator<<(QDataStream &out, const Frame &frame);
-QDataStream &operator>>(QDataStream &in, Frame &frame);
 
 #endif // FRAME_H
