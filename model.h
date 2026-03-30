@@ -23,13 +23,6 @@ public:
      */
     explicit Model(QObject *parent = nullptr);
 
-
-    /**
-     * @brief getImageSize - Gets the image size of the sprite.
-     */
-    int getImageSize();
-
-
 public slots:
     /**
      * @brief updatePixel - Updates the pixel at the given coordinates with the given color.
