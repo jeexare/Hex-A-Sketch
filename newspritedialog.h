@@ -12,7 +12,7 @@ class newSpriteDialog;
  * @brief The newSpriteDialog class - This is a modal popup window that prompts
  * the user to choose the size for their sprite (8x8, 16x16, 32x32, 64x64, 128x128).
  *
- * @authors Adlyn Holmes and Gabriela Rubio
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshoua Buckner, Matthew Bigelow, and Zach Mattson.
  * @version 03/30/2026 
  */
 
@@ -23,6 +23,7 @@ class newSpriteDialog : public QDialog
 public:
     /**
      * @brief newSpriteDialog - Constructor for the popup window.
+     * 
      * @param parent - Provided by Qt.
      */
     explicit newSpriteDialog(QWidget *parent = nullptr);

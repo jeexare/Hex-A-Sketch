@@ -80,7 +80,7 @@ void Model::save(QString filename)
     QJsonObject modelJsonObject;
     modelJsonObject["size"] = imageSize;
 
-    // Serialize frame data
+    // Serialize frame data.
     QJsonArray framesJsonArray;
     for (const Frame &frame : std::as_const(frames))
     {
@@ -151,7 +151,7 @@ void Model::load(const QByteArray &fileContent)
         }
         frames.remove(0);
 
-        // Set currFrameIndex to final frame after loading
+        // Set currFrameIndex to final frame after loading.
         currFrameIndex--;
         emit endOfLoadSignal();
     }
