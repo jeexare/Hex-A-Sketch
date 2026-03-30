@@ -45,6 +45,9 @@
        <property name="cursor">
         <cursorShape>PointingHandCursor</cursorShape>
        </property>
+       <property name="toolTip">
+        <string>Eraser</string>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#eraserButton { background-color: rgb(70, 70, 70) }</string>
        </property>
@@ -67,6 +70,9 @@
        </property>
        <property name="cursor">
         <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="toolTip">
+        <string>Mirror Horizontally</string>
        </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#horizontalMirrorButton { background-color: rgb(70, 70, 70) }</string>
@@ -91,6 +97,9 @@
        <property name="cursor">
         <cursorShape>PointingHandCursor</cursorShape>
        </property>
+       <property name="toolTip">
+        <string>Mirror Vertically</string>
+       </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#verticalMirrorButton { background-color: rgb(70, 70, 70) }</string>
        </property>
@@ -113,6 +122,9 @@
        </property>
        <property name="cursor">
         <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="toolTip">
+        <string>Pen</string>
        </property>
        <property name="styleSheet">
         <string notr="true">QPushButton#penButton { background-color: rgb(70, 70, 70) }</string>
@@ -416,16 +428,28 @@ QPushButton#selectColor { color: rgb(239, 239, 239) }</string>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
   <action name="actionNew">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/resources/icons/newSprite.svg</normaloff>:/resources/icons/newSprite.svg</iconset>
+   </property>
    <property name="text">
     <string>New Sprite</string>
    </property>
   </action>
   <action name="actionSave">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/resources/icons/saveSpriteAs.svg</normaloff>:/resources/icons/saveSpriteAs.svg</iconset>
+   </property>
    <property name="text">
     <string>Save Sprite</string>
    </property>
   </action>
   <action name="actionLoad">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/resources/icons/loadSprite.svg</normaloff>:/resources/icons/loadSprite.svg</iconset>
+   </property>
    <property name="text">
     <string>Load Sprite</string>
    </property>
@@ -471,7 +495,7 @@ QPushButton#selectColor { color: rgb(239, 239, 239) }</string>
     </hint>
     <hint type="destinationlabel">
      <x>930</x>
-     <y>549</y>
+     <y>547</y>
     </hint>
    </hints>
   </connection>
