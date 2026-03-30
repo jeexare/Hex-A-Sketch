@@ -23,6 +23,7 @@ class newSpriteDialog : public QDialog
 public:
     /**
      * @brief newSpriteDialog - Constructor for the popup window.
+     * 
      * @param parent - Provided by Qt.
      */
     explicit newSpriteDialog(QWidget *parent = nullptr);
