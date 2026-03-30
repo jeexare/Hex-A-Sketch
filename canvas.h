@@ -22,7 +22,7 @@ public:
      * @param imageSize - The given image size. 
      * @param canvasSize - The given canvas size. 
      */
-    Canvas(QWidget *parent, int imageSize, int canvasSize);
+    Canvas(QWidget *parent, int imageSize);
 
     /**
      * @brief ~Canvas - Destructor for the canvas.
@@ -115,7 +115,7 @@ private:
     /**
      * @brief canvasSize - The size of the canvas. 
      */
-    int canvasSize;
+    int const canvasSize = 512;
 
     /**
      * @brief scaleFactor - The ratio of the canvas size and the image size. 

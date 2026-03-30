@@ -54,9 +54,8 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     // Shift control to popup window when first starting the application.
     popup->exec();
 
-    // Sets the canvasSize according to the chosen image size from user.
-    ui->canvas = new Canvas(ui->canvas, imageSize, canvasSize);
-    ui->canvas->resize(canvasSize, canvasSize);
+    // Sets the imageSize according to the chosen image size from user.
+    ui->canvas = new Canvas(ui->canvas, imageSize);
     ui->canvas->show();
 
     // Connection for when user is actively drawing.
@@ -196,8 +195,7 @@ void MainWindow::newProject(int valueImageSize)
     emit newImageSizeSignal(imageSize);
 
     // Set Canvas size and reset it
-    ui->canvas = new Canvas(ui->canvas, imageSize, canvasSize);
-    ui->canvas->resize(canvasSize, canvasSize);
+    ui->canvas = new Canvas(ui->canvas, imageSize);
     ui->canvas->show();
 
     connect(ui->canvas, &Canvas::updatePixelSignal, this, &MainWindow::updatePixelSignal);
