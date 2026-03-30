@@ -177,7 +177,9 @@
         <cursorShape>PointingHandCursor</cursorShape>
        </property>
        <property name="styleSheet">
-        <string notr="true">QPushButton#selectColor { background-color: rgb(70, 70, 70) }</string>
+        <string notr="true">QPushButton#selectColor { background-color: rgb(70, 70, 70) }
+
+QPushButton#selectColor { color: rgb(239, 239, 239) }</string>
        </property>
        <property name="text">
         <string>Select Color</string>
