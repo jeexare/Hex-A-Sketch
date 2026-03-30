@@ -6,9 +6,6 @@
 #include <QPixmap>
 #include "canvas.h"
 #include "ui_mainwindow.h"
-#include <iostream>
-#include <sstream>
-#include <string>
 
 MainWindow::MainWindow(Model *model, QWidget *parent)
     : QMainWindow(parent), ui(new Ui::MainWindow)
@@ -197,10 +194,12 @@ void MainWindow::newProject(int valueImageSize)
     }
 
     // Resetting View
-    // ui->canvas->mirrorVertical(false);
-    // ui->verticalMirrorButton->setStyleSheet("QPushButton#verticalMirrorButton { background-color: rgb(70, 70, 70) }");
+    ui->canvas->mirrorVertical(false);
+    ui->verticalMirrorButton->setStyleSheet(
+        "QPushButton#verticalMirrorButton { background-color: rgb(70, 70, 70) }");
     ui->canvas->mirrorHorizontal(false);
-    ui->horizontalMirrorButton->setStyleSheet("QPushButton#horizontalMirrorButton { background-color: rgb(70, 70, 70) }");
+    ui->horizontalMirrorButton->setStyleSheet(
+        "QPushButton#horizontalMirrorButton { background-color: rgb(70, 70, 70) }");
     ui->onionSkinToggleButton->setCheckState(Qt::Unchecked);
     ui->penButton->setStyleSheet("QPushButton#penButton { background-color: rgb(45, 45, 45) }");
     ui->eraserButton->setStyleSheet("QPushButton#eraserButton { background-color: rgb(70, 70, 70) }");
