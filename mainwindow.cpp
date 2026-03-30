@@ -85,7 +85,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
         if (frames.size() <= 0)
             return;
 
-        QPixmap pixmap;
+        QPixmap pixmap(0, 0);
         pixmap.fill(QColor(0, 0, 0, 0));
         pixmap.convertFromImage(frames[currPreviewIndex]);
         ui->previewCanvas->setAlignment(Qt::AlignCenter);
@@ -120,7 +120,7 @@ void MainWindow::updatePixel()
         frames.push_back(updatedImage);
 
         QPushButton *newFrame = new QPushButton(this);
-        QPixmap pixmap;
+        QPixmap pixmap(0, 0);
         pixmap.fill(QColor(0, 0, 0, 0));
         pixmap.convertFromImage(updatedImage);
         QIcon ButtonIcon(pixmap);
@@ -146,7 +146,7 @@ void MainWindow::updatePixel()
     else
     {
         frames[currFrameIndex] = updatedImage;
-        QPixmap pixmap;
+        QPixmap pixmap(0, 0);
         pixmap.fill(QColor(0, 0, 0, 0));
         pixmap.convertFromImage(updatedImage);
         QIcon buttonIcon(pixmap);
@@ -204,7 +204,7 @@ void MainWindow::newProject(int valueImageSize)
     // assigning the canvas image to each new button added.
     QPushButton *newFrame = new QPushButton(this);
     QImage newImage = ui->canvas->getImage();
-    QPixmap pixmap;
+    QPixmap pixmap(0, 0);
     pixmap.fill(QColor(0, 0, 0, 0));
     pixmap.convertFromImage(newImage);
     QIcon ButtonIcon(pixmap);
@@ -237,7 +237,7 @@ void MainWindow::on_addFrameButton_clicked()
     // assigning the canvas image to each new button added.
     QPushButton *newFrame = new QPushButton(this);
     QImage newImage = ui->canvas->getImage();
-    QPixmap pixmap;
+    QPixmap pixmap(0, 0);
     pixmap.fill(QColor(0, 0, 0, 0));
     pixmap.convertFromImage(newImage);
     QIcon ButtonIcon(pixmap);
