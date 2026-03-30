@@ -172,7 +172,7 @@ void MainWindow::on_selectColor_clicked()
     // Change back to pen cursor.
     ui->canvas->setCursor(penCursor);
     ui->penButton->setStyleSheet("QPushButton#penButton { background-color: rgb(45, 45, 45) }");
-    ui->eraserButton->setStyleSheet("QPushButton#penButton { background-color: rgb(70, 70, 70) }");
+    ui->eraserButton->setStyleSheet("QPushButton#eraserButton { background-color: rgb(70, 70, 70) }");
 
     // Converts from QColor to RGBA.
     std::ostringstream rgbColorStream;
