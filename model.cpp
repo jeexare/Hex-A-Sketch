@@ -85,7 +85,7 @@ void Model::save(QString filename)
     }
 
     QJsonObject modelJsonObject;
-    modelJsonObject["imageSize"] = imageSize;
+    modelJsonObject["size"] = imageSize;
     //Serialize frame data
     QJsonArray framesJsonArray;
     for(const Frame &frame : std::as_const(frames)){
@@ -101,7 +101,6 @@ void Model::save(QString filename)
 
 void Model::load(const QByteArray &fileContent)
 {
-    qDebug() << "In load: " << fileContent;
     QJsonDocument doc = QJsonDocument::fromJson(fileContent);
 
     if(doc.isObject())
@@ -117,8 +116,8 @@ void Model::load(const QByteArray &fileContent)
 
      QJsonObject obj = doc.object();
 
-        if(obj.contains("imageSize")){
-                int currImageSize = obj["imageSize"].toInt();
+        if(obj.contains("size")){
+                int currImageSize = obj["size"].toInt();
                 imageSize = currImageSize;
                 emit imageSizeSignal(imageSize);
             }
@@ -131,16 +130,25 @@ void Model::load(const QByteArray &fileContent)
                 emit frameIndexSignal(currFrameIndex);
                 Frame currentFrame;
                 QJsonObject frameObj = frame.toObject();
-                QJsonArray pixelsArray = frameObj["pixels"].toArray();
-                for(const QJsonValue &pixel : pixelsArray){
-                    int x = pixel["x"].toInt();
-                    int y = pixel["y"].toInt();
+                //QJsonArray pixelsArray = frameObj["pixels"].toArray();
+                QJsonObject pixelsObject = frameObj["pixels"].toObject();
+                for(auto it = pixelsObject.begin(); it != pixelsObject.end(); ++it){
+                    QString pointString = it.key();
+                    QStringList coordList = pointString.split(',');
+
+
+                    //int x = pixel["x"].toInt();
+                    int x = coordList[0].toInt();
+                    //int y = pixel["y"].toInt();
+                    int y = coordList[1].toInt();
                     QPoint currentPoint(x, y);
 
-                    int r = pixel["r"].toInt();
-                    int g = pixel["g"].toInt();
-                    int b = pixel["b"].toInt();
-                    int a = pixel["a"].toInt();
+                    QJsonObject colorObject = it.value().toObject();
+                    //pixelsObject[pointString] = pixelColor;
+                    int r = colorObject["red"].toInt();
+                    int g = colorObject["green"].toInt();
+                    int b = colorObject["blue"].toInt();
+                    int a = colorObject["alpha"].toInt();
                     QColor currentColor(r, g, b, a);
 
                     currentFrame.setPixel(currentColor, currentPoint);
@@ -151,6 +159,8 @@ void Model::load(const QByteArray &fileContent)
             }
 
         }
+        frames.remove(0);
+        //Set currFrameIndex to final frame after loading
         currFrameIndex--;
         emit endOfLoadSignal();
     }
