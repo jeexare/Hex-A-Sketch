@@ -18,6 +18,8 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     // Listens for keys to be pressed.
     this->setFocusPolicy(Qt::StrongFocus);
 
+    timer = new QTimer(this);
+
     popup = new newSpriteDialog();
 
     // Set the starting pen color to black.
@@ -66,7 +68,6 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(this, &MainWindow::newFrameButtonClickedSignal, model, &Model::addFrame);
     connect(this, &MainWindow::deleteFrameSignal, model, &Model::deleteFrame);
 
-    timer = new QTimer(this);
     timer->setInterval(1000 / 16);
 
     // Connections for loading.
@@ -194,6 +195,20 @@ void MainWindow::newProject(int valueImageSize)
         ui->horizontalFrameLayout->removeWidget(frameButtons.at(i));
         delete frameButtons.at(i);
     }
+
+    // Resetting View
+    // ui->canvas->mirrorVertical(false);
+    // ui->verticalMirrorButton->setStyleSheet("QPushButton#verticalMirrorButton { background-color: rgb(70, 70, 70) }");
+    ui->canvas->mirrorHorizontal(false);
+    ui->horizontalMirrorButton->setStyleSheet("QPushButton#horizontalMirrorButton { background-color: rgb(70, 70, 70) }");
+    ui->onionSkinToggleButton->setCheckState(Qt::Unchecked);
+    ui->penButton->setStyleSheet("QPushButton#penButton { background-color: rgb(45, 45, 45) }");
+    ui->eraserButton->setStyleSheet("QPushButton#eraserButton { background-color: rgb(70, 70, 70) }");
+    timer->setInterval(1000 / 16);
+    ui->fpsSlider->setValue(16);
+    ui->fpsValueLabel->setNum(16);
+    ui->onionOpacitySlider->setValue(50);
+    ui->opacityValueLabel->setNum(50);
 
     currFrameIndex = 0;
     currPreviewIndex = 0;
