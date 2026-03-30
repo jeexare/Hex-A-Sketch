@@ -1,4 +1,4 @@
-// Checked by ___________________________________________________
+// Checked by Joshua Buckner
 #include "newspritedialog.h"
 #include "ui_newspritedialog.h"
 
