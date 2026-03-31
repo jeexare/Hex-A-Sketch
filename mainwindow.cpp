@@ -51,6 +51,7 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     connect(this, &MainWindow::newImageSizeSignal, model, &Model::setImageSizeSlot);
 
     // Saving/Loading connections.
+    connect(this, &MainWindow::clearModelSignal, model, &Model::clearModelSlot);
     connect(this, &MainWindow::loadButtonClickedSignal, model, &Model::load);
     connect(this, &MainWindow::saveButtonClickedSignal, model, &Model::save);
 
@@ -427,8 +428,10 @@ void MainWindow::on_actionLoad_triggered()
     {
         if (fileName.isEmpty())
             return;
-        else
+        else {
+            emit clearModelSignal();
             emit loadButtonClickedSignal(fileContent);
+        }
     };
     QFileDialog::getOpenFileContent("*.ssp", fileContentReady);
 }

@@ -205,6 +205,11 @@ signals:
      */
     void newImageSizeSignal(int imageSize);
 
+    /**
+     * @brief clearModelSignal - Signals the model to clear.
+     */
+    void clearModelSignal();
+
 private:
     /**
      * @brief ui - ui pointer provided by Qt.

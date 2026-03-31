@@ -90,12 +90,10 @@ void Model::load(const QByteArray &fileContent)
 {
     QJsonDocument doc = QJsonDocument::fromJson(fileContent);
 
-    if (doc.isObject())
-    {
+    if (doc.isObject()) {
         QJsonObject obj = doc.object();
 
-        if (obj.contains("size"))
-        {
+        if (obj.contains("size")) {
             int currImageSize = obj["size"].toInt();
             imageSize = currImageSize;
             emit imageSizeSignal(imageSize);
@@ -126,13 +124,14 @@ void Model::load(const QByteArray &fileContent)
                     int a = colorObject["alpha"].toInt();
                     QColor currentColor(r, g, b, a);
 
-                    currentFrame.setPixel(currentColor, currentPoint);
                     emit pixelUpdatedSignal(currentColor, currentPoint);
                 }
                 frames.push_back(currentFrame);
                 currFrameIndex++;
             }
         }
+        currFrameIndex--;
+        frames.remove(frames.size() - 1);
     }
 }
 
