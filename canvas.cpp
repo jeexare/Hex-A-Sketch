@@ -1,7 +1,7 @@
 // * Checked by Akshat Dhiman.
 #include "canvas.h"
 /**
- * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshoua Buckner, Matthew Bigelow, and Zach Mattson.
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshua Buckner, Matthew Bigelow, and Zach Mattson.
  *
  * @version 03/30/2026
  */
