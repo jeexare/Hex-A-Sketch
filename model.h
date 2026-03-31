@@ -99,11 +99,6 @@ signals:
     void imageSizeSignal(int size);
 
     /**
-     * @brief endOfLoadSignal - Notifies the view that all state information has been loaded from a .ssp file.
-     */
-    void endOfLoadSignal();
-
-    /**
      * @brief frameIndexSignal - Notifies the view of the current frame index.
      *
      * @param frameIndex - the current frame index.

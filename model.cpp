@@ -19,16 +19,10 @@ Model::Model(QObject *parent)
     frames = {frame};
 
     currFrameIndex = 0;
-
-    isMirrorHorizontal = false;
-    isMirrorVertical = false;
 }
 
 void Model::updatePixel(QColor color, QPoint point)
 {
-    if (frames[currFrameIndex].getPixel(point) == color)
-        return;
-
     if (color.alpha() == 0 &&
         color.green() == 0 &&
         color.blue() == 0 &&
@@ -60,9 +54,6 @@ void Model::clearModelSlot()
     frames = {frame};
 
     currFrameIndex = 0;
-
-    isMirrorHorizontal = false;
-    isMirrorVertical = false;
 }
 
 void Model::setImageSizeSlot(int size)
@@ -100,27 +91,18 @@ void Model::load(const QByteArray &fileContent)
 
     if (doc.isObject())
     {
-        frames.clear();
-        Frame frame;
-        frames = {frame};
-
-        currFrameIndex = 0;
-
-        isMirrorHorizontal = false;
-        isMirrorVertical = false;
-
         QJsonObject obj = doc.object();
 
         if (obj.contains("size"))
         {
-                int currImageSize = obj["size"].toInt();
-                imageSize = currImageSize;
-                emit imageSizeSignal(imageSize);
+            int currImageSize = obj["size"].toInt();
+            imageSize = currImageSize;
+            emit imageSizeSignal(imageSize);
         }
 
         if (obj.contains("frames"))
         {
-             QJsonArray framesArray = obj["frames"].toArray();
+            QJsonArray framesArray = obj["frames"].toArray();
             for (const QJsonValue &frame : std::as_const(framesArray))
              {
                 emit frameIndexSignal(currFrameIndex);
@@ -149,11 +131,6 @@ void Model::load(const QByteArray &fileContent)
                 currFrameIndex++;
             }
         }
-        frames.remove(0);
-
-        // Set currFrameIndex to final frame after loading.
-        currFrameIndex--;
-        emit endOfLoadSignal();
     }
 }
 
