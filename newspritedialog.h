@@ -12,7 +12,7 @@ class newSpriteDialog;
  * @brief The newSpriteDialog class - This is a modal popup window that prompts
  * the user to choose the size for their sprite (8x8, 16x16, 32x32, 64x64, 128x128).
  *
- * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshoua Buckner, Matthew Bigelow, and Zach Mattson.
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshua Buckner, Matthew Bigelow, and Zach Mattson.
  * @version 03/30/2026 
  */
 
