@@ -428,7 +428,8 @@ void MainWindow::on_actionLoad_triggered()
     {
         if (fileName.isEmpty())
             return;
-        else {
+        else
+        {
             emit clearModelSignal();
             emit loadButtonClickedSignal(fileContent);
         }

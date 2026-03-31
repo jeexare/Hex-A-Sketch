@@ -90,10 +90,12 @@ void Model::load(const QByteArray &fileContent)
 {
     QJsonDocument doc = QJsonDocument::fromJson(fileContent);
 
-    if (doc.isObject()) {
+    if (doc.isObject())
+    {
         QJsonObject obj = doc.object();
 
-        if (obj.contains("size")) {
+        if (obj.contains("size"))
+        {
             int currImageSize = obj["size"].toInt();
             imageSize = currImageSize;
             emit imageSizeSignal(imageSize);
