@@ -1,4 +1,4 @@
-// Checked by Matthew Bigelow
+// * Checked by Matthew Bigelow
 #include "mainwindow.h"
 #include <QColorDialog>
 #include <QFileDialog>
@@ -8,7 +8,8 @@
 #include "ui_mainwindow.h"
 
 /**
- * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshua Buckner, Matthew Bigelow, and Zachary Mattson.
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio,
+ * Joshua Buckner, Matthew Bigelow, and Zachary Mattson.
  * @version 03/30/2026
  */
 MainWindow::MainWindow(Model *model, QWidget *parent)
@@ -43,9 +44,10 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     // Popup connections.
     connect(popup, &newSpriteDialog::createNewProjectSignal, this, [this, model](int size)
-            {
-        model->clearModelSlot();
-        newProject(size); });
+        {
+            model->clearModelSlot();
+            newProject(size);
+        });
     connect(this, &MainWindow::newImageSizeSignal, model, &Model::setImageSizeSlot);
 
     // Saving/Loading connections.
@@ -74,9 +76,10 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
     // Connections for loading.
     connect(model, &Model::imageSizeSignal, this, &MainWindow::newProject);
     connect(model, &Model::frameIndexSignal, this, [this](int index)
-            {
-        ui->canvas->clearImage();
-        currFrameIndex = index; });
+        {
+            ui->canvas->clearImage();
+            currFrameIndex = index;
+        });
     connect(model, &Model::pixelUpdatedSignal, this, &MainWindow::loadPixel);
 
     // Connects the fpsSlider to the time interval of the timer.
@@ -85,30 +88,34 @@ MainWindow::MainWindow(Model *model, QWidget *parent)
 
     // Changes the previewFrame everytime the timer times out (FPS value).
     connect(timer, &QTimer::timeout, this, [this]()
+        {
+            if (frames.size() <= 0)
+                return;
+
+            QPixmap pixmap(0, 0);
+            pixmap.fill(QColor(0, 0, 0, 0));
+            if (!pixmap.convertFromImage(frames[currPreviewIndex]))
+                return;
+
+            pixmap.convertFromImage(frames[currPreviewIndex]);
+            ui->previewCanvas->setAlignment(Qt::AlignCenter);
+
+            if (ui->previewFullSizeButton->isChecked())
             {
-        if (frames.size() <= 0)
-            return;
+                ui->previewCanvas->setPixmap(pixmap);
+                ui->previewCanvas->setScaledContents(true);
+            }
+            else
+            {
+                ui->previewCanvas->setPixmap(pixmap.scaledToHeight(imageSize));
+                ui->previewCanvas->setScaledContents(false);
+            }
 
-        QPixmap pixmap(0, 0);
-        pixmap.fill(QColor(0, 0, 0, 0));
-        if (!pixmap.convertFromImage(frames[currPreviewIndex]))
-            return;
-
-        pixmap.convertFromImage(frames[currPreviewIndex]);
-        ui->previewCanvas->setAlignment(Qt::AlignCenter);
-
-        if (ui->previewFullSizeButton->isChecked()) {
-            ui->previewCanvas->setPixmap(pixmap);
-            ui->previewCanvas->setScaledContents(true);
-        } else {
-            ui->previewCanvas->setPixmap(pixmap.scaledToHeight(imageSize));
-            ui->previewCanvas->setScaledContents(false);
-        }
-
-        if (currPreviewIndex >= frames.size() - 1)
-            currPreviewIndex = 0;
-        else
-            currPreviewIndex++; });
+            if (currPreviewIndex >= frames.size() - 1)
+                currPreviewIndex = 0;
+            else
+                currPreviewIndex++;
+        });
 
     timer->start();
 }
@@ -144,11 +151,12 @@ void MainWindow::updatePixel()
         // Establish a connection to show the QImage corresponding to
         // each frame's button.
         connect(newFrame, &QPushButton::clicked, this, [this, index]()
-                {
-            ui->canvas->setImage(frames[index]);
-            currFrameIndex = index;
-            updateOnionSkin();
-            emit changeFrameSignal(currFrameIndex); });
+            {
+                ui->canvas->setImage(frames[index]);
+                currFrameIndex = index;
+                updateOnionSkin();
+                emit changeFrameSignal(currFrameIndex);
+            });
     }
     else
     {
@@ -242,12 +250,13 @@ void MainWindow::newProject(int valueImageSize)
     ui->horizontalFrameLayout->addWidget(newFrame);
 
     // Establish a connection between the button and its corresponding image.
-    connect(newFrame, &QPushButton::clicked, this, [this]()
-            {
-        ui->canvas->setImage(frames[0]);
-        currFrameIndex = 0;
-        updateOnionSkin();
-        emit changeFrameSignal(currFrameIndex); });
+    connect(newFrame, &QPushButton::clicked, this, [this] ()
+        {
+            ui->canvas->setImage(frames[0]);
+            currFrameIndex = 0;
+            updateOnionSkin();
+            emit changeFrameSignal(currFrameIndex);
+        });
 
     // Add the initial frame and image to the vectors.
     frameButtons = {newFrame};
@@ -290,12 +299,13 @@ void MainWindow::on_addFrameButton_clicked()
 
     // Establish a connection to show the QImage corresponding to
     // each frame's button.
-    connect(newFrame, &QPushButton::clicked, this, [this, index]()
-            {
-        ui->canvas->setImage(frames[index]);
-        currFrameIndex = index;
-        updateOnionSkin();
-        emit changeFrameSignal(currFrameIndex); });
+    connect(newFrame, &QPushButton::clicked, this, [this, index] ()
+        {
+            ui->canvas->setImage(frames[index]);
+            currFrameIndex = index;
+            updateOnionSkin();
+            emit changeFrameSignal(currFrameIndex);
+        });
 }
 
 void MainWindow::keyPressEvent(QKeyEvent *event)
@@ -323,12 +333,13 @@ void MainWindow::keyPressEvent(QKeyEvent *event)
         // Adjust the index for each button after deletion.
         for (size_t i = currFrameIndex; i < frameButtons.size(); i++)
         {
-            connect(frameButtons.at(i), &QPushButton::clicked, this, [this, i]()
-                    {
-                ui->canvas->setImage(frames[i]);
-                updateOnionSkin();
-                currFrameIndex = i;
-                emit changeFrameSignal(currFrameIndex); });
+            connect(frameButtons.at(i), &QPushButton::clicked, this, [this, i] ()
+                {
+                    ui->canvas->setImage(frames[i]);
+                    updateOnionSkin();
+                    currFrameIndex = i;
+                    emit changeFrameSignal(currFrameIndex);
+                });
         }
     }
 

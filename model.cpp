@@ -8,7 +8,8 @@
 #include <QFile>
 
 /**
- * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshua Buckner, Matthew Bigelow, and Zach Mattson.
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio,
+ * Joshua Buckner, Matthew Bigelow, and Zach Mattson.
  * @version 03/30/2026
  */
 
@@ -16,7 +17,7 @@ Model::Model(QObject *parent)
     : QObject{parent}
 {
     Frame frame;
-    frames = {frame};
+    frames = { frame };
 
     currFrameIndex = 0;
 }
@@ -51,7 +52,7 @@ void Model::clearModelSlot()
 {
     frames.clear();
     Frame frame;
-    frames = {frame};
+    frames = { frame };
 
     currFrameIndex = 0;
 }
@@ -109,7 +110,8 @@ void Model::load(const QByteArray &fileContent)
                 Frame currentFrame;
                 QJsonObject frameObj = frame.toObject();
                 QJsonObject pixelsObject = frameObj["pixels"].toObject();
-                for (auto it = pixelsObject.begin(); it != pixelsObject.end(); ++it){
+                for (auto it = pixelsObject.begin(); it != pixelsObject.end(); ++it)
+                {
                     QString pointString = it.key();
                     QStringList coordList = pointString.split(',');
 

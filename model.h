@@ -11,7 +11,8 @@
  * file management and the modification of images, as well as controlling the state of images
  * and frames within a sprite editor project.
  *
- * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshua Buckner, Matthew Bigelow, and Zach Mattson.
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio,
+ * Joshua Buckner, Matthew Bigelow, and Zach Mattson.
  * @version 03/30/2026
  */
 class Model : public QObject

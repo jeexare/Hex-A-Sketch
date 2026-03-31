@@ -1,4 +1,4 @@
-// Checked by Adlyn Holmes
+// * Checked by Adlyn Holmes
 #ifndef FRAME_H
 #define FRAME_H
 

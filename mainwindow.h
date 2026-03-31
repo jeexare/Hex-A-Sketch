@@ -1,4 +1,4 @@
-// Checked by Zach Mattson
+// * Checked by Zach Mattson
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
@@ -22,7 +22,8 @@ QT_END_NAMESPACE
  * The MainWindow has a Model and a Canvas and handles the communication
  * between the two accordingly.
  *
- * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio, Joshoua Buckner, Matthew Bigelow, and Zach Mattson.
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio,
+ * Joshoua Buckner, Matthew Bigelow, and Zach Mattson.
  * @version 03/30/2026 
  */
 class MainWindow : public QMainWindow

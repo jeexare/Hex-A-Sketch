@@ -1,4 +1,4 @@
-// Checked by Matthew Bigelow
+// * Checked by Matthew Bigelow
 #include "mainwindow.h"
 #include "model.h"
 #include <QApplication>

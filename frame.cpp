@@ -1,4 +1,4 @@
-// Checked by Adlyn Holmes
+// * Checked by Adlyn Holmes
 #include "frame.h"
 
 /**

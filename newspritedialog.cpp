@@ -1,7 +1,12 @@
-// Checked by Joshua Buckner
+// * Checked by Joshua Buckner
 #include "newspritedialog.h"
 #include "ui_newspritedialog.h"
 
+/**
+ * @authors Adlyn Holmes, Akshat Dhiman, Gabriela Rubio,
+ * Joshua Buckner, Matthew Bigelow, and Zach Mattson.
+ * @version 03/30/2026
+ */
 newSpriteDialog::newSpriteDialog(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::newSpriteDialog)
